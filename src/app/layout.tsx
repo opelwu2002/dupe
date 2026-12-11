@@ -65,6 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 刊登教學
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#D94F7C] font-bold text-[#D94F7C] underline" href="/become-seller">
+                成為賣家・免費開店
+              </Link>
+              <span>｜</span>
               <Link className="hover:text-[#D94F7C] underline" href="/guide/safety">
                 安全交易守則
               </Link>
