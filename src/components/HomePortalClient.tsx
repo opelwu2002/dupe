@@ -18,6 +18,7 @@ import {
   QuickFilterMode,
 } from '@/lib/portalConfig';
 import PillarGuideSection from '@/components/PillarGuideSection';
+import FeeCalculator from '@/components/FeeCalculator';
 
 export interface PortalProductItem {
   id: string;
@@ -258,7 +259,13 @@ export default function HomePortalClient({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('全部商品');
   const [quickFilter, setQuickFilter] = useState<QuickFilterMode>('all');
-  const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc'>('newest');
+  const [sortBy, setSortBy] = useState<'newest' | 'popular' | 'price_asc' | 'price_desc'>(
+    'newest'
+  );
+  // 價格區間與面交地區：只用現有資料欄位（products.price、stores.meetup_location）
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [meetupFilter, setMeetupFilter] = useState('全部地區');
   const [includeDemoShowcase, setIncludeDemoShowcase] = useState<boolean>(
     initialPortalConfig?.defaultShowDemoProducts ?? true
   );
@@ -343,7 +350,33 @@ export default function HomePortalClient({
     return [...realItems, ...SHOWCASE_DEMO_PRODUCTS];
   }, [initialProducts, includeDemoShowcase]);
 
+  // 面交地區選項：只取現有商品實際有的 stores.meetup_location，不編造地區
+  const meetupOptions = useMemo(() => {
+    const seen = new Set<string>();
+    allMergedProducts.forEach((p) => {
+      const loc = (p.stores?.meetup_location || '').trim();
+      if (loc) seen.add(loc);
+    });
+    return Array.from(seen).sort();
+  }, [allMergedProducts]);
+
   const filteredProducts = useMemo(() => {
+    const min = minPrice.trim() === '' ? null : Number(minPrice);
+    const max = maxPrice.trim() === '' ? null : Number(maxPrice);
+    // 熱門推薦：符合後台設定的熱門關鍵字者優先，其次實名商品優先
+    const hotTerms = (portalConfig.hotKeywords || [])
+      .flatMap((t) => [t.label, t.keyword || ''])
+      .filter(Boolean)
+      .map((t) => t.toLowerCase());
+    const matchesHot = (item: PortalProductItem) => {
+      if (hotTerms.length === 0) return false;
+      const { meta } = decodeDescriptionAndMeta(item.description, item.product_variants);
+      const haystack = `${item.title} ${meta.category} ${meta.brand || ''} ${
+        item.stores?.name || ''
+      }`.toLowerCase();
+      return hotTerms.some((t) => haystack.includes(t));
+    };
+
     return allMergedProducts
       .filter((item) => {
         const { cleanDescription, meta } = decodeDescriptionAndMeta(
@@ -353,6 +386,11 @@ export default function HomePortalClient({
         if (selectedCategory !== '全部商品' && meta.category !== selectedCategory) {
           return false;
         }
+        if (meetupFilter !== '全部地區') {
+          if ((item.stores?.meetup_location || '').trim() !== meetupFilter) return false;
+        }
+        if (min !== null && !Number.isNaN(min) && item.price < min) return false;
+        if (max !== null && !Number.isNaN(max) && item.price > max) return false;
         if (quickFilter === 'in_stock' && meta.fulfillmentType !== 'in_stock') {
           return false;
         }
@@ -381,11 +419,26 @@ export default function HomePortalClient({
       .sort((a, b) => {
         if (sortBy === 'price_asc') return a.price - b.price;
         if (sortBy === 'price_desc') return b.price - a.price;
+        if (sortBy === 'popular') {
+          const hotA = matchesHot(a) ? 0 : 1;
+          const hotB = matchesHot(b) ? 0 : 1;
+          if (hotA !== hotB) return hotA - hotB;
+        }
         if (!a.isDemo && b.isDemo) return -1;
         if (a.isDemo && !b.isDemo) return 1;
         return 0;
       });
-  }, [allMergedProducts, selectedCategory, quickFilter, searchQuery, sortBy]);
+  }, [
+    allMergedProducts,
+    selectedCategory,
+    quickFilter,
+    searchQuery,
+    sortBy,
+    minPrice,
+    maxPrice,
+    meetupFilter,
+    portalConfig.hotKeywords,
+  ]);
 
   const stats = useMemo(() => {
     let invoiceCount = 0;
@@ -586,6 +639,11 @@ export default function HomePortalClient({
         </div>
       </section>
 
+      {/* 1.5 0 抽成試算器：首頁明顯位置，手機版單欄顯示 */}
+      <section aria-label="0 抽成試算器">
+        <FeeCalculator />
+      </section>
+
       {/* 2. 首屏三欄式黃金佈局（中間輪播與活動排程完全由後台 CMS 控制） */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-3 bg-white border border-[#E6E3DC] rounded-sm flex flex-col justify-between overflow-hidden">
@@ -624,6 +682,9 @@ export default function HomePortalClient({
                 setSelectedCategory('全部商品');
                 setQuickFilter('all');
                 setSearchQuery('');
+                setMinPrice('');
+                setMaxPrice('');
+                setMeetupFilter('全部地區');
               }}
               className="text-[11px] text-[#7F0019] font-medium hover:underline"
             >
@@ -1008,10 +1069,74 @@ export default function HomePortalClient({
                 className="px-3 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-[#222222] rounded-sm"
               >
                 <option value="newest">排序：實名最新上架優先</option>
+                <option value="popular">排序：熱門推薦優先</option>
                 <option value="price_asc">排序：價格由低至高</option>
                 <option value="price_desc">排序：價格由高至低</option>
               </select>
             </div>
+          </div>
+
+          {/* 價格區間與面交地區篩選：只用現有資料欄位 */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs pt-1">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-[#222222] whitespace-nowrap">價格區間：</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                placeholder="最低價"
+                aria-label="最低價格"
+                className="w-24 px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] rounded-sm"
+              />
+              <span className="text-[#666666]">～</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                placeholder="最高價"
+                aria-label="最高價格"
+                className="w-24 px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] rounded-sm"
+              />
+              <span className="text-[#666666]">元</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="dupe-meetup-filter" className="font-bold text-[#222222] whitespace-nowrap">
+                面交地區：
+              </label>
+              <select
+                id="dupe-meetup-filter"
+                value={meetupFilter}
+                onChange={(e) => setMeetupFilter(e.target.value)}
+                className="px-3 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-[#222222] rounded-sm max-w-[220px]"
+              >
+                <option value="全部地區">全部地區</option>
+                {meetupOptions.map((loc) => (
+                  <option key={loc} value={loc}>
+                    {loc}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {(minPrice !== '' || maxPrice !== '' || meetupFilter !== '全部地區') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMinPrice('');
+                  setMaxPrice('');
+                  setMeetupFilter('全部地區');
+                }}
+                className="text-[#7F0019] font-medium hover:underline text-left"
+              >
+                清除價格／地區篩選 ✕
+              </button>
+            )}
+            <span className="text-[#666666]">
+              符合條件：{filteredProducts.length} 件
+            </span>
           </div>
         </div>
 
@@ -1024,6 +1149,9 @@ export default function HomePortalClient({
                 setSelectedCategory('全部商品');
                 setQuickFilter('all');
                 setSearchQuery('');
+                setMinPrice('');
+                setMaxPrice('');
+                setMeetupFilter('全部地區');
                 setIncludeDemoShowcase(true);
               }}
               className="px-4 py-2 bg-[#7F0019] text-white text-xs font-medium rounded-sm"
