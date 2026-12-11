@@ -9,7 +9,7 @@ import {
 } from '@/lib/portalConfig';
 
 const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'Opel@6404200116';
+const ADMIN_PASS = 'Opel6439';
 const BUCKET_NAME = 'product-images';
 const CMS_CONFIG_PATH = 'cms/portal_config.json';
 const FEEDBACK_STORAGE_PATH = 'cms/feedback_tickets.json';
