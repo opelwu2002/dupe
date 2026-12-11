@@ -46,6 +46,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 與我們聯絡・意見反映留言板
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#7F0019] underline" href="/fee-calculator">
+                0 抽成試算器
+              </Link>
+              <span>｜</span>
               <Link className="hover:text-[#7F0019] underline" href="/guide/sell">
                 刊登教學
               </Link>
