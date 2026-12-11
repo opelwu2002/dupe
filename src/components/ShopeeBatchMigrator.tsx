@@ -161,16 +161,16 @@ export default function ShopeeBatchMigrator({
   };
 
   return (
-    <div className="bg-white border border-[#E6E3DC] rounded-sm p-6 space-y-6 text-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E3DC] pb-4">
+    <div className="bg-white border border-[#F3DEE7] rounded-2xl p-6 space-y-6 text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3DEE7] pb-4">
         <div>
-          <span className="px-2 py-0.5 text-[10px] font-bold bg-[#7F0019] text-white rounded-sm">
+          <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D94F7C] text-white rounded-2xl">
             SELLER MIGRATION TOOL
           </span>
-          <h2 className="text-base font-bold text-[#222222] mt-1">
+          <h2 className="text-base font-bold text-[#3B2B33] mt-1">
             蝦皮賣場商品・一鍵批次快速搬家工具（專屬賣場：{storeName}）
           </h2>
-          <p className="text-[#666666] mt-0.5">
+          <p className="text-[#8C7680] mt-0.5">
             專為賣家打造的批量轉移工具：支援直接貼上蝦皮商品清單或上傳 CSV 檔案，自動轉換含稅／未稅價與發票設定並上架至您的賣場。
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function ShopeeBatchMigrator({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-4 py-2 border border-[#222222] bg-[#FAF9F5] hover:bg-white text-[#222222] font-bold rounded-sm"
+            className="px-4 py-2 border border-[#3B2B33] bg-[#FFF9F6] hover:bg-white text-[#3B2B33] font-bold rounded-2xl"
           >
             📂 上傳 CSV / TXT 商品清單檔
           </button>
@@ -193,17 +193,17 @@ export default function ShopeeBatchMigrator({
       </div>
 
       {/* 步驟 1：設定這批搬家商品的預設屬性 */}
-      <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-3">
-        <div className="font-bold text-[#222222]">
+      <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-3">
+        <div className="font-bold text-[#3B2B33]">
           步驟 1：設定本次批次匯入商品之預設屬性（匯入後仍可於「我的商品管理」單獨編輯）
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
-            <label className="block font-medium text-[#666666] mb-1">預設商品分類</label>
+            <label className="block font-medium text-[#8C7680] mb-1">預設商品分類</label>
             <select
               value={defaultCategory}
               onChange={(e) => setDefaultCategory(e.target.value)}
-              className="w-full px-2.5 py-2 border border-[#E6E3DC] bg-white"
+              className="w-full px-2.5 py-2 border border-[#F3DEE7] bg-white"
             >
               {PRODUCT_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -213,11 +213,11 @@ export default function ShopeeBatchMigrator({
             </select>
           </div>
           <div>
-            <label className="block font-medium text-[#666666] mb-1">預設新舊物況</label>
+            <label className="block font-medium text-[#8C7680] mb-1">預設新舊物況</label>
             <select
               value={defaultCondition}
               onChange={(e) => setDefaultCondition(e.target.value)}
-              className="w-full px-2.5 py-2 border border-[#E6E3DC] bg-white"
+              className="w-full px-2.5 py-2 border border-[#F3DEE7] bg-white"
             >
               {PRODUCT_CONDITIONS.map((c) => (
                 <option key={c} value={c}>
@@ -227,11 +227,11 @@ export default function ShopeeBatchMigrator({
             </select>
           </div>
           <div>
-            <label className="block font-medium text-[#666666] mb-1">預設供貨型態</label>
+            <label className="block font-medium text-[#8C7680] mb-1">預設供貨型態</label>
             <select
               value={defaultFulfillment}
               onChange={(e) => setDefaultFulfillment(e.target.value as FulfillmentType)}
-              className="w-full px-2.5 py-2 border border-[#E6E3DC] bg-white font-bold text-[#7F0019]"
+              className="w-full px-2.5 py-2 border border-[#F3DEE7] bg-white font-bold text-[#D94F7C]"
             >
               {FULFILLMENT_TYPE_OPTIONS.map((f) => (
                 <option key={f.value} value={f.value}>
@@ -241,11 +241,11 @@ export default function ShopeeBatchMigrator({
             </select>
           </div>
           <div>
-            <label className="block font-medium text-[#666666] mb-1">價格稅務基準</label>
+            <label className="block font-medium text-[#8C7680] mb-1">價格稅務基準</label>
             <select
               value={defaultTaxMode}
               onChange={(e) => setDefaultTaxMode(e.target.value as TaxMode)}
-              className="w-full px-2.5 py-2 border border-[#E6E3DC] bg-white"
+              className="w-full px-2.5 py-2 border border-[#F3DEE7] bg-white"
             >
               <option value="tax_included">所填為「含稅價」(內含5%)</option>
               <option value="tax_excluded">所填為「未稅價」(外加5%)</option>
@@ -253,11 +253,11 @@ export default function ShopeeBatchMigrator({
             </select>
           </div>
           <div>
-            <label className="block font-medium text-[#666666] mb-1">發票開立能力</label>
+            <label className="block font-medium text-[#8C7680] mb-1">發票開立能力</label>
             <select
               value={defaultInvoiceCap}
               onChange={(e) => setDefaultInvoiceCap(e.target.value as InvoiceCapability)}
-              className="w-full px-2.5 py-2 border border-[#E6E3DC] bg-white"
+              className="w-full px-2.5 py-2 border border-[#F3DEE7] bg-white"
             >
               {INVOICE_CAPABILITY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -272,31 +272,31 @@ export default function ShopeeBatchMigrator({
       {/* 步驟 2：輸入或貼上商品清單 */}
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <label className="font-bold text-[#222222]">
+          <label className="font-bold text-[#3B2B33]">
             步驟 2：貼上商品清單（每行一筆，格式：
-            <span className="text-[#7F0019]">商品名稱, 售價, 庫存數量, 圖片網址, 商品說明</span>）
+            <span className="text-[#D94F7C]">商品名稱, 售價, 庫存數量, 圖片網址, 商品說明</span>）
           </label>
-          <span className="text-[#666666]">已解析 {parsedPreview.length} 件待上架商品</span>
+          <span className="text-[#8C7680]">已解析 {parsedPreview.length} 件待上架商品</span>
         </div>
         <textarea
           rows={5}
           value={batchText}
           onChange={(e) => setBatchText(e.target.value)}
           placeholder="商品名稱, 售價, 庫存, https://圖片網址, 商品描述..."
-          className="w-full p-3 font-mono border border-[#E6E3DC] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+          className="w-full p-3 font-mono border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
         />
       </div>
 
       {/* 步驟 3：即時解析預覽表格 */}
       {parsedPreview.length > 0 && (
         <div className="space-y-2">
-          <div className="font-bold text-[#222222]">
+          <div className="font-bold text-[#3B2B33]">
             步驟 3：轉換預覽（確認含稅／未稅價格與庫存無誤後，點擊下方按鈕一鍵上架）
           </div>
-          <div className="overflow-x-auto border border-[#E6E3DC] rounded-sm">
+          <div className="overflow-x-auto border border-[#F3DEE7] rounded-2xl">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF9F5] border-b border-[#E6E3DC] text-[#666666]">
+                <tr className="bg-[#FFF9F6] border-b border-[#F3DEE7] text-[#8C7680]">
                   <th className="p-2.5">圖片預覽</th>
                   <th className="p-2.5">商品名稱</th>
                   <th className="p-2.5">含稅價 / 未稅價試算</th>
@@ -304,13 +304,13 @@ export default function ShopeeBatchMigrator({
                   <th className="p-2.5">商品說明</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E3DC]">
+              <tbody className="divide-y divide-[#F3DEE7]">
                 {parsedPreview.map((item, idx) => {
                   const tax = calculateTaxBreakdown(item.price, defaultTaxMode);
                   return (
-                    <tr key={idx} className="hover:bg-[#FAF9F5]/50">
+                    <tr key={idx} className="hover:bg-[#FFF9F6]/50">
                       <td className="p-2.5">
-                        <div className="w-10 h-10 bg-[#FAF9F5] border border-[#E6E3DC] overflow-hidden flex items-center justify-center">
+                        <div className="w-10 h-10 bg-[#FFF9F6] border border-[#F3DEE7] overflow-hidden flex items-center justify-center">
                           {item.imageUrl ? (
                             <img
                               src={item.imageUrl}
@@ -318,21 +318,21 @@ export default function ShopeeBatchMigrator({
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <span className="text-[10px] text-[#666666]">無圖</span>
+                            <span className="text-[10px] text-[#8C7680]">無圖</span>
                           )}
                         </div>
                       </td>
-                      <td className="p-2.5 font-bold text-[#222222]">{item.title}</td>
+                      <td className="p-2.5 font-bold text-[#3B2B33]">{item.title}</td>
                       <td className="p-2.5">
-                        <span className="font-bold text-[#7F0019]">
+                        <span className="font-bold text-[#D94F7C]">
                           含稅 NT$ {tax.taxIncludedPrice.toLocaleString()}
                         </span>
-                        <span className="text-[11px] text-[#666666] ml-2">
+                        <span className="text-[11px] text-[#8C7680] ml-2">
                           (未稅 ${tax.taxExcludedPrice.toLocaleString()})
                         </span>
                       </td>
                       <td className="p-2.5 font-medium">{item.stock} 件</td>
-                      <td className="p-2.5 text-[#666666] truncate max-w-xs">{item.description}</td>
+                      <td className="p-2.5 text-[#8C7680] truncate max-w-xs">{item.description}</td>
                     </tr>
                   );
                 })}
@@ -347,7 +347,7 @@ export default function ShopeeBatchMigrator({
           type="button"
           disabled={importing || parsedPreview.length === 0}
           onClick={handleBatchSubmit}
-          className="px-6 py-3 bg-[#7F0019] hover:bg-[#660014] text-white font-bold rounded-sm transition-colors disabled:opacity-50"
+          className="px-6 py-3 bg-[#D94F7C] hover:bg-[#B93A66] text-white font-bold rounded-2xl transition-colors disabled:opacity-50"
         >
           {importing
             ? '正在批量轉換並上架至您的賣場...'
