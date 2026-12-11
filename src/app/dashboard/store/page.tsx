@@ -232,7 +232,7 @@ export default function SellerCenterPage() {
 
   if (loading) {
     return (
-      <div className="p-12 text-center text-xs text-[#666666]">
+      <div className="p-12 text-center text-xs text-[#8C7680]">
         載入賣家與會員中心資料中...
       </div>
     );
@@ -240,23 +240,23 @@ export default function SellerCenterPage() {
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-[#E6E3DC] gap-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-[#F3DEE7] gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#7F0019] text-white rounded-sm">
+            <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D94F7C] text-white rounded-2xl">
               買家／賣家雙棲實名中心
             </span>
-            <h1 className="text-lg font-bold text-[#222222]">
+            <h1 className="text-lg font-bold text-[#3B2B33]">
               賣家管理中心・{storeName || '尚未開立賣場（目前為純買家模式）'}
             </h1>
           </div>
-          <p className="text-xs text-[#666666] mt-1">
+          <p className="text-xs text-[#8C7680] mt-1">
             實名認證會員：{fullName || email}（證號：{idCardNumber || '已登錄'}）｜您可隨時返回首頁作為買家購物，或於此管理專屬賣場與商品
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            className="px-3.5 py-2 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5] text-[#222222] text-xs font-medium rounded-sm"
+            className="px-3.5 py-2 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6] text-[#3B2B33] text-xs font-medium rounded-2xl"
             href="/"
           >
             ← 返回首頁逛街購物
@@ -264,12 +264,12 @@ export default function SellerCenterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('batch')}
-            className="px-3.5 py-2 border border-[#7F0019] bg-[#FAF9F5] hover:bg-white text-[#7F0019] text-xs font-bold rounded-sm"
+            className="px-3.5 py-2 border border-[#D94F7C] bg-[#FFF9F6] hover:bg-white text-[#D94F7C] text-xs font-bold rounded-2xl"
           >
             📦 蝦皮商品批次搬家
           </button>
           <Link
-            className="px-4 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold rounded-sm"
+            className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold rounded-2xl"
             href="/dashboard/products/new"
           >
             + 新增單筆商品
@@ -278,20 +278,20 @@ export default function SellerCenterPage() {
       </div>
 
       {message && (
-        <div className="mb-6 p-3 text-xs bg-white border border-[#7F0019] text-[#7F0019] font-medium rounded-sm">
+        <div className="mb-6 p-3 text-xs bg-white border border-[#D94F7C] text-[#D94F7C] font-medium rounded-2xl">
           {message}
         </div>
       )}
 
       {/* 四大核心管理分頁 */}
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-[#E6E3DC]">
+      <div className="flex flex-wrap gap-2 mb-6 border-b border-[#F3DEE7]">
         <button
           type="button"
           onClick={() => setActiveTab('products')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'products'
-              ? 'border-[#7F0019] text-[#7F0019]'
-              : 'border-transparent text-[#666666] hover:text-[#222222]'
+              ? 'border-[#D94F7C] text-[#D94F7C]'
+              : 'border-transparent text-[#8C7680] hover:text-[#3B2B33]'
           }`}
         >
           1. 我的商品管理 ({myProducts.length})
@@ -301,8 +301,8 @@ export default function SellerCenterPage() {
           onClick={() => setActiveTab('batch')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'batch'
-              ? 'border-[#7F0019] text-[#7F0019]'
-              : 'border-transparent text-[#666666] hover:text-[#222222]'
+              ? 'border-[#D94F7C] text-[#D94F7C]'
+              : 'border-transparent text-[#8C7680] hover:text-[#3B2B33]'
           }`}
         >
           2. 蝦皮商品批次搬家工具
@@ -312,8 +312,8 @@ export default function SellerCenterPage() {
           onClick={() => setActiveTab('store')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'store'
-              ? 'border-[#7F0019] text-[#7F0019]'
-              : 'border-transparent text-[#666666] hover:text-[#222222]'
+              ? 'border-[#D94F7C] text-[#D94F7C]'
+              : 'border-transparent text-[#8C7680] hover:text-[#3B2B33]'
           }`}
         >
           3. 賣場基本設定
@@ -323,8 +323,8 @@ export default function SellerCenterPage() {
           onClick={() => setActiveTab('profile')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'profile'
-              ? 'border-[#7F0019] text-[#7F0019]'
-              : 'border-transparent text-[#666666] hover:text-[#222222]'
+              ? 'border-[#D94F7C] text-[#D94F7C]'
+              : 'border-transparent text-[#8C7680] hover:text-[#3B2B33]'
           }`}
         >
           4. 實名會員資料（買賣家通用）
@@ -333,29 +333,29 @@ export default function SellerCenterPage() {
 
       {/* 分頁 1：我的商品管理 */}
       {activeTab === 'products' && (
-        <div className="bg-white border border-[#E6E3DC] rounded-sm p-6">
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-6">
           {!storeId ? (
             <div className="text-center py-8 space-y-3">
-              <p className="text-sm font-medium text-[#222222]">
+              <p className="text-sm font-medium text-[#3B2B33]">
                 您目前為「純買家模式」，尚未開立賣場
               </p>
-              <p className="text-xs text-[#666666]">
+              <p className="text-xs text-[#8C7680]">
                 若您也想在嘟屁免費刊登商品或從蝦皮搬家，請先建立您的專屬賣場名稱與聯絡方式。
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab('store')}
-                className="px-4 py-2 bg-[#7F0019] text-white text-xs font-bold rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-bold rounded-2xl"
               >
                 立即免費開立我的賣場
               </button>
             </div>
           ) : myProducts.length === 0 ? (
             <div className="text-center py-10 space-y-3">
-              <p className="text-sm text-[#666666]">目前賣場尚無商品</p>
+              <p className="text-sm text-[#8C7680]">目前賣場尚無商品</p>
               <div className="flex justify-center space-x-3">
                 <Link
-                  className="inline-block px-4 py-2 bg-[#7F0019] text-white text-xs font-bold rounded-sm"
+                  className="inline-block px-4 py-2 bg-[#D94F7C] text-white text-xs font-bold rounded-2xl"
                   href="/dashboard/products/new"
                 >
                   + 刊登第一件商品
@@ -363,7 +363,7 @@ export default function SellerCenterPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('batch')}
-                  className="px-4 py-2 border border-[#222222] bg-[#FAF9F5] text-[#222222] text-xs font-bold rounded-sm"
+                  className="px-4 py-2 border border-[#3B2B33] bg-[#FFF9F6] text-[#3B2B33] text-xs font-bold rounded-2xl"
                 >
                   使用蝦皮商品批次搬家
                 </button>
@@ -373,7 +373,7 @@ export default function SellerCenterPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E6E3DC] text-[#666666] bg-[#FAF9F5]">
+                  <tr className="border-b border-[#F3DEE7] text-[#8C7680] bg-[#FFF9F6]">
                     <th className="p-3">商品資訊</th>
                     <th className="p-3">供貨型態 / 發票</th>
                     <th className="p-3">含稅價 / 未稅價</th>
@@ -382,7 +382,7 @@ export default function SellerCenterPage() {
                     <th className="p-3 text-right">管理操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E3DC]">
+                <tbody className="divide-y divide-[#F3DEE7]">
                   {myProducts.map((p) => {
                     const { cleanDescription, meta } = decodeDescriptionAndMeta(
                       p.description,
@@ -393,9 +393,9 @@ export default function SellerCenterPage() {
                       (f) => f.value === meta.fulfillmentType
                     );
                     return (
-                      <tr key={p.id} className="hover:bg-[#FAF9F5]/60">
+                      <tr key={p.id} className="hover:bg-[#FFF9F6]/60">
                         <td className="p-3 flex items-center space-x-3">
-                          <div className="relative w-12 h-12 bg-[#FAF9F5] border border-[#E6E3DC] flex-shrink-0 overflow-hidden flex items-center justify-center">
+                          <div className="relative w-12 h-12 bg-[#FFF9F6] border border-[#F3DEE7] flex-shrink-0 overflow-hidden flex items-center justify-center">
                             {p.images?.[0] ? (
                               <img
                                 src={p.images[0]}
@@ -403,26 +403,26 @@ export default function SellerCenterPage() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <span className="text-[10px] text-[#666666]">無圖</span>
+                              <span className="text-[10px] text-[#8C7680]">無圖</span>
                             )}
                           </div>
                           <div>
                             <Link
-                              className="font-bold text-[#222222] hover:text-[#7F0019]"
+                              className="font-bold text-[#3B2B33] hover:text-[#D94F7C]"
                               href={`/products/${p.id}`}
                             >
                               {p.title}
                             </Link>
-                            <div className="text-[11px] text-[#666666] line-clamp-1">
+                            <div className="text-[11px] text-[#8C7680] line-clamp-1">
                               {cleanDescription}
                             </div>
                           </div>
                         </td>
                         <td className="p-3 space-y-1">
-                          <span className="inline-block px-2 py-0.5 text-[10px] font-bold bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222] rounded-sm">
+                          <span className="inline-block px-2 py-0.5 text-[10px] font-bold bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33] rounded-2xl">
                             {fulfillObj?.badge || '現貨'}
                           </span>
-                          <div className="text-[10px] text-[#7F0019]">
+                          <div className="text-[10px] text-[#D94F7C]">
                             {meta.invoiceCapability === 'invoice'
                               ? '可開統一發票(二/三聯)'
                               : meta.invoiceCapability === 'receipt'
@@ -431,29 +431,29 @@ export default function SellerCenterPage() {
                           </div>
                         </td>
                         <td className="p-3">
-                          <div className="font-bold text-[#7F0019]">
+                          <div className="font-bold text-[#D94F7C]">
                             含稅 NT$ {taxInfo.taxIncludedPrice.toLocaleString()}
                           </div>
-                          <div className="text-[11px] text-[#666666]">
+                          <div className="text-[11px] text-[#8C7680]">
                             未稅 NT$ {taxInfo.taxExcludedPrice.toLocaleString()}
                           </div>
                         </td>
                         <td className="p-3">
                           {meta.hasMultiSpec ? (
                             p.product_variants?.map((v, idx) => (
-                              <div key={idx} className="text-[11px] text-[#222222]">
+                              <div key={idx} className="text-[11px] text-[#3B2B33]">
                                 {v.name}：${v.price.toLocaleString()} (庫存 {v.stock})
                               </div>
                             ))
                           ) : (
-                            <span className="text-[11px] text-[#222222]">
+                            <span className="text-[11px] text-[#3B2B33]">
                               單一商品（數量 {meta.stock} 件）
                             </span>
                           )}
                         </td>
                         <td className="p-3">
                           <span
-                            className={`px-2 py-0.5 text-[11px] rounded-sm ${
+                            className={`px-2 py-0.5 text-[11px] rounded-2xl ${
                               p.status === 'published'
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : 'bg-gray-100 text-gray-600 border border-gray-300'
@@ -470,7 +470,7 @@ export default function SellerCenterPage() {
                           <button
                             type="button"
                             onClick={() => setEditingProduct(p)}
-                            className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5] font-bold"
+                            className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6] font-bold"
                           >
                             編輯
                           </button>
@@ -479,14 +479,14 @@ export default function SellerCenterPage() {
                               <button
                                 type="button"
                                 onClick={() => handleProductStatusToggle(p, 'sold_out')}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white text-amber-800"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white text-amber-800"
                               >
                                 標記缺貨/完售
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleProductStatusToggle(p, 'archived')}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white text-[#666666]"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white text-[#8C7680]"
                               >
                                 下架
                               </button>
@@ -495,7 +495,7 @@ export default function SellerCenterPage() {
                             <button
                               type="button"
                               onClick={() => handleProductStatusToggle(p, 'published')}
-                              className="px-2 py-1 border border-[#7F0019] text-[#7F0019] bg-white"
+                              className="px-2 py-1 border border-[#D94F7C] text-[#D94F7C] bg-white"
                             >
                               重新上架
                             </button>
@@ -503,7 +503,7 @@ export default function SellerCenterPage() {
                           <button
                             type="button"
                             onClick={() => handleDeleteProduct(p.id)}
-                            className="px-2 py-1 text-[#7F0019] hover:underline"
+                            className="px-2 py-1 text-[#D94F7C] hover:underline"
                           >
                             刪除
                           </button>
@@ -522,14 +522,14 @@ export default function SellerCenterPage() {
       {activeTab === 'batch' && (
         <div>
           {!storeId ? (
-            <div className="bg-white border border-[#E6E3DC] rounded-sm p-8 text-center space-y-3">
-              <p className="text-sm font-bold text-[#222222]">
+            <div className="bg-white border border-[#F3DEE7] rounded-2xl p-8 text-center space-y-3">
+              <p className="text-sm font-bold text-[#3B2B33]">
                 請先設定您的賣場名稱，即可啟用「蝦皮商品批次搬家工具」
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab('store')}
-                className="px-4 py-2 bg-[#7F0019] text-white text-xs font-bold rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-bold rounded-2xl"
               >
                 前往設定賣場名稱
               </button>
@@ -549,80 +549,80 @@ export default function SellerCenterPage() {
 
       {/* 分頁 3：賣場基本設定 */}
       {activeTab === 'store' && (
-        <div className="bg-white border border-[#E6E3DC] rounded-sm p-6 max-w-2xl">
-          <h2 className="text-sm font-bold text-[#222222] mb-1">賣場基本資料與交易聯絡設定</h2>
-          <p className="text-xs text-[#666666] mb-4">
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-6 max-w-2xl">
+          <h2 className="text-sm font-bold text-[#3B2B33] mb-1">賣場基本資料與交易聯絡設定</h2>
+          <p className="text-xs text-[#8C7680] mb-4">
             開啟賣場完全免費且 0% 抽成；設定完成後，您即可刊登商品或使用「蝦皮商品批次搬家工具」。
           </p>
           <form onSubmit={handleSaveStore} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#666666] mb-1">賣場名稱 *</label>
+              <label className="block text-xs font-medium text-[#8C7680] mb-1">賣場名稱 *</label>
               <input
                 type="text"
                 required
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 placeholder="例：日貨小判"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#666666] mb-1">賣場簡介</label>
+              <label className="block text-xs font-medium text-[#8C7680] mb-1">賣場簡介</label>
               <textarea
                 rows={3}
                 value={storeDesc}
                 onChange={(e) => setStoreDesc(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">
                   公開聯繫 LINE ID
                 </label>
                 <input
                   type="text"
                   value={contactLine}
                   onChange={(e) => setContactLine(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">
                   公開聯繫電話
                 </label>
                 <input
                   type="text"
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#666666] mb-1">預設面交地點</label>
+              <label className="block text-xs font-medium text-[#8C7680] mb-1">預設面交地點</label>
               <input
                 type="text"
                 value={meetupLocation}
                 onChange={(e) => setMeetupLocation(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#666666] mb-1">
+              <label className="block text-xs font-medium text-[#8C7680] mb-1">
                 自訂交付 / 寄送說明
               </label>
               <input
                 type="text"
                 value={shippingNote}
                 onChange={(e) => setShippingNote(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
               />
             </div>
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#7F0019] text-white text-xs font-bold rounded-sm"
+              className="px-6 py-2.5 bg-[#D94F7C] text-white text-xs font-bold rounded-2xl"
             >
               {saving ? '儲存中...' : '儲存賣場設定'}
             </button>
@@ -632,27 +632,27 @@ export default function SellerCenterPage() {
 
       {/* 分頁 4：實名會員資料（買賣家通用） */}
       {activeTab === 'profile' && (
-        <div className="bg-white border border-[#E6E3DC] rounded-sm p-6 max-w-2xl">
-          <h2 className="text-sm font-bold text-[#222222] mb-1">
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-6 max-w-2xl">
+          <h2 className="text-sm font-bold text-[#3B2B33] mb-1">
             個人實名認證資料維護（買家購物 ／ 賣家售物通用）
           </h2>
-          <p className="text-xs text-[#666666] mb-4">
+          <p className="text-xs text-[#8C7680] mb-4">
             您的實名資料同時作為「買家採購／預購登記保障」與「賣家開立賣場實名備查」之用，受平台加密保護。
           </p>
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">真實姓名 *</label>
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">真實姓名 *</label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">
                   身分證字號 / 居留證號 *
                 </label>
                 <input
@@ -660,33 +660,33 @@ export default function SellerCenterPage() {
                   required
                   value={idCardNumber}
                   onChange={(e) => setIdCardNumber(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">行動電話 *</label>
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">行動電話 *</label>
                 <input
                   type="text"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#666666] mb-1">LINE ID</label>
+                <label className="block text-xs font-medium text-[#8C7680] mb-1">LINE ID</label>
                 <input
                   type="text"
                   value={lineId}
                   onChange={(e) => setLineId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#666666] mb-1">
+              <label className="block text-xs font-medium text-[#8C7680] mb-1">
                 現居 / 戶籍聯絡地址 *
               </label>
               <input
@@ -694,13 +694,13 @@ export default function SellerCenterPage() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6]"
               />
             </div>
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#7F0019] text-white text-xs font-bold rounded-sm"
+              className="px-6 py-2.5 bg-[#D94F7C] text-white text-xs font-bold rounded-2xl"
             >
               {saving ? '更新中...' : '更新實名認證資料'}
             </button>
