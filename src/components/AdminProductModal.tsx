@@ -310,22 +310,22 @@ export default function AdminProductModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E6E3DC] w-full max-w-3xl rounded-sm p-6 max-h-[92vh] overflow-y-auto">
-        <div className="flex justify-between items-center pb-3 border-b border-[#E6E3DC] mb-4">
+      <div className="bg-white border border-[#F3DEE7] w-full max-w-3xl rounded-2xl p-6 max-h-[92vh] overflow-y-auto">
+        <div className="flex justify-between items-center pb-3 border-b border-[#F3DEE7] mb-4">
           <div>
-            <h3 className="text-base font-bold text-[#222222]">
+            <h3 className="text-base font-bold text-[#3B2B33]">
               {editingProduct
                 ? '編輯商品・多規格含稅/未稅與預購代購設定'
                 : '後台直接上架商品（全功能規格工作台）'}
             </h3>
-            <p className="text-[11px] text-[#666666] mt-0.5">
+            <p className="text-[11px] text-[#8C7680] mt-0.5">
               支援 5 張實拍照片上傳、明確四欄規格標頭、含稅／未稅即時試算、二聯／三聯發票與預購沒買到退費設定
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-sm text-[#666666] hover:text-[#222222]"
+            className="text-sm text-[#8C7680] hover:text-[#3B2B33]"
           >
             ✕
           </button>
@@ -333,14 +333,14 @@ export default function AdminProductModal({
 
         <form onSubmit={handleSubmit} className="space-y-5 text-xs">
           {/* 所屬賣場與上架狀態 */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl">
             <div className="sm:col-span-2">
-              <label className="block font-bold mb-1 text-[#222222]">指派所屬賣場 *</label>
+              <label className="block font-bold mb-1 text-[#3B2B33]">指派所屬賣場 *</label>
               <select
                 required
                 value={storeId}
                 onChange={(e) => setStoreId(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-white"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-white"
               >
                 {stores.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -350,11 +350,11 @@ export default function AdminProductModal({
               </select>
             </div>
             <div>
-              <label className="block font-bold mb-1 text-[#222222]">商品狀態</label>
+              <label className="block font-bold mb-1 text-[#3B2B33]">商品狀態</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-white"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-white"
               >
                 <option value="published">上架銷售中 (published)</option>
                 <option value="sold_out">已售完 / 缺貨流單 (sold_out)</option>
@@ -364,8 +364,8 @@ export default function AdminProductModal({
           </div>
 
           {/* 5 張照片管理 */}
-          <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm">
-            <label className="block font-bold text-[#222222] mb-2">
+          <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl">
+            <label className="block font-bold text-[#3B2B33] mb-2">
               商品實拍照片管理（最多 5 張：支援電腦上傳或貼上圖片網址）
             </label>
             <ImageUploader5 images={images} onChange={setImages} />
@@ -380,7 +380,7 @@ export default function AdminProductModal({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               />
             </div>
             <div>
@@ -388,7 +388,7 @@ export default function AdminProductModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 {PRODUCT_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -405,7 +405,7 @@ export default function AdminProductModal({
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 {PRODUCT_CONDITIONS.map((c) => (
                   <option key={c} value={c}>
@@ -420,14 +420,14 @@ export default function AdminProductModal({
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               />
             </div>
           </div>
 
           {/* 預購／代購／現貨供應設定 */}
-          <div className="p-4 bg-[#FAF9F5] border-2 border-[#222222]/20 rounded-sm space-y-3">
-            <div className="font-bold text-[#222222]">
+          <div className="p-4 bg-[#FFF9F6] border-2 border-[#3B2B33]/20 rounded-2xl space-y-3">
+            <div className="font-bold text-[#3B2B33]">
               供貨型態與「預購／代購沒買到退費取消」設定
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -436,20 +436,20 @@ export default function AdminProductModal({
                   key={opt.value}
                   type="button"
                   onClick={() => setFulfillmentType(opt.value)}
-                  className={`p-2 text-left border rounded-sm ${
+                  className={`p-2 text-left border rounded-2xl ${
                     fulfillmentType === opt.value
-                      ? 'border-[#7F0019] bg-white text-[#7F0019] font-bold'
-                      : 'border-[#E6E3DC] bg-white text-[#222222]'
+                      ? 'border-[#D94F7C] bg-white text-[#D94F7C] font-bold'
+                      : 'border-[#F3DEE7] bg-white text-[#3B2B33]'
                   }`}
                 >
                   <div>{opt.badge}</div>
-                  <div className="text-[10px] text-[#666666] mt-0.5 line-clamp-1">{opt.desc}</div>
+                  <div className="text-[10px] text-[#8C7680] mt-0.5 line-clamp-1">{opt.desc}</div>
                 </button>
               ))}
             </div>
 
             {isPreorderOrProxy && (
-              <div className="p-3 bg-white border border-[#7F0019]/30 rounded-sm space-y-3">
+              <div className="p-3 bg-white border border-[#D94F7C]/30 rounded-2xl space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-bold mb-1">收單／結單截止時間</label>
@@ -458,7 +458,7 @@ export default function AdminProductModal({
                       value={orderCutoffDate}
                       onChange={(e) => setOrderCutoffDate(e.target.value)}
                       placeholder="例：11/20 23:59 結單"
-                      className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5]"
+                      className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6]"
                     />
                   </div>
                   <div>
@@ -468,7 +468,7 @@ export default function AdminProductModal({
                       value={estimatedArrival}
                       onChange={(e) => setEstimatedArrival(e.target.value)}
                       placeholder="例：預計 12 月上旬抵台寄出"
-                      className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5]"
+                      className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6]"
                     />
                   </div>
                 </div>
@@ -478,7 +478,7 @@ export default function AdminProductModal({
                     <select
                       value={paymentTerm}
                       onChange={(e) => setPaymentTerm(e.target.value as PaymentTermType)}
-                      className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5]"
+                      className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6]"
                     >
                       {PAYMENT_TERM_OPTIONS.map((p) => (
                         <option key={p.value} value={p.value}>
@@ -488,13 +488,13 @@ export default function AdminProductModal({
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-[#7F0019] mb-1">
+                    <label className="block font-bold text-[#D94F7C] mb-1">
                       ★ 萬一沒買到／缺貨／砍單之退費取消機制
                     </label>
                     <select
                       value={shortagePolicy}
                       onChange={(e) => setShortagePolicy(e.target.value)}
-                      className="w-full px-2.5 py-1.5 border border-[#7F0019] bg-[#FAF9F5] font-medium"
+                      className="w-full px-2.5 py-1.5 border border-[#D94F7C] bg-[#FFF9F6] font-medium"
                     >
                       {SHORTAGE_POLICY_OPTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -509,7 +509,7 @@ export default function AdminProductModal({
                   <select
                     value={buyerCancelRule}
                     onChange={(e) => setBuyerCancelRule(e.target.value)}
-                    className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
                     {BUYER_CANCEL_RULE_OPTIONS.map((b) => (
                       <option key={b} value={b}>
@@ -523,17 +523,17 @@ export default function AdminProductModal({
           </div>
 
           {/* ★ 定價、含稅/未稅與多規格款式（含明確四欄標頭） */}
-          <div className="p-4 bg-[#FAF9F5] border-2 border-[#7F0019]/30 rounded-sm space-y-4">
+          <div className="p-4 bg-[#FFF9F6] border-2 border-[#D94F7C]/30 rounded-2xl space-y-4">
             <div className="flex flex-wrap justify-between items-center gap-2">
-              <span className="font-bold text-[#222222]">
+              <span className="font-bold text-[#3B2B33]">
                 定價、含稅／未稅設定與規格款式（強制欄位標頭與稅額對照）
               </span>
-              <div className="flex border border-[#E6E3DC] rounded-sm overflow-hidden">
+              <div className="flex border border-[#F3DEE7] rounded-2xl overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setHasMultiSpec(false)}
                   className={`px-3 py-1 font-medium ${
-                    !hasMultiSpec ? 'bg-[#7F0019] text-white' : 'bg-white text-[#666666]'
+                    !hasMultiSpec ? 'bg-[#D94F7C] text-white' : 'bg-white text-[#8C7680]'
                   }`}
                 >
                   單一規格商品
@@ -542,7 +542,7 @@ export default function AdminProductModal({
                   type="button"
                   onClick={() => setHasMultiSpec(true)}
                   className={`px-3 py-1 font-medium ${
-                    hasMultiSpec ? 'bg-[#7F0019] text-white' : 'bg-white text-[#666666]'
+                    hasMultiSpec ? 'bg-[#D94F7C] text-white' : 'bg-white text-[#8C7680]'
                   }`}
                 >
                   多規格／多款式
@@ -557,20 +557,20 @@ export default function AdminProductModal({
                   key={opt.value}
                   type="button"
                   onClick={() => setTaxMode(opt.value)}
-                  className={`p-2 text-left border rounded-sm ${
+                  className={`p-2 text-left border rounded-2xl ${
                     taxMode === opt.value
-                      ? 'border-[#7F0019] bg-white text-[#7F0019] font-bold'
-                      : 'border-[#E6E3DC] bg-white text-[#222222]'
+                      ? 'border-[#D94F7C] bg-white text-[#D94F7C] font-bold'
+                      : 'border-[#F3DEE7] bg-white text-[#3B2B33]'
                   }`}
                 >
                   <div>{opt.label}</div>
-                  <div className="text-[10px] text-[#666666]">{opt.desc}</div>
+                  <div className="text-[10px] text-[#8C7680]">{opt.desc}</div>
                 </button>
               ))}
             </div>
 
             {!hasMultiSpec ? (
-              <div className="space-y-2 bg-white p-3.5 border border-[#E6E3DC] rounded-sm">
+              <div className="space-y-2 bg-white p-3.5 border border-[#F3DEE7] rounded-2xl">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block font-bold mb-1">
@@ -587,7 +587,7 @@ export default function AdminProductModal({
                       required
                       value={price}
                       onChange={(e) => setPrice(Number(e.target.value))}
-                      className="w-full px-3 py-2 border border-[#7F0019] bg-[#FAF9F5] font-bold text-[#7F0019]"
+                      className="w-full px-3 py-2 border border-[#D94F7C] bg-[#FFF9F6] font-bold text-[#D94F7C]"
                     />
                   </div>
                   <div>
@@ -597,14 +597,14 @@ export default function AdminProductModal({
                       required
                       value={singleStock}
                       onChange={(e) => setSingleStock(Number(e.target.value))}
-                      className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                      className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                     />
                   </div>
                 </div>
-                <div className="pt-2 border-t border-[#E6E3DC] flex flex-wrap gap-4 text-[11px]">
+                <div className="pt-2 border-t border-[#F3DEE7] flex flex-wrap gap-4 text-[11px]">
                   <span>
                     含稅總價：
-                    <strong className="text-[#7F0019]">
+                    <strong className="text-[#D94F7C]">
                       NT$ {mainTaxBreakdown.taxIncludedPrice.toLocaleString()}
                     </strong>
                   </span>
@@ -619,22 +619,22 @@ export default function AdminProductModal({
                 </div>
               </div>
             ) : (
-              <div className="space-y-2.5 bg-white p-3.5 border border-[#E6E3DC] rounded-sm">
+              <div className="space-y-2.5 bg-white p-3.5 border border-[#F3DEE7] rounded-2xl">
                 <div className="flex justify-between items-center">
-                  <span className="font-bold text-[#222222]">多規格款式清單</span>
+                  <span className="font-bold text-[#3B2B33]">多規格款式清單</span>
                   <button
                     type="button"
                     onClick={() =>
                       setVariants([...variants, { name: '', price: price || 350, stock: 1 }])
                     }
-                    className="px-2.5 py-1 bg-[#7F0019] text-white rounded-sm font-medium"
+                    className="px-2.5 py-1 bg-[#D94F7C] text-white rounded-2xl font-medium"
                   >
                     + 新增一個規格款式
                   </button>
                 </div>
 
                 {/* ★ 強制顯示之四欄標頭 */}
-                <div className="grid grid-cols-12 gap-2 px-2 py-1.5 bg-[#222222] text-white font-bold rounded-sm text-[11px]">
+                <div className="grid grid-cols-12 gap-2 px-2 py-1.5 bg-[#3B2B33] text-white font-bold rounded-2xl text-[11px]">
                   <div className="col-span-5">款式名稱</div>
                   <div className="col-span-3">
                     價位 (NT$ - {taxMode === 'tax_excluded' ? '未稅' : '含稅'})
@@ -648,7 +648,7 @@ export default function AdminProductModal({
                   return (
                     <div
                       key={idx}
-                      className="p-2 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-1.5"
+                      className="p-2 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-1.5"
                     >
                       <div className="grid grid-cols-12 gap-2 items-center">
                         <div className="col-span-5">
@@ -662,7 +662,7 @@ export default function AdminProductModal({
                               next[idx].name = e.target.value;
                               setVariants(next);
                             }}
-                            className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                            className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                           />
                         </div>
                         <div className="col-span-3">
@@ -677,7 +677,7 @@ export default function AdminProductModal({
                               setVariants(next);
                               if (idx === 0) setPrice(Number(e.target.value));
                             }}
-                            className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-white font-bold text-[#7F0019]"
+                            className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-white font-bold text-[#D94F7C]"
                           />
                         </div>
                         <div className="col-span-2">
@@ -691,7 +691,7 @@ export default function AdminProductModal({
                               next[idx].stock = Number(e.target.value);
                               setVariants(next);
                             }}
-                            className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                            className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                           />
                         </div>
                         <div className="col-span-2 text-center">
@@ -699,15 +699,15 @@ export default function AdminProductModal({
                             type="button"
                             disabled={variants.length <= 1}
                             onClick={() => setVariants(variants.filter((_, i) => i !== idx))}
-                            className="px-2 py-1 text-[#7F0019] border border-[#E6E3DC] bg-white rounded-sm disabled:opacity-30"
+                            className="px-2 py-1 text-[#D94F7C] border border-[#F3DEE7] bg-white rounded-2xl disabled:opacity-30"
                           >
                             刪除
                           </button>
                         </div>
                       </div>
-                      <div className="text-[11px] text-[#666666] pl-1 flex flex-wrap justify-between gap-2">
+                      <div className="text-[11px] text-[#8C7680] pl-1 flex flex-wrap justify-between gap-2">
                         <span>款式「{v.name || `款式 #${idx + 1}`}」含未稅對照：</span>
-                        <span className="font-medium text-[#222222]">
+                        <span className="font-medium text-[#3B2B33]">
                           含稅 NT$ {rowTax.taxIncludedPrice.toLocaleString()} ｜ 未稅 NT${' '}
                           {rowTax.taxExcludedPrice.toLocaleString()}
                           {rowTax.taxAmount > 0 && `（稅額 $${rowTax.taxAmount.toLocaleString()}）`}
@@ -720,22 +720,22 @@ export default function AdminProductModal({
             )}
 
             {/* 發票與統編能力設定 */}
-            <div className="p-3 bg-white border border-[#E6E3DC] rounded-sm space-y-2.5">
-              <div className="font-bold text-[#222222]">統一發票／收據與公司統編報帳設定</div>
+            <div className="p-3 bg-white border border-[#F3DEE7] rounded-2xl space-y-2.5">
+              <div className="font-bold text-[#3B2B33]">統一發票／收據與公司統編報帳設定</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {INVOICE_CAPABILITY_OPTIONS.map((cap) => (
                   <button
                     key={cap.value}
                     type="button"
                     onClick={() => setInvoiceCapability(cap.value)}
-                    className={`p-2 text-left border rounded-sm ${
+                    className={`p-2 text-left border rounded-2xl ${
                       invoiceCapability === cap.value
-                        ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-bold'
-                        : 'border-[#E6E3DC] bg-white text-[#222222]'
+                        ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-bold'
+                        : 'border-[#F3DEE7] bg-white text-[#3B2B33]'
                     }`}
                   >
                     <div>{cap.label}</div>
-                    <div className="text-[10px] text-[#666666]">{cap.desc}</div>
+                    <div className="text-[10px] text-[#8C7680]">{cap.desc}</div>
                   </button>
                 ))}
               </div>
@@ -748,10 +748,10 @@ export default function AdminProductModal({
                         key={inv}
                         type="button"
                         onClick={() => toggleInvoiceType(inv)}
-                        className={`px-2.5 py-1 border rounded-sm ${
+                        className={`px-2.5 py-1 border rounded-2xl ${
                           active
-                            ? 'border-[#7F0019] bg-[#7F0019] text-white font-medium'
-                            : 'border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]'
+                            ? 'border-[#D94F7C] bg-[#D94F7C] text-white font-medium'
+                            : 'border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]'
                         }`}
                       >
                         {active ? '☑ ' : '☐ '}
@@ -771,7 +771,7 @@ export default function AdminProductModal({
               <select
                 value={shippingFeeRule}
                 onChange={(e) => setShippingFeeRule(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 {SHIPPING_FEE_OPTIONS.map((s) => (
                   <option key={s} value={s}>
@@ -785,7 +785,7 @@ export default function AdminProductModal({
               <select
                 value={leadTime}
                 onChange={(e) => setLeadTime(e.target.value)}
-                className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 {LEAD_TIME_OPTIONS.map((l) => (
                   <option key={l} value={l}>
@@ -806,10 +806,10 @@ export default function AdminProductModal({
                     key={m}
                     type="button"
                     onClick={() => toggleDelivery(m)}
-                    className={`px-2.5 py-1 border rounded-sm ${
+                    className={`px-2.5 py-1 border rounded-2xl ${
                       checked
-                        ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-medium'
-                        : 'border-[#E6E3DC] text-[#666666]'
+                        ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-medium'
+                        : 'border-[#F3DEE7] text-[#8C7680]'
                     }`}
                   >
                     {checked ? '✓ ' : '+ '}
@@ -826,22 +826,22 @@ export default function AdminProductModal({
               rows={4}
               value={cleanDesc}
               onChange={(e) => setCleanDesc(e.target.value)}
-              className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+              className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
             />
           </div>
 
-          <div className="flex justify-end space-x-2 pt-4 border-t border-[#E6E3DC]">
+          <div className="flex justify-end space-x-2 pt-4 border-t border-[#F3DEE7]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[#E6E3DC]"
+              className="px-4 py-2 border border-[#F3DEE7]"
             >
               取消
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-[#7F0019] text-white font-bold"
+              className="px-5 py-2 bg-[#D94F7C] text-white font-bold"
             >
               {saving ? '儲存同步中...' : '儲存商品設定並同步前台'}
             </button>
