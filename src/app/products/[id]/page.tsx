@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
@@ -45,6 +45,63 @@ export default function ProductDetailPage() {
 
   const [product, setProduct] = useState<ProductData | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  // 圖片輪播手勢滑動：手指滑動（觸控）與滑鼠拖曳共用 Pointer Events。
+  // touch-action: pan-y 讓垂直滑動仍可捲動頁面，只有水平滑動才切圖。
+  const SWIPE_THRESHOLD = 50;
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef<{ startX: number; startY: number; tracking: boolean }>({
+    startX: 0,
+    startY: 0,
+    tracking: false,
+  });
+  const validImagesCountRef = useRef(1);
+
+  const goPrevImage = () =>
+    setActiveImageIdx((prev) => (prev === 0 ? validImagesCountRef.current - 1 : prev - 1));
+  const goNextImage = () =>
+    setActiveImageIdx((prev) => (prev === validImagesCountRef.current - 1 ? 0 : prev + 1));
+
+  const onGalleryPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (validImagesCountRef.current <= 1) return;
+    // 箭頭按鈕有自己的 onClick，不參與拖曳
+    if ((e.target as HTMLElement).closest('button')) return;
+    dragRef.current = { startX: e.clientX, startY: e.clientY, tracking: true };
+  };
+
+  const onGalleryPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.tracking) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    if (!isDragging) {
+      // 還沒確定方向：垂直移動為主就放手，讓頁面上下捲動
+      if (Math.abs(dy) > Math.abs(dx)) {
+        dragRef.current.tracking = false;
+        return;
+      }
+      if (Math.abs(dx) < 10) return;
+      setIsDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    // 滑到第一張還往右、最後一張還往左時加阻力，不跳圖、不卡住
+    let resisted = dx;
+    if ((activeImageIdx === 0 && dx > 0) || (activeImageIdx === validImagesCountRef.current - 1 && dx < 0)) {
+      resisted = dx * 0.3;
+    }
+    setDragX(resisted);
+  };
+
+  const endGalleryDrag = () => {
+    if (!dragRef.current.tracking && !isDragging) return;
+    dragRef.current.tracking = false;
+    if (isDragging) {
+      if (dragX <= -SWIPE_THRESHOLD) goNextImage();
+      else if (dragX >= SWIPE_THRESHOLD) goPrevImage();
+    }
+    setIsDragging(false);
+    setDragX(0);
+  };
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
   const [buyQty, setBuyQty] = useState<number>(1);
 
@@ -154,6 +211,7 @@ export default function ProductDetailPage() {
   );
 
   const validImages = (product.images || []).filter(Boolean).slice(0, 5);
+  validImagesCountRef.current = validImages.length;
   const showMultiVariants =
     meta.hasMultiSpec &&
     product.product_variants &&
@@ -268,34 +326,40 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* 左側：5張照片互動相簿 */}
         <div className="space-y-3">
-          <div className="relative aspect-square bg-white border border-[#F3DEE7] rounded-2xl overflow-hidden flex items-center justify-center">
+          <div
+            className="relative aspect-square bg-white border border-[#F3DEE7] rounded-2xl overflow-hidden flex items-center justify-center select-none"
+            style={{ touchAction: 'pan-y', cursor: validImages.length > 1 ? (isDragging ? 'grabbing' : 'grab') : undefined }}
+            onPointerDown={onGalleryPointerDown}
+            onPointerMove={onGalleryPointerMove}
+            onPointerUp={endGalleryDrag}
+            onPointerCancel={endGalleryDrag}
+          >
             {validImages.length > 0 ? (
               <>
                 <img
                   src={validImages[activeImageIdx] || validImages[0]}
                   alt={product.title}
+                  draggable={false}
                   className="w-full h-full object-cover"
+                  style={{
+                    transform: `translateX(${dragX}px)`,
+                    transition: isDragging ? 'none' : 'transform 0.2s ease-out',
+                  }}
                 />
                 {validImages.length > 1 && (
                   <>
                     <button
                       type="button"
-                      onClick={() =>
-                        setActiveImageIdx((prev) =>
-                          prev === 0 ? validImages.length - 1 : prev - 1
-                        )
-                      }
+                      onClick={goPrevImage}
+                      aria-label="上一張圖片"
                       className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#F3DEE7] text-[#3B2B33] flex items-center justify-center rounded-2xl text-xs shadow-soft"
                     >
                       ◀
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
-                        setActiveImageIdx((prev) =>
-                          prev === validImages.length - 1 ? 0 : prev + 1
-                        )
-                      }
+                      onClick={goNextImage}
+                      aria-label="下一張圖片"
                       className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#F3DEE7] text-[#3B2B33] flex items-center justify-center rounded-2xl text-xs shadow-soft"
                     >
                       ▶
