@@ -21,7 +21,7 @@ export interface FloorConfigItem {
   floorNum: string;           // 例：1F, 2F, 3F, 4F
   title: string;              // 樓層主標題
   subtitle: string;           // 樓層副標題
-  accentColor: string;        // 樓層代表色 (#7F0019, #222222, #4A463F)
+  accentColor: string;        // 樓層代表色 (#D94F7C, #3B2B33, #8B7BC7)
   hotTags: string[];          // 左側「大家都在找」關鍵字
   bannerTitle: string;        // 中欄視覺卡標題
   bannerDesc: string;         // 中欄視覺卡說明
@@ -216,7 +216,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
       floorNum: '1F',
       title: '精品服飾・生活良物館',
       subtitle: '專櫃精品包袋、無印風衣著與居家溫潤器物',
-      accentColor: '#7F0019',
+      accentColor: '#D94F7C',
       hotTags: ['手提托特包', 'A4通勤包', '無染色帆布', '美濃燒陶器', '二聯/三聯發票', '雙北面交'],
       bannerTitle: '質樸衣著與日常器物',
       bannerDesc: '精選海內外專櫃包袋與手作生活器皿，全館透明標示含稅與未稅價格。',
@@ -233,7 +233,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
       floorNum: '2F',
       title: '日本連線・動漫周邊・預購代購館',
       subtitle: '東京展場連線、限定立牌趴娃、較長備貨預購（沒買到保證 100% 全額退費取消）',
-      accentColor: '#222222',
+      accentColor: '#3B2B33',
       hotTags: ['咒術迴戰', '五條悟/夏油傑', '原宿限定代購', '免預付買到再付', '沒買到全額退', '同人誌畫集'],
       bannerTitle: '日本連線代購・零風險保障',
       bannerDesc: '支援「先登記買到再付」與「沒買到 24 小時全額無息退費」，徹底解決預購與代購砍單糾紛。',
@@ -250,7 +250,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
       floorNum: '3F',
       title: '3C數位・原石雅石・收藏孤品館',
       subtitle: '日本製輕薄商務筆電、UMPC、花蓮天然玉髓雅石與企業統編報帳設備',
-      accentColor: '#4A463F',
+      accentColor: '#8B7BC7',
       hotTags: ['商務筆電', '三聯式統編報帳', '台灣豐田玉', '立霧溪白玉髓', '當面驗機點交', '收藏老件'],
       bannerTitle: '高單價 3C 與天然雅石收藏',
       bannerDesc: '支援企業採購開立三聯式統一發票報帳，高單價品項可約定捷運站當面點交驗貨。',
