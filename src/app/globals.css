@@ -1,3 +1,52 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* DUPE 可愛二手市集：柔和粉彩底色光暈（不蓋內容、不影響點擊） */
+body {
+  background-color: #fff9f6;
+  background-image:
+    radial-gradient(560px 320px at 8% -4%, rgba(246, 201, 218, 0.45), transparent 70%),
+    radial-gradient(520px 300px at 96% 6%, rgba(220, 210, 247, 0.4), transparent 70%),
+    radial-gradient(480px 300px at 50% 108%, rgba(191, 233, 212, 0.35), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #f6c9da;
+  color: #3b2b33;
+}
+
+/* 鍵盤焦點：柔和玫瑰粉光環，維持可操作性 */
+:focus-visible {
+  outline: 2px solid #d94f7c;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* 小裝飾輕飄動畫（愛心 / 星星 / 雲朵），慢速、不搶眼 */
+@keyframes dupe-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.dupe-float {
+  animation: dupe-float 6s ease-in-out infinite;
+}
+
+.dupe-float-slow {
+  animation: dupe-float 9s ease-in-out infinite;
+}
+
+/* 減少動態偏好：關閉裝飾動畫 */
+@media (prefers-reduced-motion: reduce) {
+  .dupe-float,
+  .dupe-float-slow {
+    animation: none;
+  }
+}
