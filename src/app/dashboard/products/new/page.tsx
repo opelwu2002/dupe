@@ -80,6 +80,49 @@ export default function NewProductPage() {
   ]);
   const [message, setMessage] = useState<string | null>(null);
 
+  // 三步驟刊登精靈：第 1 步照片與基本資訊 → 第 2 步供貨型態與價格 → 第 3 步發票與交易條件
+  const [step, setStep] = useState(1);
+  const [stepError, setStepError] = useState<string | null>(null);
+
+  const goNextStep = () => {
+    if (step === 1) {
+      if (!title.trim()) {
+        setStepError('請先填寫商品標題名稱，再前往下一步。');
+        return;
+      }
+      if (!description.trim()) {
+        setStepError('請先填寫詳細商品說明，再前往下一步。');
+        return;
+      }
+    }
+    if (step === 2) {
+      if (!hasMultiSpec && (!price || Number(price) <= 0)) {
+        setStepError('請先填寫商品價位（需大於 0），再前往下一步。');
+        return;
+      }
+      if (
+        hasMultiSpec &&
+        variants.some((v) => !v.name.trim() || !v.price || Number(v.price) <= 0)
+      ) {
+        setStepError('多規格款式請填妥每一款的名稱與價位，再前往下一步。');
+        return;
+      }
+      if (fulfillmentType !== 'in_stock' && !estimatedArrival.trim()) {
+        setStepError('預購／代購／團購／客製商品請先填寫預計到貨期間，再前往下一步。');
+        return;
+      }
+    }
+    setStepError(null);
+    setStep((s) => Math.min(3, s + 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goPrevStep = () => {
+    setStepError(null);
+    setStep((s) => Math.max(1, s - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   useEffect(() => {
     async function checkStore() {
       const {
@@ -237,13 +280,48 @@ export default function NewProductPage() {
           <div>
             <span className="text-[11px] text-[#7F0019] font-medium">賣場：{storeName}</span>
             <h1 className="text-xl font-bold text-[#222222] mt-0.5">
-              刊登銷售品項（支援現貨／預購／日本代購與缺貨取消退費保障）
+              刊登銷售品項（3 步驟完成，支援現貨／預購／日本代購）
             </h1>
             <p className="text-xs text-[#666666] mt-1">
-              支援 5 張照片上傳・含稅/未稅即時換算・二聯/三聯發票・預購與代購沒買到自動取消退費條款
+              支援手機拍照上傳 5 張照片・含稅/未稅即時換算・二聯/三聯發票・預購與代購沒買到自動取消退費條款
             </p>
           </div>
         </div>
+
+        {/* 三步驟指示器 */}
+        <div className="grid grid-cols-3 gap-2 mb-6 text-center text-xs" aria-label="刊登步驟">
+          {[
+            { n: 1, label: '照片與基本資訊' },
+            { n: 2, label: '供貨型態與價格' },
+            { n: 3, label: '發票與交易條件' },
+          ].map((s) => (
+            <button
+              key={s.n}
+              type="button"
+              onClick={() => {
+                if (s.n < step) {
+                  setStepError(null);
+                  setStep(s.n);
+                }
+              }}
+              className={`py-2.5 px-1 border rounded-sm font-bold transition-colors ${
+                step === s.n
+                  ? 'border-[#7F0019] bg-[#7F0019] text-white'
+                  : step > s.n
+                  ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019]'
+                  : 'border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]'
+              }`}
+            >
+              {step > s.n ? '✓ ' : ''}步驟 {s.n}：{s.label}
+            </button>
+          ))}
+        </div>
+
+        {stepError && (
+          <div className="mb-6 p-3 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019] rounded-sm">
+            {stepError}
+          </div>
+        )}
 
         {message && (
           <div className="mb-6 p-3 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019] rounded-sm">
@@ -252,6 +330,9 @@ export default function NewProductPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-8">
+          {/* 步驟 1：照片與基本資訊 */}
+          {step === 1 && (
+            <>
           {/* 區塊 1：5張圖片上傳與網址管理 */}
           <section className="p-5 bg-[#FAF9F5]/60 border border-[#E6E3DC] rounded-sm">
             <ImageUploader5 images={images} maxImages={5} onChange={setImages} />
@@ -325,8 +406,27 @@ export default function NewProductPage() {
                 />
               </div>
             </div>
-          </section>
 
+            <div>
+              <label className="block text-xs font-medium text-[#222222] mb-1">
+                詳細商品說明與預購／代購注意事項 <span className="text-[#7F0019]">*</span>
+              </label>
+              <textarea
+                rows={6}
+                required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+                placeholder="請詳述尺寸規格、預購或代購時程、沒買到時之通知與退費方式..."
+              />
+            </div>
+          </section>
+            </>
+          )}
+
+          {/* 步驟 2：供貨型態與價格 */}
+          {step === 2 && (
+            <>
           {/* 區塊 3：銷售型態（現貨 / 預購 / 日本代購 / 團購）與沒買到取消保障 */}
           <section className="space-y-4 border-t border-[#E6E3DC] pt-6">
             <h2 className="text-sm font-bold text-[#222222] border-l-4 border-[#7F0019] pl-2.5">
@@ -515,7 +615,7 @@ export default function NewProductPage() {
           <section className="space-y-4 border-t border-[#E6E3DC] pt-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-[#222222] border-l-4 border-[#7F0019] pl-2.5">
-                三、價位（含稅／未稅標示）、規格款式與庫存／可接單配額
+                二、價位（含稅／未稅標示）、規格款式與庫存／可接單配額
               </h2>
               <div className="flex items-center space-x-2 bg-[#FAF9F5] p-1 border border-[#E6E3DC] rounded-sm text-xs">
                 <button
@@ -751,11 +851,16 @@ export default function NewProductPage() {
               </div>
             )}
           </section>
+            </>
+          )}
 
+          {/* 步驟 3：發票與交易條件 */}
+          {step === 3 && (
+            <>
           {/* 區塊 5：發票與報帳憑證設定 */}
           <section className="space-y-4 border-t border-[#E6E3DC] pt-6">
             <h2 className="text-sm font-bold text-[#222222] border-l-4 border-[#7F0019] pl-2.5">
-              四、發票開立與稅務報帳憑證設定（二聯式對個人／三聯式對公司）
+              三、發票開立與稅務報帳憑證設定（二聯式對個人／三聯式對公司）
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -814,7 +919,7 @@ export default function NewProductPage() {
           {/* 區塊 6：交易條件、運費負擔、出貨時效與售後保固 */}
           <section className="space-y-4 border-t border-[#E6E3DC] pt-6">
             <h2 className="text-sm font-bold text-[#222222] border-l-4 border-[#7F0019] pl-2.5">
-              五、交易條件、運費負擔、出貨時效與售後保固
+              三、交易條件、運費負擔、出貨時效與售後保固
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -906,30 +1011,42 @@ export default function NewProductPage() {
                 })}
               </div>
             </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#222222] mb-1">
-                詳細商品說明與預購／代購注意事項 <span className="text-[#7F0019]">*</span>
-              </label>
-              <textarea
-                rows={6}
-                required
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
-                placeholder="請詳述尺寸規格、預購或代購時程、沒買到時之通知與退費方式..."
-              />
-            </div>
           </section>
+            </>
+          )}
 
           <div className="pt-2">
-            <button
-              type="submit"
-              disabled={publishing}
-              className="w-full py-3 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-medium tracking-wider rounded-sm transition-colors disabled:opacity-50"
-            >
-              {publishing ? '正在發布商品至看板...' : '確認刊登並公開至看板'}
-            </button>
+            <div className="flex gap-2">
+              {step > 1 && (
+                <button
+                  type="button"
+                  onClick={goPrevStep}
+                  className="px-5 py-3 border border-[#222222] bg-white hover:bg-[#FAF9F5] text-[#222222] text-sm font-medium rounded-sm transition-colors"
+                >
+                  ← 上一步
+                </button>
+              )}
+              {step < 3 ? (
+                <button
+                  type="button"
+                  onClick={goNextStep}
+                  className="flex-1 py-3 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-medium tracking-wider rounded-sm transition-colors"
+                >
+                  下一步：{step === 1 ? '供貨型態與價格' : '發票與交易條件'} →
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={publishing}
+                  className="flex-1 py-3 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-medium tracking-wider rounded-sm transition-colors disabled:opacity-50"
+                >
+                  {publishing ? '正在發布商品至看板...' : '確認刊登並公開至看板'}
+                </button>
+              )}
+            </div>
+            <p className="text-[11px] text-[#666666] text-center mt-2">
+              第 {step} 步／共 3 步・已填資料不會因切換步驟遺失・刊登免費、成交 0 抽成
+            </p>
           </div>
         </form>
       </div>
