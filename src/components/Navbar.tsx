@@ -54,6 +54,12 @@ export default function Navbar() {
             逛街首頁
           </Link>
           <Link
+            className="text-[#D94F7C] hover:text-[#B93A66] font-bold transition-colors"
+            href="/become-seller"
+          >
+            ♥ 成為賣家
+          </Link>
+          <Link
             className="text-[#3B2B33] hover:text-[#D94F7C] font-medium transition-colors"
             href="/contact"
           >
