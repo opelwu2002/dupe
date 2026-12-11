@@ -4,9 +4,22 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://dupe-one.vercel.app'),
   title: '嘟屁 (Dupe) - 極簡非對稱 P2P 拍賣資訊平台｜宇沛實業股份有限公司',
   description:
     '回歸質樸交易，無中介抽成、無官方金流綁定的點對點商品展示看板。宇沛實業股份有限公司(UPAY Medical Technology Corporation) Estd. 2024。',
+  alternates: {
+    canonical: 'https://dupe-one.vercel.app',
+  },
+  openGraph: {
+    title: '嘟屁 (Dupe) - 極簡非對稱 P2P 拍賣資訊平台｜宇沛實業股份有限公司',
+    description:
+      '回歸質樸交易，無中介抽成、無官方金流綁定的點對點商品展示看板。宇沛實業股份有限公司(UPAY Medical Technology Corporation) Estd. 2024。',
+    url: 'https://dupe-one.vercel.app',
+    siteName: '嘟屁 (Dupe)',
+    locale: 'zh_TW',
+    type: 'website',
+  },
   verification: {
     google: '67Yo8sRC_Tt0cHB4KjdM29KeyGpIaI4nkJeXGB3zhPU',
   },
@@ -31,6 +44,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>｜</span>
               <Link className="hover:text-[#7F0019] font-bold text-[#222222] underline" href="/contact">
                 與我們聯絡・意見反映留言板
+              </Link>
+              <span>｜</span>
+              <Link className="hover:text-[#7F0019] underline" href="/guide/sell">
+                刊登教學
+              </Link>
+              <span>｜</span>
+              <Link className="hover:text-[#7F0019] underline" href="/guide/safety">
+                安全交易守則
+              </Link>
+              <span>｜</span>
+              <Link className="hover:text-[#7F0019] underline" href="/guide/no-fee">
+                不抽成說明
               </Link>
               <span>｜</span>
               <a href="mailto:opelwu2002@gmail.com" className="hover:text-[#7F0019] underline">
