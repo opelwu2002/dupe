@@ -65,6 +65,12 @@ export default function ProductDetailPage() {
   const [buyerName, setBuyerName] = useState('');
   const [buyerPhone, setBuyerPhone] = useState('');
 
+  // 檢舉可疑商品：不新增後端 API，以現有聯絡管道（檢舉信 + /contact 表單）處理
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState('疑似詐騙／要求先匯款');
+  const [reportDetail, setReportDetail] = useState('');
+  const [reportCopyStatus, setReportCopyStatus] = useState<string | null>(null);
+
   useEffect(() => {
     async function loadProduct() {
       if (!productId) return;
@@ -229,6 +235,24 @@ export default function ProductDetailPage() {
     return lines.join('\n');
   };
 
+  const buildReportText = () => {
+    const lines = [
+      '【DUPE 嘟屁檢舉可疑商品】',
+      `商品名稱：${product?.title || ''}`,
+      `商品連結：https://dupe-one.vercel.app/products/${productId}`,
+      `商品價格：含稅 NT$ ${product ? calculateTaxBreakdown(product.price, decodeDescriptionAndMeta(product.description, product.product_variants).meta.taxMode).taxIncludedPrice.toLocaleString() : ''}`,
+      `賣場名稱：${product?.stores?.name || '實名認證賣場'}`,
+      `檢舉原因：${reportReason}`,
+    ];
+    if (reportDetail.trim()) lines.push(`補充說明：${reportDetail.trim()}`);
+    lines.push('請平台協助查核，謝謝。');
+    return lines.join('\n');
+  };
+
+  const reportMailto = `mailto:opelwu2002@gmail.com?subject=${encodeURIComponent(
+    `【DUPE檢舉】${product?.title || productId}`
+  )}&body=${encodeURIComponent(buildReportText())}`;
+
   return (
     <main className="max-w-5xl mx-auto px-4 py-10">
       <div className="mb-4 text-xs text-[#666666] flex items-center space-x-2">
@@ -354,6 +378,29 @@ export default function ProductDetailPage() {
                 </span>
               </div>
             </div>
+
+            {/* 買家主要行動：聯繫賣家與檢舉，放在價格下方明顯位置 */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="sm:col-span-2 h-12 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-bold tracking-wider rounded-sm transition-colors flex items-center justify-center"
+              >
+                💬 聯繫賣家：查看 LINE／電話
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsReportOpen(true)}
+                className="h-12 border-2 border-[#7F0019] bg-white hover:bg-[#FAF9F5] text-[#7F0019] text-sm font-bold rounded-sm transition-colors flex items-center justify-center"
+              >
+                ⚑ 檢舉可疑商品
+              </button>
+            </div>
+            <p className="text-[11px] text-[#666666] mb-4 -mt-2">
+              賣家實拿 0 抽成：成交價 NT$ {priceTax.taxIncludedPrice.toLocaleString()} 全數歸賣家，
+              平台不抽成。<Link href="/guide/no-fee" className="text-[#7F0019] underline">不抽成說明</Link>
+              ・交易前請看<Link href="/guide/safety" className="text-[#7F0019] underline">安全交易守則</Link>
+            </p>
 
             {/* 預購 / 海外代購 / 較長備貨 與「沒買到／缺貨砍單取消退費保障」專區 */}
             {isPreorderOrProxy && (
@@ -674,11 +721,112 @@ export default function ProductDetailPage() {
 
             <button
               type="button"
+              onClick={() => {
+                setIsModalOpen(false);
+                setIsReportOpen(true);
+              }}
+              className="w-full py-2 mb-4 border border-[#7F0019] bg-white text-xs font-bold text-[#7F0019] hover:bg-[#FAF9F5] rounded-sm"
+            >
+              覺得此商品可疑？⚑ 檢舉此商品 →
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsModalOpen(false)}
               className="w-full py-2 border border-[#E6E3DC] bg-white text-xs text-[#222222] hover:bg-[#FAF9F5]"
             >
               關閉視窗
             </button>
+          </div>
+        </div>
+      )}
+      {/* 檢舉可疑商品：以現有聯絡管道處理，不新增後端 API */}
+      {isReportOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E6E3DC] w-full max-w-lg rounded-sm p-6 shadow-sm max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DC] mb-4">
+              <h3 className="text-sm font-bold text-[#222222]">⚑ 檢舉可疑商品</h3>
+              <button
+                type="button"
+                onClick={() => setIsReportOpen(false)}
+                className="text-[#666666] hover:text-[#222222] text-sm"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-xs text-[#666666] leading-relaxed mb-4">
+              若此商品疑似詐騙、盜圖、與描述嚴重不符或要求先匯款，請告訴我們。
+              檢舉會以私密方式處理，不會公開你的身份；涉及交易糾紛請保留對話與匯款紀錄。
+            </p>
+
+            <div className="space-y-3 text-xs mb-4">
+              <div>
+                <label className="block font-bold text-[#222222] mb-1">檢舉原因</label>
+                <select
+                  value={reportReason}
+                  onChange={(e) => setReportReason(e.target.value)}
+                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                >
+                  <option>疑似詐騙／要求先匯款</option>
+                  <option>商品與描述嚴重不符</option>
+                  <option>盜圖／冒用他人商品照片</option>
+                  <option>假冒品牌或來路不明</option>
+                  <option>其他可疑情形</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-bold text-[#222222] mb-1">
+                  補充說明（選填：可疑之處、對話截圖重點）
+                </label>
+                <textarea
+                  rows={3}
+                  value={reportDetail}
+                  onChange={(e) => setReportDetail(e.target.value)}
+                  placeholder="例：賣家要求先匯款到個人帳戶才出貨，且拒絕面交驗貨。"
+                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+                />
+              </div>
+              <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm">
+                <div className="font-bold text-[#222222] mb-1">將送出的檢舉內容預覽</div>
+                <pre className="text-[11px] text-[#222222] whitespace-pre-wrap font-sans">
+                  {buildReportText()}
+                </pre>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <a
+                href={reportMailto}
+                className="block w-full py-2.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold text-center rounded-sm"
+              >
+                寄出檢舉信（開啟信箱）
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(buildReportText());
+                  setReportCopyStatus('report');
+                  setTimeout(() => setReportCopyStatus(null), 2500);
+                }}
+                className="w-full py-2 border border-[#E6E3DC] bg-white text-xs text-[#222222] hover:bg-[#FAF9F5] rounded-sm"
+              >
+                {reportCopyStatus === 'report' ? '✓ 已複製檢舉內容' : '複製檢舉內容'}
+              </button>
+              <Link
+                href="/contact"
+                className="block w-full py-2 text-center text-xs text-[#7F0019] underline"
+              >
+                或改用聯絡頁面表單檢舉（類別選「檢舉違規與警政協查」）→
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsReportOpen(false)}
+                className="w-full py-2 text-xs text-[#666666] hover:text-[#222222]"
+              >
+                取消
+              </button>
+            </div>
           </div>
         </div>
       )}
