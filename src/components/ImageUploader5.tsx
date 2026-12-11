@@ -141,10 +141,10 @@ export default function ImageUploader5({
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <label className="block text-xs font-bold text-[#222222]">
+          <label className="block text-xs font-bold text-[#3B2B33]">
             商品展示照片（已設定 {images.length} / {maxImages} 張）
           </label>
-          <p className="text-[11px] text-[#666666]">
+          <p className="text-[11px] text-[#8C7680]">
             支援直接從電腦／手機上傳二手實拍照，或貼上外部圖片網址（第 1 張為封面主圖）
           </p>
         </div>
@@ -161,7 +161,7 @@ export default function ImageUploader5({
             type="button"
             disabled={uploading || images.length >= maxImages}
             onClick={() => fileInputRef.current?.click()}
-            className="px-3.5 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium rounded-sm transition-colors disabled:opacity-40"
+            className="px-3.5 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium rounded-2xl transition-colors disabled:opacity-40"
           >
             {uploading ? '圖片處理上傳中...' : '📷 選擇電腦 / 手機照片上傳'}
           </button>
@@ -169,7 +169,7 @@ export default function ImageUploader5({
       </div>
 
       {errorMsg && (
-        <div className="p-2.5 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019] rounded-sm">
+        <div className="p-2.5 text-xs bg-[#FFF9F6] border border-[#D94F7C] text-[#D94F7C] rounded-2xl">
           {errorMsg}
         </div>
       )}
@@ -181,8 +181,8 @@ export default function ImageUploader5({
           return (
             <div
               key={slotIdx}
-              className={`relative aspect-square border rounded-sm overflow-hidden flex flex-col items-center justify-center bg-[#FAF9F5] ${
-                imgUrl ? 'border-[#222222]' : 'border-dashed border-[#E6E3DC]'
+              className={`relative aspect-square border rounded-2xl overflow-hidden flex flex-col items-center justify-center bg-[#FFF9F6] ${
+                imgUrl ? 'border-[#3B2B33]' : 'border-dashed border-[#F3DEE7]'
               }`}
             >
               {imgUrl ? (
@@ -192,13 +192,13 @@ export default function ImageUploader5({
                     alt={`商品圖 ${slotIdx + 1}`}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-1 left-1 px-1.5 py-0.5 text-[10px] font-medium bg-[#222222]/80 text-white rounded-sm">
+                  <div className="absolute top-1 left-1 px-1.5 py-0.5 text-[10px] font-medium bg-[#3B2B33]/80 text-white rounded-2xl">
                     {slotIdx === 0 ? '封面主圖' : `圖 ${slotIdx + 1}`}
                   </div>
                   <button
                     type="button"
                     onClick={() => handleRemove(slotIdx)}
-                    className="absolute top-1 right-1 w-5 h-5 bg-[#7F0019] text-white text-xs flex items-center justify-center rounded-sm hover:bg-red-800"
+                    className="absolute top-1 right-1 w-5 h-5 bg-[#D94F7C] text-white text-xs flex items-center justify-center rounded-2xl hover:bg-red-800"
                     title="刪除此照片"
                   >
                     ✕
@@ -227,7 +227,7 @@ export default function ImageUploader5({
                   type="button"
                   disabled={uploading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full h-full flex flex-col items-center justify-center text-[#666666] hover:text-[#222222] hover:bg-white/60 transition-colors p-2 text-center"
+                  className="w-full h-full flex flex-col items-center justify-center text-[#8C7680] hover:text-[#3B2B33] hover:bg-white/60 transition-colors p-2 text-center"
                 >
                   <span className="text-lg mb-1">＋</span>
                   <span className="text-[11px]">
@@ -248,12 +248,12 @@ export default function ImageUploader5({
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
             placeholder="亦可直接貼上外部圖片網址 (https://...) 點擊右側加入"
-            className="flex-1 px-3 py-1.5 text-xs border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+            className="flex-1 px-3 py-1.5 text-xs border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
           />
           <button
             type="button"
             onClick={handleAddUrl}
-            className="px-3 py-1.5 border border-[#222222] bg-white hover:bg-[#FAF9F5] text-[#222222] text-xs font-medium rounded-sm whitespace-nowrap"
+            className="px-3 py-1.5 border border-[#3B2B33] bg-white hover:bg-[#FFF9F6] text-[#3B2B33] text-xs font-medium rounded-2xl whitespace-nowrap"
           >
             + 加入圖片網址
           </button>
