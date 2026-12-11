@@ -40,9 +40,9 @@ export default function SellGuidePage() {
   return (
     <main className="max-w-3xl mx-auto px-4 py-10 space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-bold tracking-widest text-[#7F0019]">DUPE 嘟屁・賣家指南</p>
-        <h1 className="text-2xl font-bold text-[#222222]">刊登教學：免費上架，把閒置賣出去</h1>
-        <p className="text-sm text-[#666666] leading-relaxed">
+        <p className="text-xs font-bold tracking-widest text-[#D94F7C]">DUPE 嘟屁・賣家指南</p>
+        <h1 className="text-2xl font-bold text-[#3B2B33]">刊登教學：免費上架，把閒置賣出去</h1>
+        <p className="text-sm text-[#8C7680] leading-relaxed">
           DUPE 嘟屁是一個不抽成的 P2P 拍賣資訊平台。賣東西，賣多少就拿多少，現在免費刊登。
           這篇教你從開賣場到上架商品的完整流程。
         </p>
@@ -50,16 +50,16 @@ export default function SellGuidePage() {
 
       <section className="space-y-4">
         {STEPS.map((step) => (
-          <article key={step.title} className="bg-white border border-[#E6E3DC] rounded-sm p-5 space-y-1">
-            <h2 className="text-base font-bold text-[#222222]">{step.title}</h2>
-            <p className="text-sm text-[#666666] leading-relaxed">{step.body}</p>
+          <article key={step.title} className="bg-white border border-[#F3DEE7] rounded-2xl p-5 space-y-1">
+            <h2 className="text-base font-bold text-[#3B2B33]">{step.title}</h2>
+            <p className="text-sm text-[#8C7680] leading-relaxed">{step.body}</p>
           </article>
         ))}
       </section>
 
-      <section className="bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm p-5 space-y-2">
-        <h2 className="text-base font-bold text-[#222222]">刊登前先檢查三件事</h2>
-        <ul className="list-disc pl-5 text-sm text-[#666666] leading-relaxed space-y-1">
+      <section className="bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl p-5 space-y-2">
+        <h2 className="text-base font-bold text-[#3B2B33]">刊登前先檢查三件事</h2>
+        <ul className="list-disc pl-5 text-sm text-[#8C7680] leading-relaxed space-y-1">
           <li>價格是否已寫明含稅或未稅，是否可開發票。</li>
           <li>現貨或預購／代購是否標示清楚，等待期寫了嗎？</li>
           <li>面交地點與聯繫方式是否正確，買家聯繫得到你嗎？</li>
@@ -67,13 +67,13 @@ export default function SellGuidePage() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link href="/dashboard/products/new" className="px-4 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-bold rounded-sm">
+        <Link href="/dashboard/products/new" className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold rounded-2xl">
           + 免費刊登商品
         </Link>
-        <Link href="/guide/safety" className="px-4 py-2 border border-[#E6E3DC] bg-white text-sm font-medium rounded-sm hover:text-[#7F0019]">
+        <Link href="/guide/safety" className="px-4 py-2 border border-[#F3DEE7] bg-white text-sm font-medium rounded-2xl hover:text-[#D94F7C]">
           先看安全交易守則 →
         </Link>
-        <Link href="/" className="px-4 py-2 text-sm text-[#666666] hover:text-[#7F0019]">
+        <Link href="/" className="px-4 py-2 text-sm text-[#8C7680] hover:text-[#D94F7C]">
           回首頁看板
         </Link>
       </div>
