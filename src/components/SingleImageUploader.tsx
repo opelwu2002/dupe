@@ -86,8 +86,8 @@ export default function SingleImageUploader({
     <div className="space-y-2">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <div>
-          <label className="block text-xs font-bold text-[#222222]">{label}</label>
-          <span className="text-[11px] text-[#666666]">{aspectHint}</span>
+          <label className="block text-xs font-bold text-[#3B2B33]">{label}</label>
+          <span className="text-[11px] text-[#8C7680]">{aspectHint}</span>
         </div>
         <div>
           <input
@@ -101,7 +101,7 @@ export default function SingleImageUploader({
             type="button"
             disabled={uploading}
             onClick={() => fileRef.current?.click()}
-            className="px-3 py-1.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium rounded-sm disabled:opacity-50"
+            className="px-3 py-1.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium rounded-2xl disabled:opacity-50"
           >
             {uploading ? '上傳雲端中...' : '📷 選擇電腦／手機圖片上傳'}
           </button>
@@ -109,7 +109,7 @@ export default function SingleImageUploader({
       </div>
 
       {errorMsg && (
-        <div className="p-2 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019]">
+        <div className="p-2 text-xs bg-[#FFF9F6] border border-[#D94F7C] text-[#D94F7C]">
           {errorMsg}
         </div>
       )}
@@ -120,14 +120,14 @@ export default function SingleImageUploader({
           value={imageUrl}
           onChange={(e) => onChange(e.target.value)}
           placeholder="可直接貼上外部圖片連結 (https://...) 或點擊上方按鈕上傳圖片"
-          className="flex-1 px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+          className="flex-1 px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
         />
       </div>
 
       {imageUrl && (
-        <div className="relative h-32 w-full bg-[#222222] border border-[#E6E3DC] rounded-sm overflow-hidden flex items-center justify-center">
+        <div className="relative h-32 w-full bg-[#3B2B33] border border-[#F3DEE7] rounded-2xl overflow-hidden flex items-center justify-center">
           <img src={imageUrl} alt="預覽圖" className="w-full h-full object-cover opacity-90" />
-          <span className="absolute bottom-1 right-1 px-2 py-0.5 bg-black/70 text-white text-[10px] rounded-sm">
+          <span className="absolute bottom-1 right-1 px-2 py-0.5 bg-black/70 text-white text-[10px] rounded-2xl">
             即時預覽
           </span>
         </div>
