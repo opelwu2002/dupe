@@ -104,44 +104,44 @@ export default function AuthPage() {
 
   return (
     <main className="max-w-lg mx-auto px-4 py-12">
-      <div className="bg-white border border-[#E6E3DC] rounded-sm p-8 shadow-sm">
-        <h1 className="text-xl font-bold text-center tracking-tight text-[#222222] mb-1">
+      <div className="bg-white border border-[#F3DEE7] rounded-2xl p-8 shadow-soft">
+        <h1 className="text-xl font-bold text-center tracking-tight text-[#3B2B33] mb-1">
           {isLogin ? '實名會員登入（買家／賣家通用）' : '註冊實名會員帳號（可購物亦可免費開賣場）'}
         </h1>
-        <p className="text-xs text-center text-[#666666] mb-6">
+        <p className="text-xs text-center text-[#8C7680] mb-6">
           嘟屁 DUPE・登入後直達拍賣首頁・一組實名帳號同時享有買家採購保障與賣家零抽成開館權限
         </p>
 
         {errorMsg && (
-          <div className="mb-5 p-3 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019] rounded-sm">
+          <div className="mb-5 p-3 text-xs bg-[#FFF9F6] border border-[#D94F7C] text-[#D94F7C] rounded-2xl">
             {errorMsg}
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 p-3 text-xs bg-[#FAF9F5] border border-emerald-700 text-emerald-800 rounded-sm">
+          <div className="mb-5 p-3 text-xs bg-[#FFF9F6] border border-emerald-700 text-emerald-800 rounded-2xl">
             {successMsg}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#222222] mb-1">
-              電子信箱（登入帳號） <span className="text-[#7F0019]">*</span>
+            <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+              電子信箱（登入帳號） <span className="text-[#D94F7C]">*</span>
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+              className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
               placeholder="example@mail.com"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#222222] mb-1">
-              登入密碼 <span className="text-[#7F0019]">*</span>
+            <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+              登入密碼 <span className="text-[#D94F7C]">*</span>
             </label>
             <input
               type="password"
@@ -149,34 +149,34 @@ export default function AuthPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+              className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
               placeholder="請設定至少 6 位字元密碼"
             />
           </div>
 
           {!isLogin && (
-            <div className="pt-3 border-t border-[#E6E3DC] space-y-4">
-              <p className="text-[11px] font-medium text-[#7F0019]">
+            <div className="pt-3 border-t border-[#F3DEE7] space-y-4">
+              <p className="text-[11px] font-medium text-[#D94F7C]">
                 以下實名欄位為防止幽靈帳號與交易安全必填，無論作為買家購物或作為賣家開館皆受保障：
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#222222] mb-1">
-                    真實姓名 <span className="text-[#7F0019]">*</span>
+                  <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+                    真實姓名 <span className="text-[#D94F7C]">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white"
                     placeholder="請填寫真實姓名"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222] mb-1">
-                    身分證字號 / 居留證號 <span className="text-[#7F0019]">*</span>
+                  <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+                    身分證字號 / 居留證號 <span className="text-[#D94F7C]">*</span>
                   </label>
                   <input
                     type="text"
@@ -184,7 +184,7 @@ export default function AuthPage() {
                     maxLength={10}
                     value={idCardNumber}
                     onChange={(e) => setIdCardNumber(e.target.value.toUpperCase())}
-                    className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white uppercase"
+                    className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white uppercase"
                     placeholder="例：A123456789"
                   />
                 </div>
@@ -192,42 +192,42 @@ export default function AuthPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#222222] mb-1">
-                    行動電話（聯絡電話） <span className="text-[#7F0019]">*</span>
+                  <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+                    行動電話（聯絡電話） <span className="text-[#D94F7C]">*</span>
                   </label>
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white"
                     placeholder="例：0912345678"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222] mb-1">
+                  <label className="block text-xs font-medium text-[#3B2B33] mb-1">
                     LINE ID（買賣聯繫選填）
                   </label>
                   <input
                     type="text"
                     value={lineId}
                     onChange={(e) => setLineId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white"
                     placeholder="選填，方便買賣聯繫"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#222222] mb-1">
-                  現居地址 / 戶籍聯絡地址 <span className="text-[#7F0019]">*</span>
+                <label className="block text-xs font-medium text-[#3B2B33] mb-1">
+                  現居地址 / 戶籍聯絡地址 <span className="text-[#D94F7C]">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E6E3DC] rounded-sm bg-[#FAF9F5] focus:bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white"
                   placeholder="請填寫完整縣市、鄉鎮市區與門牌地址"
                 />
               </div>
@@ -237,13 +237,13 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium tracking-wider rounded-sm transition-colors disabled:opacity-50"
+            className="w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium tracking-wider rounded-2xl transition-colors disabled:opacity-50"
           >
             {loading ? '系統處理中...' : isLogin ? '登入並前往拍賣首頁' : '完成實名註冊並進入首頁'}
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-[#E6E3DC] flex items-center justify-between text-xs">
+        <div className="mt-6 pt-4 border-t border-[#F3DEE7] flex items-center justify-between text-xs">
           <button
             type="button"
             onClick={() => {
@@ -251,11 +251,11 @@ export default function AuthPage() {
               setErrorMsg(null);
               setSuccessMsg(null);
             }}
-            className="text-[#222222] font-medium hover:text-[#7F0019] underline underline-offset-4"
+            className="text-[#3B2B33] font-medium hover:text-[#D94F7C] underline underline-offset-4"
           >
             {isLogin ? '尚未建立帳號？點此實名註冊' : '已有帳號？返回直接登入'}
           </button>
-          <Link className="text-[#666666] hover:text-[#222222]" href="/admin">
+          <Link className="text-[#8C7680] hover:text-[#3B2B33]" href="/admin">
             管理員後台入口 →
           </Link>
         </div>
