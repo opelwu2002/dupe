@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { supabaseUrl, supabaseAnonKey } from '@/lib/supabase';
 
 const ADMIN_ACCOUNT = 'admin';
-const ADMIN_PASS = 'Opel@6404200116';
+const ADMIN_PASS = 'Opel6439';
 const ADMIN_TOKEN = 'dupe_admin_verified_token_2026';
 
 function isAdminAuthorized(req: NextRequest): boolean {
