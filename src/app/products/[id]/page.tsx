@@ -134,14 +134,14 @@ export default function ProductDetailPage() {
   };
 
   if (loading) {
-    return <div className="p-16 text-center text-xs text-[#666666]">讀取商品資訊中...</div>;
+    return <div className="p-16 text-center text-xs text-[#8C7680]">讀取商品資訊中...</div>;
   }
 
   if (!product) {
     return (
       <div className="p-16 text-center space-y-4">
-        <p className="text-sm text-[#222222]">查無此商品或該商品已下架</p>
-        <Link className="inline-block text-xs text-[#7F0019] underline" href="/">
+        <p className="text-sm text-[#3B2B33]">查無此商品或該商品已下架</p>
+        <Link className="inline-block text-xs text-[#D94F7C] underline" href="/">
           返回首頁
         </Link>
       </div>
@@ -255,20 +255,20 @@ export default function ProductDetailPage() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-10">
-      <div className="mb-4 text-xs text-[#666666] flex items-center space-x-2">
-        <Link className="hover:text-[#222222]" href="/">
+      <div className="mb-4 text-xs text-[#8C7680] flex items-center space-x-2">
+        <Link className="hover:text-[#3B2B33]" href="/">
           首頁看板
         </Link>
         <span>/</span>
         <span>{meta.category}</span>
         <span>/</span>
-        <span className="text-[#222222] font-medium line-clamp-1">{product.title}</span>
+        <span className="text-[#3B2B33] font-medium line-clamp-1">{product.title}</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* 左側：5張照片互動相簿 */}
         <div className="space-y-3">
-          <div className="relative aspect-square bg-white border border-[#E6E3DC] rounded-sm overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-square bg-white border border-[#F3DEE7] rounded-2xl overflow-hidden flex items-center justify-center">
             {validImages.length > 0 ? (
               <>
                 <img
@@ -285,7 +285,7 @@ export default function ProductDetailPage() {
                           prev === 0 ? validImages.length - 1 : prev - 1
                         )
                       }
-                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#E6E3DC] text-[#222222] flex items-center justify-center rounded-sm text-xs shadow-sm"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#F3DEE7] text-[#3B2B33] flex items-center justify-center rounded-2xl text-xs shadow-soft"
                     >
                       ◀
                     </button>
@@ -296,18 +296,18 @@ export default function ProductDetailPage() {
                           prev === validImages.length - 1 ? 0 : prev + 1
                         )
                       }
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#E6E3DC] text-[#222222] flex items-center justify-center rounded-sm text-xs shadow-sm"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white border border-[#F3DEE7] text-[#3B2B33] flex items-center justify-center rounded-2xl text-xs shadow-soft"
                     >
                       ▶
                     </button>
-                    <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/60 text-white text-[10px] rounded-sm">
+                    <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/60 text-white text-[10px] rounded-2xl">
                       {activeImageIdx + 1} / {validImages.length}
                     </div>
                   </>
                 )}
               </>
             ) : (
-              <span className="text-xs text-[#666666]">賣家未提供商品圖片</span>
+              <span className="text-xs text-[#8C7680]">賣家未提供商品圖片</span>
             )}
           </div>
 
@@ -318,10 +318,10 @@ export default function ProductDetailPage() {
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`aspect-square border rounded-sm overflow-hidden bg-white ${
+                  className={`aspect-square border rounded-2xl overflow-hidden bg-white ${
                     activeImageIdx === idx
-                      ? 'border-2 border-[#7F0019]'
-                      : 'border-[#E6E3DC] opacity-70 hover:opacity-100'
+                      ? 'border-2 border-[#D94F7C]'
+                      : 'border-[#F3DEE7] opacity-70 hover:opacity-100'
                   }`}
                 >
                   <img
@@ -340,37 +340,37 @@ export default function ProductDetailPage() {
           <div>
             <div className="flex flex-wrap gap-1.5 mb-3">
               <span
-                className={`px-2.5 py-0.5 text-[11px] font-bold rounded-sm ${
+                className={`px-2.5 py-0.5 text-[11px] font-bold rounded-2xl ${
                   isPreorderOrProxy
-                    ? 'bg-[#7F0019] text-white'
-                    : 'bg-[#222222] text-white'
+                    ? 'bg-[#D94F7C] text-white'
+                    : 'bg-[#3B2B33] text-white'
                 }`}
               >
                 {fulfillObj?.badge || '現貨'}
               </span>
-              <span className="px-2 py-0.5 text-[11px] bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222] rounded-sm">
+              <span className="px-2 py-0.5 text-[11px] bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33] rounded-2xl">
                 {meta.condition}
               </span>
-              <span className="px-2 py-0.5 text-[11px] bg-[#FAF9F5] border border-[#E6E3DC] text-[#666666] rounded-sm">
+              <span className="px-2 py-0.5 text-[11px] bg-[#FFF9F6] border border-[#F3DEE7] text-[#8C7680] rounded-2xl">
                 {meta.negotiable}
               </span>
             </div>
 
-            <h1 className="text-xl font-bold tracking-tight text-[#222222] mb-3 leading-snug">
+            <h1 className="text-xl font-bold tracking-tight text-[#3B2B33] mb-3 leading-snug">
               {product.title}
             </h1>
 
             {/* 含稅價與未稅價雙重清晰標示面板 */}
-            <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm mb-4 space-y-1.5">
+            <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl mb-4 space-y-1.5">
               <div className="flex items-baseline justify-between">
-                <span className="text-xs font-medium text-[#666666]">含稅直購價：</span>
-                <span className="text-2xl font-bold text-[#7F0019]">
+                <span className="text-xs font-medium text-[#8C7680]">含稅直購價：</span>
+                <span className="text-2xl font-bold text-[#D94F7C]">
                   NT$ {priceTax.taxIncludedPrice.toLocaleString()}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-xs border-t border-[#E6E3DC] pt-1.5">
-                <span className="text-[#666666]">未稅價位：</span>
-                <span className="font-semibold text-[#222222]">
+              <div className="flex items-center justify-between text-xs border-t border-[#F3DEE7] pt-1.5">
+                <span className="text-[#8C7680]">未稅價位：</span>
+                <span className="font-semibold text-[#3B2B33]">
                   NT$ {priceTax.taxExcludedPrice.toLocaleString()}
                   {priceTax.taxAmount > 0
                     ? `（內含 5% 營業稅 NT$ ${priceTax.taxAmount.toLocaleString()}）`
@@ -384,33 +384,33 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="sm:col-span-2 h-12 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-bold tracking-wider rounded-sm transition-colors flex items-center justify-center"
+                className="sm:col-span-2 h-12 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold tracking-wider rounded-2xl transition-colors flex items-center justify-center"
               >
                 💬 聯繫賣家：查看 LINE／電話
               </button>
               <button
                 type="button"
                 onClick={() => setIsReportOpen(true)}
-                className="h-12 border-2 border-[#7F0019] bg-white hover:bg-[#FAF9F5] text-[#7F0019] text-sm font-bold rounded-sm transition-colors flex items-center justify-center"
+                className="h-12 border-2 border-[#D94F7C] bg-white hover:bg-[#FFF9F6] text-[#D94F7C] text-sm font-bold rounded-2xl transition-colors flex items-center justify-center"
               >
                 ⚑ 檢舉可疑商品
               </button>
             </div>
-            <p className="text-[11px] text-[#666666] mb-4 -mt-2">
+            <p className="text-[11px] text-[#8C7680] mb-4 -mt-2">
               賣家實拿 0 抽成：成交價 NT$ {priceTax.taxIncludedPrice.toLocaleString()} 全數歸賣家，
-              平台不抽成。<Link href="/guide/no-fee" className="text-[#7F0019] underline">不抽成說明</Link>
-              ・交易前請看<Link href="/guide/safety" className="text-[#7F0019] underline">安全交易守則</Link>
+              平台不抽成。<Link href="/guide/no-fee" className="text-[#D94F7C] underline">不抽成說明</Link>
+              ・交易前請看<Link href="/guide/safety" className="text-[#D94F7C] underline">安全交易守則</Link>
             </p>
 
             {/* 預購 / 海外代購 / 較長備貨 與「沒買到／缺貨砍單取消退費保障」專區 */}
             {isPreorderOrProxy && (
-              <div className="p-4 bg-white border-2 border-[#7F0019] rounded-sm mb-5 space-y-2.5 text-xs">
-                <div className="flex items-center justify-between border-b border-[#E6E3DC] pb-2">
-                  <span className="font-bold text-[#7F0019]">
+              <div className="p-4 bg-white border-2 border-[#D94F7C] rounded-2xl mb-5 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between border-b border-[#F3DEE7] pb-2">
+                  <span className="font-bold text-[#D94F7C]">
                     ⏳ {fulfillObj?.label}・等待期與未買到退費保障
                   </span>
                   {meta.orderCutoffDate && (
-                    <span className="text-[11px] px-2 py-0.5 bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222]">
+                    <span className="text-[11px] px-2 py-0.5 bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]">
                       收單截止：{meta.orderCutoffDate}
                     </span>
                   )}
@@ -419,32 +419,32 @@ export default function ProductDetailPage() {
                 <div className="space-y-1.5 text-[11px] leading-relaxed">
                   {meta.estimatedArrival && (
                     <div>
-                      <span className="font-bold text-[#222222]">預計到貨／出貨期：</span>
-                      <span className="text-[#7F0019] font-semibold">{meta.estimatedArrival}</span>
+                      <span className="font-bold text-[#3B2B33]">預計到貨／出貨期：</span>
+                      <span className="text-[#D94F7C] font-semibold">{meta.estimatedArrival}</span>
                     </div>
                   )}
                   <div>
-                    <span className="font-bold text-[#222222]">收款與訂金模式：</span>
+                    <span className="font-bold text-[#3B2B33]">收款與訂金模式：</span>
                     <span>{paymentTermObj?.label}</span>
                   </div>
                   {meta.paymentTerm === 'deposit_balance' && (
-                    <div className="p-2 bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222]">
+                    <div className="p-2 bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]">
                       訂金試算：先付 {depositCalc.depositPercent}% 訂金{' '}
-                      <strong className="text-[#7F0019]">
+                      <strong className="text-[#D94F7C]">
                         NT$ {depositCalc.depositAmount.toLocaleString()}
                       </strong>{' '}
                       ＋ 到貨尾款{' '}
                       <strong>NT$ {depositCalc.balanceAmount.toLocaleString()}</strong>
                     </div>
                   )}
-                  <div className="p-2 bg-[#FAF9F5] border-l-2 border-[#7F0019] text-[#222222]">
-                    <div className="font-bold text-[#7F0019]">
+                  <div className="p-2 bg-[#FFF9F6] border-l-2 border-[#D94F7C] text-[#3B2B33]">
+                    <div className="font-bold text-[#D94F7C]">
                       【沒買到／缺貨／官方砍單之訂單取消與退費承諾】
                     </div>
                     <div>{meta.shortagePolicy}</div>
                   </div>
-                  <div className="text-[#666666]">
-                    <span className="font-medium text-[#222222]">取消與棄單規範：</span>
+                  <div className="text-[#8C7680]">
+                    <span className="font-medium text-[#3B2B33]">取消與棄單規範：</span>
                     {meta.buyerCancelRule}
                   </div>
                 </div>
@@ -454,7 +454,7 @@ export default function ProductDetailPage() {
             {/* 多規格款式選擇 */}
             {showMultiVariants ? (
               <div className="mb-5 space-y-2">
-                <label className="block text-xs text-[#222222] font-bold">
+                <label className="block text-xs text-[#3B2B33] font-bold">
                   選擇款式規格（款式名稱 ／ 含未稅價位 ／ 庫存數量）
                 </label>
                 <div className="grid grid-cols-1 gap-2">
@@ -466,10 +466,10 @@ export default function ProductDetailPage() {
                         key={variant.id}
                         type="button"
                         onClick={() => setSelectedVariant(variant)}
-                        className={`p-2.5 text-left text-xs border rounded-sm transition-colors flex items-center justify-between ${
+                        className={`p-2.5 text-left text-xs border rounded-2xl transition-colors flex items-center justify-between ${
                           isSelected
-                            ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-bold ring-1 ring-[#7F0019]'
-                            : 'border-[#E6E3DC] bg-white text-[#222222] hover:border-[#666666]'
+                            ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-bold ring-1 ring-[#D94F7C]'
+                            : 'border-[#F3DEE7] bg-white text-[#3B2B33] hover:border-[#8C7680]'
                         }`}
                       >
                         <span>
@@ -486,41 +486,41 @@ export default function ProductDetailPage() {
                 </div>
               </div>
             ) : (
-              <div className="mb-5 py-2 px-3 bg-white border border-[#E6E3DC] rounded-sm flex items-center justify-between text-xs">
-                <span className="text-[#666666]">
+              <div className="mb-5 py-2 px-3 bg-white border border-[#F3DEE7] rounded-2xl flex items-center justify-between text-xs">
+                <span className="text-[#8C7680]">
                   {isPreorderOrProxy ? '目前可登記／代購名額' : '可售現貨庫存'}
                 </span>
-                <span className="font-bold text-[#222222]">
+                <span className="font-bold text-[#3B2B33]">
                   剩餘 {currentStock} 件（{meta.purchaseLimit}）
                 </span>
               </div>
             )}
 
             {/* 發票開立與買家二聯/三聯預選區 */}
-            <div className="p-3.5 bg-white border border-[#E6E3DC] rounded-sm mb-5 space-y-3 text-xs">
+            <div className="p-3.5 bg-white border border-[#F3DEE7] rounded-2xl mb-5 space-y-3 text-xs">
               <div className="flex items-start justify-between gap-2">
-                <span className="font-bold text-[#222222] whitespace-nowrap">發票與報帳憑證：</span>
-                <span className="text-right font-medium text-[#7F0019]">
+                <span className="font-bold text-[#3B2B33] whitespace-nowrap">發票與報帳憑證：</span>
+                <span className="text-right font-medium text-[#D94F7C]">
                   {invoiceCapObj?.label || '個人二手讓渡'}
                 </span>
               </div>
 
               {meta.invoiceCapability === 'invoice' && (
-                <div className="pt-2 border-t border-[#E6E3DC] space-y-2.5">
-                  <div className="text-[11px] text-[#666666]">
+                <div className="pt-2 border-t border-[#F3DEE7] space-y-2.5">
+                  <div className="text-[11px] text-[#8C7680]">
                     賣家支援：{meta.invoiceTypes.join('、')}
                   </div>
-                  <div className="font-medium text-[#222222]">
+                  <div className="font-medium text-[#3B2B33]">
                     預選您的發票需求（將自動帶入私訊明細）：
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setBuyerInvoiceChoice('personal_2')}
-                      className={`py-1.5 px-2 border rounded-sm text-xs ${
+                      className={`py-1.5 px-2 border rounded-2xl text-xs ${
                         buyerInvoiceChoice === 'personal_2'
-                          ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-bold'
-                          : 'border-[#E6E3DC] text-[#666666]'
+                          ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-bold'
+                          : 'border-[#F3DEE7] text-[#8C7680]'
                       }`}
                     >
                       二聯式發票（對個人）
@@ -528,10 +528,10 @@ export default function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => setBuyerInvoiceChoice('company_3')}
-                      className={`py-1.5 px-2 border rounded-sm text-xs ${
+                      className={`py-1.5 px-2 border rounded-2xl text-xs ${
                         buyerInvoiceChoice === 'company_3'
-                          ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-bold'
-                          : 'border-[#E6E3DC] text-[#666666]'
+                          ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-bold'
+                          : 'border-[#F3DEE7] text-[#8C7680]'
                       }`}
                     >
                       三聯式發票（對公司報帳）
@@ -545,7 +545,7 @@ export default function ProductDetailPage() {
                         value={companyTitle}
                         onChange={(e) => setCompanyTitle(e.target.value)}
                         placeholder="輸入買受人公司抬頭"
-                        className="px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-xs"
+                        className="px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-xs"
                       />
                       <input
                         type="text"
@@ -553,7 +553,7 @@ export default function ProductDetailPage() {
                         value={companyTaxId}
                         onChange={(e) => setCompanyTaxId(e.target.value)}
                         placeholder="輸入 8 碼統一編號"
-                        className="px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-xs font-mono"
+                        className="px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-xs font-mono"
                       />
                     </div>
                   )}
@@ -564,7 +564,7 @@ export default function ProductDetailPage() {
                       value={carrierCode}
                       onChange={(e) => setCarrierCode(e.target.value)}
                       placeholder="選填：手機條碼載具（例 /ABC1234）或留空索取紙本"
-                      className="w-full px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-xs"
+                      className="w-full px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-xs"
                     />
                   )}
                 </div>
@@ -572,42 +572,42 @@ export default function ProductDetailPage() {
             </div>
 
             {/* 交易條件與保固資訊 */}
-            <div className="border-t border-[#E6E3DC] pt-4 mb-5 space-y-2 text-xs text-[#666666]">
+            <div className="border-t border-[#F3DEE7] pt-4 mb-5 space-y-2 text-xs text-[#8C7680]">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <span className="font-medium text-[#222222]">運費規則：</span>
+                  <span className="font-medium text-[#3B2B33]">運費規則：</span>
                   {meta.shippingFeeRule}
                 </div>
                 <div>
-                  <span className="font-medium text-[#222222]">出貨時效：</span>
+                  <span className="font-medium text-[#3B2B33]">出貨時效：</span>
                   {meta.leadTime}
                 </div>
                 <div>
-                  <span className="font-medium text-[#222222]">售後保固：</span>
+                  <span className="font-medium text-[#3B2B33]">售後保固：</span>
                   {meta.warranty}
                 </div>
                 <div>
-                  <span className="font-medium text-[#222222]">支援交付：</span>
+                  <span className="font-medium text-[#3B2B33]">支援交付：</span>
                   {meta.deliveryMethods.join(' / ')}
                 </div>
               </div>
               {product.stores?.meetup_location && (
                 <div>
-                  <span className="font-medium text-[#222222]">面交地點：</span>{' '}
+                  <span className="font-medium text-[#3B2B33]">面交地點：</span>{' '}
                   {product.stores.meetup_location}
                 </div>
               )}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#E6E3DC] space-y-3">
+          <div className="pt-4 border-t border-[#F3DEE7] space-y-3">
             {isPreorderOrProxy && (
-              <label className="flex items-start space-x-2 text-xs text-[#222222] bg-[#FAF9F5] p-2.5 border border-[#E6E3DC] cursor-pointer">
+              <label className="flex items-start space-x-2 text-xs text-[#3B2B33] bg-[#FFF9F6] p-2.5 border border-[#F3DEE7] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={agreedToPreorderTerms}
                   onChange={(e) => setAgreedToPreorderTerms(e.target.checked)}
-                  className="mt-0.5 accent-[#7F0019]"
+                  className="mt-0.5 accent-[#D94F7C]"
                 />
                 <span>
                   我已詳閱本商品為<strong>【{fulfillObj?.badge}】</strong>
@@ -620,24 +620,24 @@ export default function ProductDetailPage() {
               type="button"
               disabled={isPreorderOrProxy && !agreedToPreorderTerms}
               onClick={() => setIsModalOpen(true)}
-              className="w-full h-12 bg-[#7F0019] hover:bg-[#660014] text-white text-sm font-medium tracking-wider rounded-sm transition-colors flex items-center justify-center disabled:opacity-40"
+              className="w-full h-12 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-medium tracking-wider rounded-2xl transition-colors flex items-center justify-center disabled:opacity-40"
             >
               {isPreorderOrProxy
                 ? '查看賣家聯絡方式 ／ 產生預購・代購登記與退費保障單'
                 : '查看賣家聯絡方式 ／ 產生發票與採購洽詢單'}
             </button>
-            <p className="text-[11px] text-[#666666] text-center">
+            <p className="text-[11px] text-[#8C7680] text-center">
               本平台僅提供去中心化商品資訊刊登與媒合看板服務，不介入買賣雙方實質交易、金流收付與商品交付，亦不承擔買賣履約與瑕疵擔保責任。
             </p>
           </div>
         </div>
       </div>
 
-      <section className="mt-12 pt-8 border-t border-[#E6E3DC]">
-        <h2 className="text-xs font-semibold tracking-wider text-[#222222] mb-3 uppercase">
+      <section className="mt-12 pt-8 border-t border-[#F3DEE7]">
+        <h2 className="text-xs font-semibold tracking-wider text-[#3B2B33] mb-3 uppercase">
           商品說明與物況備註
         </h2>
-        <div className="bg-white p-6 border border-[#E6E3DC] rounded-sm text-xs leading-relaxed text-[#222222] whitespace-pre-line">
+        <div className="bg-white p-6 border border-[#F3DEE7] rounded-2xl text-xs leading-relaxed text-[#3B2B33] whitespace-pre-line">
           {cleanDescription || '賣家未提供進一步備註。'}
         </div>
       </section>
@@ -645,51 +645,51 @@ export default function ProductDetailPage() {
       {/* 聯繫賣家與一鍵複製採購/預購退費保障明細彈窗 */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-lg rounded-sm p-6 shadow-sm max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DC] mb-4">
-              <h3 className="text-sm font-bold text-[#222222]">
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-lg rounded-2xl p-6 shadow-soft max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#F3DEE7] mb-4">
+              <h3 className="text-sm font-bold text-[#3B2B33]">
                 聯繫賣家：{product.stores?.name || '實名認證賣場'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-[#666666] hover:text-[#222222] text-sm"
+                className="text-[#8C7680] hover:text-[#3B2B33] text-sm"
               >
                 ✕
               </button>
             </div>
 
-            <div className="mb-5 p-3.5 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-2">
+            <div className="mb-5 p-3.5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-2">
               <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-[#222222]">
+                <span className="text-xs font-bold text-[#3B2B33]">
                   📋 採購／代購登記與退費保障明細（可直接複製貼給賣家）
                 </span>
                 <button
                   type="button"
                   onClick={() => copyToClipboard(buildOrderInquiryText(), 'inquiry')}
-                  className="px-2.5 py-1 bg-[#7F0019] text-white text-[11px] rounded-sm"
+                  className="px-2.5 py-1 bg-[#D94F7C] text-white text-[11px] rounded-2xl"
                 >
                   {copyStatus === 'inquiry' ? '✓ 已複製明細' : '一鍵複製洽詢單'}
                 </button>
               </div>
-              <pre className="text-[11px] text-[#222222] whitespace-pre-wrap font-sans bg-white p-2.5 border border-[#E6E3DC]">
+              <pre className="text-[11px] text-[#3B2B33] whitespace-pre-wrap font-sans bg-white p-2.5 border border-[#F3DEE7]">
                 {buildOrderInquiryText()}
               </pre>
             </div>
 
             <div className="space-y-3 mb-6">
               {product.stores?.contact_line && (
-                <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] flex items-center justify-between">
+                <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] flex items-center justify-between">
                   <div>
-                    <div className="text-[10px] text-[#666666]">賣家 LINE ID</div>
-                    <div className="text-xs font-bold text-[#222222]">
+                    <div className="text-[10px] text-[#8C7680]">賣家 LINE ID</div>
+                    <div className="text-xs font-bold text-[#3B2B33]">
                       {product.stores.contact_line}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(product.stores!.contact_line!, 'line')}
-                    className="text-xs px-3 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5]"
+                    className="text-xs px-3 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6]"
                   >
                     {copyStatus === 'line' ? '已複製' : '複製 LINE ID'}
                   </button>
@@ -697,17 +697,17 @@ export default function ProductDetailPage() {
               )}
 
               {product.stores?.contact_phone && (
-                <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] flex items-center justify-between">
+                <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] flex items-center justify-between">
                   <div>
-                    <div className="text-[10px] text-[#666666]">賣家聯絡電話</div>
-                    <div className="text-xs font-bold text-[#222222]">
+                    <div className="text-[10px] text-[#8C7680]">賣家聯絡電話</div>
+                    <div className="text-xs font-bold text-[#3B2B33]">
                       {product.stores.contact_phone}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(product.stores!.contact_phone!, 'phone')}
-                    className="text-xs px-3 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5]"
+                    className="text-xs px-3 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6]"
                   >
                     {copyStatus === 'phone' ? '已複製' : '複製電話'}
                   </button>
@@ -715,7 +715,7 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            <div className="text-[11px] text-[#666666] bg-[#FAF9F5] p-3 border border-[#E6E3DC] leading-relaxed mb-4">
+            <div className="text-[11px] text-[#8C7680] bg-[#FFF9F6] p-3 border border-[#F3DEE7] leading-relaxed mb-4">
               免責聲明：本平台僅提供去中心化商品資訊刊登與媒合看板服務，不介入買賣雙方實質交易、金流收付與商品交付，亦不承擔買賣履約與瑕疵擔保責任。
             </div>
 
@@ -725,7 +725,7 @@ export default function ProductDetailPage() {
                 setIsModalOpen(false);
                 setIsReportOpen(true);
               }}
-              className="w-full py-2 mb-4 border border-[#7F0019] bg-white text-xs font-bold text-[#7F0019] hover:bg-[#FAF9F5] rounded-sm"
+              className="w-full py-2 mb-4 border border-[#D94F7C] bg-white text-xs font-bold text-[#D94F7C] hover:bg-[#FFF9F6] rounded-2xl"
             >
               覺得此商品可疑？⚑ 檢舉此商品 →
             </button>
@@ -733,7 +733,7 @@ export default function ProductDetailPage() {
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="w-full py-2 border border-[#E6E3DC] bg-white text-xs text-[#222222] hover:bg-[#FAF9F5]"
+              className="w-full py-2 border border-[#F3DEE7] bg-white text-xs text-[#3B2B33] hover:bg-[#FFF9F6]"
             >
               關閉視窗
             </button>
@@ -743,30 +743,30 @@ export default function ProductDetailPage() {
       {/* 檢舉可疑商品：以現有聯絡管道處理，不新增後端 API */}
       {isReportOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-lg rounded-sm p-6 shadow-sm max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DC] mb-4">
-              <h3 className="text-sm font-bold text-[#222222]">⚑ 檢舉可疑商品</h3>
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-lg rounded-2xl p-6 shadow-soft max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#F3DEE7] mb-4">
+              <h3 className="text-sm font-bold text-[#3B2B33]">⚑ 檢舉可疑商品</h3>
               <button
                 type="button"
                 onClick={() => setIsReportOpen(false)}
-                className="text-[#666666] hover:text-[#222222] text-sm"
+                className="text-[#8C7680] hover:text-[#3B2B33] text-sm"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-[#666666] leading-relaxed mb-4">
+            <p className="text-xs text-[#8C7680] leading-relaxed mb-4">
               若此商品疑似詐騙、盜圖、與描述嚴重不符或要求先匯款，請告訴我們。
               檢舉會以私密方式處理，不會公開你的身份；涉及交易糾紛請保留對話與匯款紀錄。
             </p>
 
             <div className="space-y-3 text-xs mb-4">
               <div>
-                <label className="block font-bold text-[#222222] mb-1">檢舉原因</label>
+                <label className="block font-bold text-[#3B2B33] mb-1">檢舉原因</label>
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 >
                   <option>疑似詐騙／要求先匯款</option>
                   <option>商品與描述嚴重不符</option>
@@ -776,7 +776,7 @@ export default function ProductDetailPage() {
                 </select>
               </div>
               <div>
-                <label className="block font-bold text-[#222222] mb-1">
+                <label className="block font-bold text-[#3B2B33] mb-1">
                   補充說明（選填：可疑之處、對話截圖重點）
                 </label>
                 <textarea
@@ -784,12 +784,12 @@ export default function ProductDetailPage() {
                   value={reportDetail}
                   onChange={(e) => setReportDetail(e.target.value)}
                   placeholder="例：賣家要求先匯款到個人帳戶才出貨，且拒絕面交驗貨。"
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:border-[#7F0019]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
                 />
               </div>
-              <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm">
-                <div className="font-bold text-[#222222] mb-1">將送出的檢舉內容預覽</div>
-                <pre className="text-[11px] text-[#222222] whitespace-pre-wrap font-sans">
+              <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl">
+                <div className="font-bold text-[#3B2B33] mb-1">將送出的檢舉內容預覽</div>
+                <pre className="text-[11px] text-[#3B2B33] whitespace-pre-wrap font-sans">
                   {buildReportText()}
                 </pre>
               </div>
@@ -798,7 +798,7 @@ export default function ProductDetailPage() {
             <div className="space-y-2">
               <a
                 href={reportMailto}
-                className="block w-full py-2.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold text-center rounded-sm"
+                className="block w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold text-center rounded-2xl"
               >
                 寄出檢舉信（開啟信箱）
               </a>
@@ -809,20 +809,20 @@ export default function ProductDetailPage() {
                   setReportCopyStatus('report');
                   setTimeout(() => setReportCopyStatus(null), 2500);
                 }}
-                className="w-full py-2 border border-[#E6E3DC] bg-white text-xs text-[#222222] hover:bg-[#FAF9F5] rounded-sm"
+                className="w-full py-2 border border-[#F3DEE7] bg-white text-xs text-[#3B2B33] hover:bg-[#FFF9F6] rounded-2xl"
               >
                 {reportCopyStatus === 'report' ? '✓ 已複製檢舉內容' : '複製檢舉內容'}
               </button>
               <Link
                 href="/contact"
-                className="block w-full py-2 text-center text-xs text-[#7F0019] underline"
+                className="block w-full py-2 text-center text-xs text-[#D94F7C] underline"
               >
                 或改用聯絡頁面表單檢舉（類別選「檢舉違規與警政協查」）→
               </Link>
               <button
                 type="button"
                 onClick={() => setIsReportOpen(false)}
-                className="w-full py-2 text-xs text-[#666666] hover:text-[#222222]"
+                className="w-full py-2 text-xs text-[#8C7680] hover:text-[#3B2B33]"
               >
                 取消
               </button>
