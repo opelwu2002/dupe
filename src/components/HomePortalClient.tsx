@@ -480,10 +480,10 @@ export default function HomePortalClient({
       <Link
         key={item.id}
         href={cardHref}
-        className="group bg-white border border-[#E6E3DC] rounded-sm overflow-hidden hover:border-[#7F0019] transition-all flex flex-col justify-between"
+        className="group bg-white border border-[#F3DEE7] rounded-3xl overflow-hidden shadow-soft hover:shadow-lift hover:border-[#D94F7C] hover:-translate-y-1 transition-all flex flex-col justify-between"
       >
         <div>
-          <div className="relative aspect-square bg-[#FAF9F5] overflow-hidden flex items-center justify-center border-b border-[#E6E3DC]">
+          <div className="relative aspect-square bg-[#FFF9F6] overflow-hidden flex items-center justify-center border-b border-[#F3DEE7]">
             {item.images && item.images[0] ? (
               <img
                 src={item.images[0]}
@@ -491,40 +491,40 @@ export default function HomePortalClient({
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
               />
             ) : (
-              <span className="text-xs text-[#666666]">無商品圖片</span>
+              <span className="text-xs text-[#8C7680]">無商品圖片</span>
             )}
 
             <div className="absolute top-2 left-2 flex flex-wrap gap-1 pr-2">
               {!item.isDemo ? (
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-[#7F0019] text-white">
+                <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#D94F7C] text-white rounded-full">
                   實名賣家上架
                 </span>
               ) : (
-                <span className="px-2 py-0.5 text-[10px] bg-black/60 text-white">
+                <span className="px-2.5 py-0.5 text-[10px] bg-black/60 text-white rounded-full">
                   策展範例
                 </span>
               )}
               <span
-                className={`px-2 py-0.5 text-[10px] font-bold ${
-                  isPreorderOrProxy ? 'bg-amber-800 text-white' : 'bg-[#222222] text-white'
+                className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full ${
+                  isPreorderOrProxy ? 'bg-[#8B7BC7] text-white' : 'bg-[#3B2B33] text-white'
                 }`}
               >
                 {fulfillObj?.badge || '現貨'}
               </span>
               {meta.invoiceCapability === 'invoice' && (
-                <span className="px-2 py-0.5 text-[10px] bg-white/95 border border-[#7F0019] text-[#7F0019] font-bold">
+                <span className="px-2.5 py-0.5 text-[10px] bg-white/95 border border-[#D94F7C] text-[#D94F7C] font-bold rounded-full">
                   可開發票
                 </span>
               )}
               {meta.invoiceCapability === 'receipt' && (
-                <span className="px-2 py-0.5 text-[10px] bg-white/95 border border-[#222222] text-[#222222] font-medium">
+                <span className="px-2.5 py-0.5 text-[10px] bg-white/95 border border-[#3B2B33] text-[#3B2B33] font-medium rounded-full">
                   可開收據
                 </span>
               )}
             </div>
 
             {isPreorderOrProxy && (
-              <div className="absolute bottom-0 inset-x-0 bg-[#7F0019]/90 text-white text-[10px] px-2.5 py-1 flex justify-between items-center">
+              <div className="absolute bottom-0 inset-x-0 bg-[#D94F7C]/90 text-white text-[10px] px-2.5 py-1 flex justify-between items-center">
                 <span>⏳ {meta.estimatedArrival || '較長備貨'}</span>
                 <span>✓ 沒買到100%退費</span>
               </div>
@@ -532,8 +532,8 @@ export default function HomePortalClient({
           </div>
 
           <div className="p-3.5 space-y-1.5">
-            <div className="text-[11px] text-[#666666] flex justify-between items-center">
-              <span className="font-medium text-[#222222] truncate max-w-[55%]">
+            <div className="text-[11px] text-[#8C7680] flex justify-between items-center">
+              <span className="font-medium text-[#3B2B33] truncate max-w-[55%]">
                 {item.stores?.name || '實名認證賣家'}
               </span>
               <span className="truncate max-w-[42%]">
@@ -541,22 +541,22 @@ export default function HomePortalClient({
               </span>
             </div>
 
-            <h3 className="text-xs sm:text-sm font-medium text-[#222222] line-clamp-2 leading-snug group-hover:text-[#7F0019] transition-colors min-h-[2.5rem]">
+            <h3 className="text-xs sm:text-sm font-medium text-[#3B2B33] line-clamp-2 leading-snug group-hover:text-[#D94F7C] transition-colors min-h-[2.5rem]">
               {item.title}
             </h3>
           </div>
         </div>
 
-        <div className="px-3.5 pb-3.5 pt-2 border-t border-[#E6E3DC]/70 space-y-1">
+        <div className="px-3.5 pb-3.5 pt-2 border-t border-[#F3DEE7]/70 space-y-1">
           <div className="flex items-baseline justify-between">
-            <span className="text-sm sm:text-base font-bold text-[#7F0019]">
+            <span className="text-sm sm:text-base font-bold text-[#D94F7C]">
               含稅 NT$ {taxInfo.taxIncludedPrice.toLocaleString()}
             </span>
-            <span className="text-[11px] text-[#666666]">
+            <span className="text-[11px] text-[#8C7680]">
               未稅 ${taxInfo.taxExcludedPrice.toLocaleString()}
             </span>
           </div>
-          <div className="flex items-center justify-between text-[10px] text-[#666666]">
+          <div className="flex items-center justify-between text-[10px] text-[#8C7680]">
             <span>{meta.condition.split(' ')[0]}</span>
             <span>{meta.shippingFeeRule.includes('免運') ? '★ 免運費' : '運費依約定'}</span>
           </div>
@@ -570,14 +570,14 @@ export default function HomePortalClient({
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-10">
       {/* 1. 頂部搜尋列 ＋ 熱門關鍵字 ＋ 防詐騙提醒條 */}
-      <section className="bg-white border border-[#E6E3DC] rounded-sm p-4 shadow-sm">
+      <section className="bg-gradient-to-br from-white via-white to-[#FDF2F6] border border-[#F3DEE7] rounded-3xl p-4 shadow-soft">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-8 space-y-2">
             <div className="flex">
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3 py-2.5 text-xs bg-[#FAF9F5] border border-r-0 border-[#E6E3DC] text-[#222222] font-medium focus:outline-none rounded-l-sm"
+                className="px-3 py-2.5 text-xs bg-[#FFF9F6] border border-r-0 border-[#F3DEE7] text-[#3B2B33] font-medium focus:outline-none rounded-l-2xl"
               >
                 <option value="全部商品">全站分類</option>
                 {PRODUCT_CATEGORIES.map((c) => (
@@ -591,19 +591,19 @@ export default function HomePortalClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="輸入商品關鍵字、品牌、賣場名稱（例：手提購物袋、日貨小判、五條悟、三聯發票）..."
-                className="flex-1 px-3.5 py-2.5 text-xs sm:text-sm border border-[#E6E3DC] bg-white focus:outline-none focus:border-[#7F0019]"
+                className="flex-1 px-3.5 py-2.5 text-xs sm:text-sm border border-[#F3DEE7] bg-white focus:outline-none focus:border-[#D94F7C]"
               />
               <button
                 type="button"
                 onClick={() => scrollToExplorer()}
-                className="px-6 py-2.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold tracking-wider rounded-r-sm transition-colors"
+                className="px-6 py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold tracking-wider rounded-r-2xl transition-colors"
               >
                 搜尋看板
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#666666]">
-              <span className="font-bold text-[#222222]">熱門搜尋：</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8C7680]">
+              <span className="font-bold text-[#3B2B33]">熱門搜尋：</span>
               {(portalConfig.hotKeywords || []).map((tag) => (
                 <button
                   key={tag.id}
@@ -617,7 +617,7 @@ export default function HomePortalClient({
                       scrollToExplorer('全部商品', 'all', tag.label);
                     }
                   }}
-                  className="hover:text-[#7F0019] hover:underline"
+                  className="hover:text-[#D94F7C] hover:underline"
                 >
                   {tag.label}
                 </button>
@@ -626,13 +626,13 @@ export default function HomePortalClient({
           </div>
 
           <div className="lg:col-span-4">
-            <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm flex items-start space-x-2.5">
-              <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[#7F0019] text-white rounded-sm flex-shrink-0 mt-0.5">
+            <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl flex items-start space-x-2.5">
+              <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[#D94F7C] text-white rounded-2xl flex-shrink-0 mt-0.5">
                 防詐提醒
               </span>
-              <div className="text-[11px] text-[#222222] leading-relaxed">
+              <div className="text-[11px] text-[#3B2B33] leading-relaxed">
                 <div className="font-bold">{portalConfig.antiFraudTitle}</div>
-                <p className="text-[#666666] text-[10px] mt-0.5">{portalConfig.antiFraudText}</p>
+                <p className="text-[#8C7680] text-[10px] mt-0.5">{portalConfig.antiFraudText}</p>
               </div>
             </div>
           </div>
@@ -646,13 +646,13 @@ export default function HomePortalClient({
 
       {/* 2. 首屏三欄式黃金佈局（中間輪播與活動排程完全由後台 CMS 控制） */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-3 bg-white border border-[#E6E3DC] rounded-sm flex flex-col justify-between overflow-hidden">
+        <div className="lg:col-span-3 bg-white border border-[#F3DEE7] rounded-2xl flex flex-col justify-between overflow-hidden">
           <div>
-            <div className="px-4 py-2.5 bg-[#7F0019] text-white text-xs font-bold tracking-wider flex items-center justify-between">
+            <div className="px-4 py-2.5 bg-gradient-to-r from-[#D94F7C] to-[#8B7BC7] text-white text-xs font-bold tracking-wider flex items-center justify-between">
               <span>☰ 全站商品分類</span>
               <span className="text-[10px] font-normal opacity-90">8 大館別</span>
             </div>
-            <ul className="divide-y divide-[#E6E3DC] text-xs">
+            <ul className="divide-y divide-[#F3DEE7] text-xs">
               {PRODUCT_CATEGORIES.map((cat) => {
                 const subTags = CATEGORY_SUBTAGS[cat] || [];
                 const isSelected = selectedCategory === cat;
@@ -661,12 +661,12 @@ export default function HomePortalClient({
                     <button
                       type="button"
                       onClick={() => scrollToExplorer(cat, 'all')}
-                      className={`w-full text-left px-3.5 py-2.5 hover:bg-[#FAF9F5] transition-colors flex items-center justify-between ${
-                        isSelected ? 'bg-[#FAF9F5] font-bold text-[#7F0019]' : 'text-[#222222]'
+                      className={`w-full text-left px-3.5 py-2.5 hover:bg-[#FFF9F6] transition-colors flex items-center justify-between ${
+                        isSelected ? 'bg-[#FFF9F6] font-bold text-[#D94F7C]' : 'text-[#3B2B33]'
                       }`}
                     >
                       <span className="font-medium">{cat.split('／')[0]}</span>
-                      <span className="text-[11px] text-[#666666] truncate ml-2">
+                      <span className="text-[11px] text-[#8C7680] truncate ml-2">
                         {subTags.slice(0, 2).join('・')}
                       </span>
                     </button>
@@ -675,7 +675,7 @@ export default function HomePortalClient({
               })}
             </ul>
           </div>
-          <div className="p-2.5 bg-[#FAF9F5] border-t border-[#E6E3DC] text-center">
+          <div className="p-2.5 bg-[#FFF9F6] border-t border-[#F3DEE7] text-center">
             <button
               type="button"
               onClick={() => {
@@ -686,7 +686,7 @@ export default function HomePortalClient({
                 setMaxPrice('');
                 setMeetupFilter('全部地區');
               }}
-              className="text-[11px] text-[#7F0019] font-medium hover:underline"
+              className="text-[11px] text-[#D94F7C] font-medium hover:underline"
             >
               顯示全站所有品項 ({stats.totalDisplay}) →
             </button>
@@ -694,8 +694,8 @@ export default function HomePortalClient({
         </div>
 
         {/* 中欄：後台動態主視覺輪播 */}
-        <div className="lg:col-span-6 bg-white border border-[#E6E3DC] rounded-sm flex flex-col justify-between overflow-hidden">
-          <div className="relative flex-1 min-h-[260px] sm:min-h-[310px] bg-[#222222] overflow-hidden flex items-end">
+        <div className="lg:col-span-6 bg-white border border-[#F3DEE7] rounded-2xl flex flex-col justify-between overflow-hidden">
+          <div className="relative flex-1 min-h-[260px] sm:min-h-[310px] bg-[#3B2B33] overflow-hidden flex items-end">
             {currentSlide && (
               <>
                 <img
@@ -703,13 +703,26 @@ export default function HomePortalClient({
                   alt={currentSlide.title}
                   className="absolute inset-0 w-full h-full object-cover opacity-55 transition-all duration-500"
                 />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#F6C9DA]/25 via-transparent to-[#DCD2F7]/30"
+                />
+                <span aria-hidden className="dupe-float pointer-events-none absolute top-3 right-4 z-[5] text-xl text-white/70">
+                  ♥
+                </span>
+                <span aria-hidden className="dupe-float-slow pointer-events-none absolute top-12 right-16 z-[5] text-sm text-white/60">
+                  ✦
+                </span>
+                <span aria-hidden className="dupe-float pointer-events-none absolute bottom-24 right-6 z-[5] text-base text-white/50">
+                  ☁
+                </span>
                 <div className="relative z-10 p-6 sm:p-8 text-white space-y-2.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent w-full">
                   <div className="flex items-center space-x-2">
-                    <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-widest bg-[#7F0019] text-white rounded-sm">
+                    <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-widest bg-[#D94F7C] text-white rounded-2xl">
                       {currentSlide.badge}
                     </span>
                     {currentSlide.scheduleEnabled && currentSlide.endAt && (
-                      <span className="text-[10px] px-2 py-0.5 bg-black/60 border border-white/30 text-amber-200 rounded-sm">
+                      <span className="text-[10px] px-2 py-0.5 bg-black/60 border border-white/30 text-amber-200 rounded-2xl">
                         活動檔期至 {currentSlide.endAt.replace('T', ' ')}
                       </span>
                     )}
@@ -730,7 +743,7 @@ export default function HomePortalClient({
                           scrollToExplorer('全部商品', currentSlide.filterMode);
                         }
                       }}
-                      className="px-4 py-2 bg-white text-[#222222] hover:bg-[#FAF9F5] text-xs font-bold rounded-sm transition-colors"
+                      className="px-4 py-2 bg-white text-[#3B2B33] hover:bg-[#FFF9F6] text-xs font-bold rounded-2xl transition-colors"
                     >
                       {currentSlide.ctaText || '立即查看'} →
                     </button>
@@ -741,7 +754,7 @@ export default function HomePortalClient({
           </div>
 
           <div
-            className="grid divide-x divide-[#E6E3DC] border-t border-[#E6E3DC] bg-[#FAF9F5]"
+            className="grid divide-x divide-[#F3DEE7] border-t border-[#F3DEE7] bg-[#FFF9F6]"
             style={{
               gridTemplateColumns: `repeat(${Math.max(1, activeHeroSlides.length)}, minmax(0, 1fr))`,
             }}
@@ -755,7 +768,7 @@ export default function HomePortalClient({
                   onMouseEnter={() => setActiveSlide(idx)}
                   onClick={() => setActiveSlide(idx)}
                   className={`py-2.5 px-1.5 text-center text-[11px] transition-colors truncate ${
-                    active ? 'bg-[#7F0019] text-white font-bold' : 'text-[#222222] hover:bg-white'
+                    active ? 'bg-[#D94F7C] text-white font-bold' : 'text-[#3B2B33] hover:bg-white'
                   }`}
                 >
                   {slide.tabTitle}
@@ -766,37 +779,37 @@ export default function HomePortalClient({
         </div>
 
         {/* 右欄：實名會員狀態與賣家快捷中心 */}
-        <div className="lg:col-span-3 bg-white border border-[#E6E3DC] rounded-sm p-4 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-3 bg-white border border-[#F3DEE7] rounded-2xl p-4 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center space-x-3 pb-3 border-b border-[#E6E3DC]">
-              <div className="w-10 h-10 rounded-sm bg-[#7F0019] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+            <div className="flex items-center space-x-3 pb-3 border-b border-[#F3DEE7]">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D94F7C] to-[#8B7BC7] text-white flex items-center justify-center font-bold text-sm flex-shrink-0 shadow-soft">
                 {userInfo ? userInfo.name.slice(0, 1) : 'DU'}
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#222222] truncate">
+                <div className="text-xs font-bold text-[#3B2B33] truncate">
                   {userInfo ? `您好，${userInfo.name}` : '歡迎光臨 DUPE 嘟屁'}
                 </div>
-                <div className="text-[11px] text-[#7F0019] font-medium">
+                <div className="text-[11px] text-[#D94F7C] font-medium">
                   {userInfo ? `✓ 實名認證 (${userInfo.idCard})` : '零抽成・實名認證拍賣'}
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-center bg-[#FAF9F5] p-2.5 border border-[#E6E3DC] rounded-sm">
+            <div className="grid grid-cols-2 gap-2 text-center bg-[#FFF9F6] p-2.5 border border-[#F3DEE7] rounded-2xl">
               <div>
-                <div className="text-[10px] text-[#666666]">全站展售品項</div>
-                <div className="text-sm font-bold text-[#222222]">{stats.totalDisplay} 件</div>
+                <div className="text-[10px] text-[#8C7680]">全站展售品項</div>
+                <div className="text-sm font-bold text-[#3B2B33]">{stats.totalDisplay} 件</div>
               </div>
               <div>
-                <div className="text-[10px] text-[#666666]">可開發票/收據</div>
-                <div className="text-sm font-bold text-[#7F0019]">{stats.invoiceCount} 件</div>
+                <div className="text-[10px] text-[#8C7680]">可開發票/收據</div>
+                <div className="text-sm font-bold text-[#D94F7C]">{stats.invoiceCount} 件</div>
               </div>
               <div>
-                <div className="text-[10px] text-[#666666]">預購/代購保障</div>
-                <div className="text-sm font-bold text-[#222222]">{stats.preorderCount} 件</div>
+                <div className="text-[10px] text-[#8C7680]">預購/代購保障</div>
+                <div className="text-sm font-bold text-[#3B2B33]">{stats.preorderCount} 件</div>
               </div>
               <div>
-                <div className="text-[10px] text-[#666666]">平台成交抽成</div>
+                <div className="text-[10px] text-[#8C7680]">平台成交抽成</div>
                 <div className="text-sm font-bold text-emerald-800">0.0%</div>
               </div>
             </div>
@@ -804,20 +817,20 @@ export default function HomePortalClient({
             <div className="space-y-2 pt-1">
               <Link
                 href="/dashboard/products/new"
-                className="block w-full py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-center text-xs font-bold rounded-sm transition-colors"
+                className="block w-full py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-center text-xs font-bold rounded-2xl transition-colors"
               >
                 + 免費刊登商品（支援5圖上傳）
               </Link>
               <div className="grid grid-cols-2 gap-2">
                 <Link
                   href="/dashboard/store"
-                  className="py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] hover:bg-white text-[#222222] text-center text-xs font-medium rounded-sm"
+                  className="py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#3B2B33] text-center text-xs font-medium rounded-2xl"
                 >
                   賣家管理中心
                 </Link>
                 <Link
                   href="/admin"
-                  className="py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] hover:bg-white text-[#222222] text-center text-xs font-medium rounded-sm"
+                  className="py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#3B2B33] text-center text-xs font-medium rounded-2xl"
                 >
                   首頁與營運後台
                 </Link>
@@ -825,11 +838,11 @@ export default function HomePortalClient({
             </div>
           </div>
 
-          <div className="p-2.5 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm text-[11px] space-y-1">
-            <div className="font-bold text-[#222222]">★ 嘟屁三大交易準則</div>
-            <div className="text-[#666666]">1. 含稅／未稅價格與發票主動揭露</div>
-            <div className="text-[#666666]">2. 預購／代購沒買到無條件退費取消</div>
-            <div className="text-[#666666]">3. 實名制防幽靈，支援警政調閱</div>
+          <div className="p-2.5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl text-[11px] space-y-1">
+            <div className="font-bold text-[#3B2B33]">★ 嘟屁三大交易準則</div>
+            <div className="text-[#8C7680]">1. 含稅／未稅價格與發票主動揭露</div>
+            <div className="text-[#8C7680]">2. 預購／代購沒買到無條件退費取消</div>
+            <div className="text-[#8C7680]">3. 實名制防幽靈，支援警政調閱</div>
           </div>
         </div>
       </section>
@@ -840,49 +853,49 @@ export default function HomePortalClient({
       />
 
       {/* 4. 注目實名店家推薦 */}
-      <section className="bg-white border border-[#E6E3DC] rounded-sm p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E6E3DC] pb-3">
+      <section className="bg-white border border-[#F3DEE7] rounded-2xl p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3DEE7] pb-3">
           <div className="flex items-center space-x-2">
-            <span className="w-1.5 h-5 bg-[#7F0019] inline-block" />
-            <h2 className="text-base font-bold text-[#222222]">注目實名認證賣場</h2>
-            <span className="text-xs text-[#666666]">
+            <span aria-hidden className="w-2 h-5 rounded-full bg-gradient-to-b from-[#F6C9DA] to-[#D94F7C] inline-block" />
+            <h2 className="text-base font-bold text-[#3B2B33]">注目實名認證賣場</h2>
+            <span className="text-xs text-[#8C7680]">
               （已完成實名身分證號與聯絡地址登錄之精選店家）
             </span>
           </div>
-          <Link href="/dashboard/store" className="text-xs text-[#7F0019] font-medium hover:underline">
+          <Link href="/dashboard/store" className="text-xs text-[#D94F7C] font-medium hover:underline">
             進駐開立我的零抽成賣場 →
           </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-4 p-5 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-3">
+          <div className="lg:col-span-4 p-5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-3">
             <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 text-[10px] font-bold bg-[#7F0019] text-white rounded-sm">
+              <span className="px-2 py-0.5 text-[10px] font-bold bg-[#D94F7C] text-white rounded-2xl">
                 實名認證注目店鋪
               </span>
-              <span className="text-[11px] text-[#666666]">0% 抽成直營</span>
+              <span className="text-[11px] text-[#8C7680]">0% 抽成直營</span>
             </div>
-            <h3 className="text-lg font-bold text-[#222222]">
+            <h3 className="text-lg font-bold text-[#3B2B33]">
               {featuredStore?.name || '日貨小判・實名精選賣場'}
             </h3>
-            <p className="text-xs text-[#666666] leading-relaxed">
+            <p className="text-xs text-[#8C7680] leading-relaxed">
               {featuredStore?.description ||
                 '專營日本直送精品包袋、限定周邊與生活器物，全館透明標示含稅與未稅價，支援開立二聯／三聯式發票。'}
             </p>
-            <div className="pt-2 border-t border-[#E6E3DC] space-y-1 text-[11px] text-[#222222]">
+            <div className="pt-2 border-t border-[#F3DEE7] space-y-1 text-[11px] text-[#3B2B33]">
               <div>
-                <span className="text-[#666666]">面交自取：</span>
+                <span className="text-[#8C7680]">面交自取：</span>
                 {featuredStore?.meetup_location || '台北市松山區小巨蛋3號出口'}
               </div>
               <div>
-                <span className="text-[#666666]">交付方式：</span>
+                <span className="text-[#8C7680]">交付方式：</span>
                 {featuredStore?.custom_shipping_note || '宅配 或 便利商店店到店'}
               </div>
             </div>
             <button
               type="button"
               onClick={() => scrollToExplorer('全部商品', 'all', featuredStore?.name || '')}
-              className="w-full py-2 bg-[#222222] hover:bg-[#7F0019] text-white text-xs font-medium rounded-sm transition-colors"
+              className="w-full py-2 bg-[#3B2B33] hover:bg-[#D94F7C] text-white text-xs font-medium rounded-2xl transition-colors"
             >
               查看此賣場所有商品
             </button>
@@ -910,23 +923,23 @@ export default function HomePortalClient({
           return (
             <section
               key={fl.id}
-              className="bg-white border border-[#E6E3DC] rounded-sm overflow-hidden shadow-sm"
+              className="bg-white border border-[#F3DEE7] rounded-2xl overflow-hidden shadow-soft"
             >
-              <div className="px-5 py-3.5 border-b border-[#E6E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FAF9F5]/60">
+              <div className="px-5 py-3.5 border-b border-[#F3DEE7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FFF9F6]/60">
                 <div className="flex items-baseline space-x-2.5">
                   <span
-                    className="px-2 py-0.5 text-xs font-bold text-white rounded-sm"
-                    style={{ backgroundColor: fl.accentColor || '#7F0019' }}
+                    className="px-2 py-0.5 text-xs font-bold text-white rounded-2xl"
+                    style={{ backgroundColor: fl.accentColor || '#D94F7C' }}
                   >
                     {fl.floorNum}
                   </span>
-                  <h2 className="text-base font-bold text-[#222222]">{fl.title}</h2>
-                  <span className="text-xs text-[#666666] hidden md:inline">{fl.subtitle}</span>
+                  <h2 className="text-base font-bold text-[#3B2B33]">{fl.title}</h2>
+                  <span className="text-xs text-[#8C7680] hidden md:inline">{fl.subtitle}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => scrollToExplorer(fl.matchCategories?.[0] || '全部商品', 'all')}
-                  className="text-xs text-[#7F0019] font-medium hover:underline"
+                  className="text-xs text-[#D94F7C] font-medium hover:underline"
                 >
                   看更多本層商品 →
                 </button>
@@ -935,7 +948,7 @@ export default function HomePortalClient({
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div
                   className="lg:col-span-2 p-4 text-white flex flex-col justify-between"
-                  style={{ backgroundColor: fl.accentColor || '#7F0019' }}
+                  style={{ backgroundColor: fl.accentColor || '#D94F7C' }}
                 >
                   <div>
                     <div className="text-xs font-bold tracking-wider pb-2 mb-3 border-b border-white/20">
@@ -959,7 +972,7 @@ export default function HomePortalClient({
                   </div>
                 </div>
 
-                <div className="lg:col-span-3 relative min-h-[220px] bg-[#222222] flex items-end overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E6E3DC]">
+                <div className="lg:col-span-3 relative min-h-[220px] bg-[#3B2B33] flex items-end overflow-hidden border-b lg:border-b-0 lg:border-r border-[#F3DEE7]">
                   <img
                     src={fl.bannerImg}
                     alt={fl.bannerTitle}
@@ -974,19 +987,19 @@ export default function HomePortalClient({
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-[#FAF9F5]/30">
+                <div className="lg:col-span-7 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-[#FFF9F6]/30">
                   {displayFloorItems.map((item) => renderProductCard(item))}
                 </div>
               </div>
 
-              <div className="px-4 py-2.5 bg-[#FAF9F5] border-t border-[#E6E3DC] flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-bold text-[#666666] mr-1">本層快篩：</span>
+              <div className="px-4 py-2.5 bg-[#FFF9F6] border-t border-[#F3DEE7] flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold text-[#8C7680] mr-1">本層快篩：</span>
                 {(fl.bottomPills || []).map((pill, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => scrollToExplorer('全部商品', 'all', pill)}
-                    className="px-3 py-1 bg-white border border-[#E6E3DC] hover:border-[#7F0019] hover:text-[#7F0019] text-xs text-[#222222] rounded-sm transition-colors"
+                    className="px-3 py-1 bg-white border border-[#F3DEE7] hover:border-[#D94F7C] hover:text-[#D94F7C] text-xs text-[#3B2B33] rounded-2xl transition-colors"
                   >
                     {pill}
                   </button>
@@ -999,31 +1012,31 @@ export default function HomePortalClient({
 
       {/* 6. 猜你喜歡・全站即時尋寶區 */}
       <section id="dupe-product-explorer" className="pt-4 space-y-5">
-        <div className="bg-white border border-[#E6E3DC] rounded-sm p-5 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E3DC] pb-4">
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-5 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F3DEE7] pb-4">
             <div>
               <div className="flex items-center space-x-2">
-                <span className="w-1.5 h-5 bg-[#7F0019] inline-block" />
-                <h2 className="text-lg font-bold text-[#222222]">猜你喜歡・全站精選刊登看板</h2>
+                <span aria-hidden className="w-2 h-5 rounded-full bg-gradient-to-b from-[#F6C9DA] to-[#D94F7C] inline-block" />
+                <h2 className="text-lg font-bold text-[#3B2B33]">猜你喜歡・全站精選刊登看板</h2>
               </div>
-              <p className="text-xs text-[#666666] mt-1">
+              <p className="text-xs text-[#8C7680] mt-1">
                 透明標示現貨／預購代購等待期、沒買到 100% 退費承諾與含稅／未稅發票資訊
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center space-x-1.5 text-xs text-[#666666] bg-[#FAF9F5] px-3 py-1.5 border border-[#E6E3DC] rounded-sm cursor-pointer">
+              <label className="flex items-center space-x-1.5 text-xs text-[#8C7680] bg-[#FFF9F6] px-3 py-1.5 border border-[#F3DEE7] rounded-2xl cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeDemoShowcase}
                   onChange={(e) => setIncludeDemoShowcase(e.target.checked)}
-                  className="accent-[#7F0019]"
+                  className="accent-[#D94F7C]"
                 />
                 <span>併同顯示平台策展範例（豐富樓層視覺）</span>
               </label>
               <Link
                 href="/dashboard/products/new"
-                className="px-4 py-1.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold rounded-sm"
+                className="px-4 py-1.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold rounded-2xl"
               >
                 + 我要刊登商品
               </Link>
@@ -1042,10 +1055,10 @@ export default function HomePortalClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setQuickFilter(tab.id as QuickFilterMode)}
-                  className={`px-3 py-1.5 border rounded-sm transition-colors ${
+                  className={`px-3 py-1.5 border rounded-2xl transition-colors ${
                     quickFilter === tab.id
-                      ? 'bg-[#7F0019] border-[#7F0019] text-white font-bold'
-                      : 'bg-[#FAF9F5] border-[#E6E3DC] text-[#222222] hover:bg-white'
+                      ? 'bg-[#D94F7C] border-[#D94F7C] text-white font-bold'
+                      : 'bg-[#FFF9F6] border-[#F3DEE7] text-[#3B2B33] hover:bg-white'
                   }`}
                 >
                   {tab.label}
@@ -1058,7 +1071,7 @@ export default function HomePortalClient({
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('全部商品')}
-                  className="px-2.5 py-1 bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019] rounded-sm"
+                  className="px-2.5 py-1 bg-[#FFF9F6] border border-[#D94F7C] text-[#D94F7C] rounded-2xl"
                 >
                   分類：{selectedCategory.split('／')[0]} ✕
                 </button>
@@ -1066,7 +1079,7 @@ export default function HomePortalClient({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="px-3 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-[#222222] rounded-sm"
+                className="px-3 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-[#3B2B33] rounded-2xl"
               >
                 <option value="newest">排序：實名最新上架優先</option>
                 <option value="popular">排序：熱門推薦優先</option>
@@ -1079,7 +1092,7 @@ export default function HomePortalClient({
           {/* 價格區間與面交地區篩選：只用現有資料欄位 */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs pt-1">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[#222222] whitespace-nowrap">價格區間：</span>
+              <span className="font-bold text-[#3B2B33] whitespace-nowrap">價格區間：</span>
               <input
                 type="number"
                 inputMode="numeric"
@@ -1088,9 +1101,9 @@ export default function HomePortalClient({
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder="最低價"
                 aria-label="最低價格"
-                className="w-24 px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] rounded-sm"
+                className="w-24 px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] rounded-2xl"
               />
-              <span className="text-[#666666]">～</span>
+              <span className="text-[#8C7680]">～</span>
               <input
                 type="number"
                 inputMode="numeric"
@@ -1099,19 +1112,19 @@ export default function HomePortalClient({
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder="最高價"
                 aria-label="最高價格"
-                className="w-24 px-2.5 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] rounded-sm"
+                className="w-24 px-2.5 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] rounded-2xl"
               />
-              <span className="text-[#666666]">元</span>
+              <span className="text-[#8C7680]">元</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <label htmlFor="dupe-meetup-filter" className="font-bold text-[#222222] whitespace-nowrap">
+              <label htmlFor="dupe-meetup-filter" className="font-bold text-[#3B2B33] whitespace-nowrap">
                 面交地區：
               </label>
               <select
                 id="dupe-meetup-filter"
                 value={meetupFilter}
                 onChange={(e) => setMeetupFilter(e.target.value)}
-                className="px-3 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-[#222222] rounded-sm max-w-[220px]"
+                className="px-3 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-[#3B2B33] rounded-2xl max-w-[220px]"
               >
                 <option value="全部地區">全部地區</option>
                 {meetupOptions.map((loc) => (
@@ -1129,20 +1142,20 @@ export default function HomePortalClient({
                   setMaxPrice('');
                   setMeetupFilter('全部地區');
                 }}
-                className="text-[#7F0019] font-medium hover:underline text-left"
+                className="text-[#D94F7C] font-medium hover:underline text-left"
               >
                 清除價格／地區篩選 ✕
               </button>
             )}
-            <span className="text-[#666666]">
+            <span className="text-[#8C7680]">
               符合條件：{filteredProducts.length} 件
             </span>
           </div>
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="bg-white border border-[#E6E3DC] rounded-sm p-12 text-center space-y-3">
-            <p className="text-sm text-[#222222] font-medium">查無符合目前篩選條件之商品</p>
+          <div className="bg-white border border-[#F3DEE7] rounded-2xl p-12 text-center space-y-3">
+            <p className="text-sm text-[#3B2B33] font-medium">查無符合目前篩選條件之商品</p>
             <button
               type="button"
               onClick={() => {
@@ -1154,7 +1167,7 @@ export default function HomePortalClient({
                 setMeetupFilter('全部地區');
                 setIncludeDemoShowcase(true);
               }}
-              className="px-4 py-2 bg-[#7F0019] text-white text-xs font-medium rounded-sm"
+              className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-medium rounded-2xl"
             >
               重置所有篩選條件
             </button>
