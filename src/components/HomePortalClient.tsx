@@ -644,6 +644,31 @@ export default function HomePortalClient({
         <FeeCalculator />
       </section>
 
+      {/* 1.6 賣家招募：首頁明顯位置，0 抽成免費開店 */}
+      <section aria-label="賣家招募" className="bg-gradient-to-r from-[#FDEEF4] via-white to-[#F3EDFB] border border-[#F3DEE7] rounded-3xl p-5 sm:p-6 shadow-soft">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <p className="text-xs font-bold tracking-widest text-[#D94F7C]">DUPE 嘟屁・賣家招募 ♥</p>
+            <h2 className="text-lg font-bold text-[#3B2B33]">你是賣家嗎？來開一間 0 抽成的賣場</h2>
+            <p className="text-xs sm:text-sm text-[#8C7680] leading-relaxed">
+              成交抽成 0%、免費上架，賣多少就拿多少。註冊、開店、上架三步驟就能開店，
+              台北市松山區面交、店到店都方便。
+            </p>
+          </div>
+          <div className="flex flex-col sm:items-end gap-2 flex-shrink-0">
+            <Link
+              href="/become-seller"
+              className="px-6 py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold rounded-2xl shadow-soft transition-colors text-center"
+            >
+              ♥ 成為賣家・免費開店 →
+            </Link>
+            <Link href="/guide/sell" className="text-xs text-[#8C7680] hover:text-[#D94F7C] underline">
+              先看刊登教學
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 2. 首屏三欄式黃金佈局（中間輪播與活動排程完全由後台 CMS 控制） */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div className="lg:col-span-3 bg-white border border-[#F3DEE7] rounded-2xl flex flex-col justify-between overflow-hidden">
@@ -862,7 +887,7 @@ export default function HomePortalClient({
               （已完成實名身分證號與聯絡地址登錄之精選店家）
             </span>
           </div>
-          <Link href="/dashboard/store" className="text-xs text-[#D94F7C] font-medium hover:underline">
+          <Link href="/become-seller" className="text-xs text-[#D94F7C] font-medium hover:underline">
             進駐開立我的零抽成賣場 →
           </Link>
         </div>
