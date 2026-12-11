@@ -143,7 +143,7 @@ export default function AdminDashboardPage() {
     floorNum: '4F',
     title: '',
     subtitle: '',
-    accentColor: '#7F0019',
+    accentColor: '#D94F7C',
     hotTagsStr: '',
     bannerTitle: '',
     bannerDesc: '',
@@ -352,7 +352,7 @@ export default function AdminDashboardPage() {
       floorNum: nextNum,
       title: '主題特企專館',
       subtitle: '精選主題好物與實名認證賣家直營',
-      accentColor: '#7F0019',
+      accentColor: '#D94F7C',
       hotTagsStr: '熱門選品, 限量現貨, 二聯/三聯發票, 雙北面交',
       bannerTitle: '主題策展精選',
       bannerDesc: '全館透明標示含稅與未稅價格，支援直接聯繫賣家約定交易。',
@@ -376,7 +376,7 @@ export default function AdminDashboardPage() {
       floorNum: fl.floorNum,
       title: fl.title,
       subtitle: fl.subtitle,
-      accentColor: fl.accentColor || '#7F0019',
+      accentColor: fl.accentColor || '#D94F7C',
       hotTagsStr: (fl.hotTags || []).join(', '),
       bannerTitle: fl.bannerTitle,
       bannerDesc: fl.bannerDesc,
@@ -746,47 +746,47 @@ export default function AdminDashboardPage() {
   if (!isAuthenticated) {
     return (
       <main className="max-w-md mx-auto px-4 py-20">
-        <div className="bg-white border border-[#E6E3DC] rounded-sm p-8 shadow-sm">
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-8 shadow-soft">
           <div className="text-center mb-6">
-            <span className="px-2 py-0.5 text-[10px] bg-[#7F0019] text-white rounded-sm">
+            <span className="px-2 py-0.5 text-[10px] bg-[#D94F7C] text-white rounded-2xl">
               ADMINISTRATION
             </span>
-            <h1 className="text-lg font-bold text-[#222222] mt-2">
+            <h1 className="text-lg font-bold text-[#3B2B33] mt-2">
               嘟屁 DUPE・全站營運與首頁管理後台
             </h1>
-            <p className="text-xs text-[#666666] mt-1">請輸入最高管理員授權帳密</p>
+            <p className="text-xs text-[#8C7680] mt-1">請輸入最高管理員授權帳密</p>
           </div>
           {loginError && (
-            <div className="mb-4 p-3 text-xs bg-[#FAF9F5] border border-[#7F0019] text-[#7F0019]">
+            <div className="mb-4 p-3 text-xs bg-[#FFF9F6] border border-[#D94F7C] text-[#D94F7C]">
               {loginError}
             </div>
           )}
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#222222] mb-1">管理員帳號</label>
+              <label className="block text-xs font-medium text-[#3B2B33] mb-1">管理員帳號</label>
               <input
                 type="text"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] bg-[#FFF9F6]"
                 placeholder="admin"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#222222] mb-1">管理員密碼</label>
+              <label className="block text-xs font-medium text-[#3B2B33] mb-1">管理員密碼</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="w-full px-3 py-2 text-sm border border-[#F3DEE7] bg-[#FFF9F6]"
                 placeholder="••••••••••••"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium rounded-sm"
+              className="w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium rounded-2xl"
             >
               登入營運管理中心
             </button>
@@ -826,41 +826,41 @@ export default function AdminDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#FAF9F5]">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#FFF9F6]">
       {/* 左側導覽列 */}
-      <aside className="w-full md:w-64 bg-white border-r border-[#E6E3DC] flex flex-col justify-between p-4">
+      <aside className="w-full md:w-64 bg-white border-r border-[#F3DEE7] flex flex-col justify-between p-4">
         <div className="space-y-6">
-          <div className="border-b border-[#E6E3DC] pb-4">
+          <div className="border-b border-[#F3DEE7] pb-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold tracking-wider text-[#7F0019]">DUPE ADMIN</span>
-              <span className="text-[10px] px-1.5 py-0.5 bg-[#FAF9F5] border border-[#E6E3DC]">
+              <span className="text-xs font-bold tracking-wider text-[#D94F7C]">DUPE ADMIN</span>
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#FFF9F6] border border-[#F3DEE7]">
                 最高權限
               </span>
             </div>
-            <h2 className="text-base font-bold text-[#222222] mt-1">蝦皮／樂天級管理後台</h2>
-            <p className="text-[11px] text-[#666666]">首頁活動排程・實名防幽靈・全站稽核</p>
+            <h2 className="text-base font-bold text-[#3B2B33] mt-1">蝦皮／樂天級管理後台</h2>
+            <p className="text-[11px] text-[#8C7680]">首頁活動排程・實名防幽靈・全站稽核</p>
           </div>
 
           <nav className="space-y-1 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab('cms')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-bold flex justify-between items-center ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-bold flex justify-between items-center ${
                 activeTab === 'cms'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#7F0019] bg-[#FAF9F5] hover:bg-[#E6E3DC]/40'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#D94F7C] bg-[#FFF9F6] hover:bg-[#F3DEE7]/40'
               }`}
             >
               <span>★ 首頁與活動排程管理</span>
-              <span className="text-[10px] px-1.5 py-0.5 bg-white/20 rounded-sm">CMS</span>
+              <span className="text-[10px] px-1.5 py-0.5 bg-white/20 rounded-2xl">CMS</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('overview')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'overview'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>0. 營運總覽儀表板</span>
@@ -868,10 +868,10 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('members')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'members'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>1. 會員管理中心 (實名制)</span>
@@ -880,10 +880,10 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('stores')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'stores'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>2. 賣場與賣家審查</span>
@@ -892,10 +892,10 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('products')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'products'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>3. 商品與規格管理</span>
@@ -904,10 +904,10 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('police')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'police'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>4. 警政與司法調閱中心</span>
@@ -916,10 +916,10 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab('contact')}
-              className={`w-full text-left px-3 py-2.5 rounded-sm font-medium flex justify-between ${
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
                 activeTab === 'contact'
-                  ? 'bg-[#7F0019] text-white'
-                  : 'text-[#222222] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
               }`}
             >
               <span>5. 與我們聯絡與留言管理</span>
@@ -928,18 +928,18 @@ export default function AdminDashboardPage() {
           </nav>
         </div>
 
-        <div className="pt-4 border-t border-[#E6E3DC] space-y-2">
+        <div className="pt-4 border-t border-[#F3DEE7] space-y-2">
           <Link
             href="/"
             target="_blank"
-            className="block w-full py-2 text-center text-xs bg-[#222222] text-white rounded-sm hover:bg-[#7F0019]"
+            className="block w-full py-2 text-center text-xs bg-[#3B2B33] text-white rounded-2xl hover:bg-[#D94F7C]"
           >
             ↗ 開新分頁預覽前台首頁
           </Link>
           <button
             type="button"
             onClick={fetchAllData}
-            className="w-full py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5] hover:bg-white text-[#222222]"
+            className="w-full py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#3B2B33]"
           >
             {loading ? '同步中...' : '↻ 重新同步全站資料'}
           </button>
@@ -949,7 +949,7 @@ export default function AdminDashboardPage() {
               sessionStorage.removeItem('dupe_admin_session');
               setIsAuthenticated(false);
             }}
-            className="w-full py-2 text-xs text-[#666666] hover:text-[#7F0019]"
+            className="w-full py-2 text-xs text-[#8C7680] hover:text-[#D94F7C]"
           >
             登出管理後台
           </button>
@@ -959,9 +959,9 @@ export default function AdminDashboardPage() {
       {/* 右側主畫面 */}
       <main className="flex-1 p-6 space-y-6 overflow-x-auto">
         {notice && (
-          <div className="p-3 bg-white border-l-4 border-[#7F0019] shadow-sm text-xs font-bold text-[#222222] flex justify-between items-center">
+          <div className="p-3 bg-white border-l-4 border-[#D94F7C] shadow-soft text-xs font-bold text-[#3B2B33] flex justify-between items-center">
             <span>✓ {notice}</span>
-            <Link href="/" target="_blank" className="text-[#7F0019] underline">
+            <Link href="/" target="_blank" className="text-[#D94F7C] underline">
               立即查看首頁成果 ↗
             </Link>
           </div>
@@ -969,12 +969,12 @@ export default function AdminDashboardPage() {
 
         {/* 頂部數據指標 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-white border border-[#E6E3DC] p-4 rounded-sm">
-            <div className="text-xs text-[#666666]">首頁輪播活動檔數</div>
-            <div className="text-2xl font-bold text-[#7F0019] mt-1">
+          <div className="bg-white border border-[#F3DEE7] p-4 rounded-2xl">
+            <div className="text-xs text-[#8C7680]">首頁輪播活動檔數</div>
+            <div className="text-2xl font-bold text-[#D94F7C] mt-1">
               {portalConfig.heroCampaigns?.length || 0}
             </div>
-            <div className="text-[11px] text-[#666666] mt-1">
+            <div className="text-[11px] text-[#8C7680] mt-1">
               生效顯示中：
               {
                 (portalConfig.heroCampaigns || []).filter(
@@ -984,12 +984,12 @@ export default function AdminDashboardPage() {
               檔
             </div>
           </div>
-          <div className="bg-white border border-[#E6E3DC] p-4 rounded-sm">
-            <div className="text-xs text-[#666666]">首頁百貨樓層數</div>
-            <div className="text-2xl font-bold text-[#222222] mt-1">
+          <div className="bg-white border border-[#F3DEE7] p-4 rounded-2xl">
+            <div className="text-xs text-[#8C7680]">首頁百貨樓層數</div>
+            <div className="text-2xl font-bold text-[#3B2B33] mt-1">
               {portalConfig.floors?.length || 0} 層
             </div>
-            <div className="text-[11px] text-[#666666] mt-1">
+            <div className="text-[11px] text-[#8C7680] mt-1">
               啟用中：
               {
                 (portalConfig.floors || []).filter(
@@ -999,29 +999,29 @@ export default function AdminDashboardPage() {
               層
             </div>
           </div>
-          <div className="bg-white border border-[#E6E3DC] p-4 rounded-sm">
-            <div className="text-xs text-[#666666]">實名註冊會員數</div>
-            <div className="text-2xl font-bold text-[#222222] mt-1">{members.length}</div>
-            <div className="text-[11px] text-[#666666] mt-1">
+          <div className="bg-white border border-[#F3DEE7] p-4 rounded-2xl">
+            <div className="text-xs text-[#8C7680]">實名註冊會員數</div>
+            <div className="text-2xl font-bold text-[#3B2B33] mt-1">{members.length}</div>
+            <div className="text-[11px] text-[#8C7680] mt-1">
               正常：{members.filter((m) => m.status === 'active').length} / 停權：
               {members.filter((m) => m.status === 'suspended').length}
             </div>
           </div>
-          <div className="bg-white border border-[#E6E3DC] p-4 rounded-sm">
-            <div className="text-xs text-[#666666]">全站賣場 / 商品數</div>
-            <div className="text-2xl font-bold text-[#222222] mt-1">
+          <div className="bg-white border border-[#F3DEE7] p-4 rounded-2xl">
+            <div className="text-xs text-[#8C7680]">全站賣場 / 商品數</div>
+            <div className="text-2xl font-bold text-[#3B2B33] mt-1">
               {stores.length} 店 / {products.length} 品
             </div>
-            <div className="text-[11px] text-[#666666] mt-1">
+            <div className="text-[11px] text-[#8C7680] mt-1">
               公開上架：{products.filter((p) => p.status === 'published').length} 件
             </div>
           </div>
-          <div className="bg-white border border-[#E6E3DC] p-4 rounded-sm flex flex-col justify-between">
-            <div className="text-xs text-[#666666]">警政 / 法務實名調閱</div>
+          <div className="bg-white border border-[#F3DEE7] p-4 rounded-2xl flex flex-col justify-between">
+            <div className="text-xs text-[#8C7680]">警政 / 法務實名調閱</div>
             <button
               type="button"
               onClick={exportPoliceCsv}
-              className="mt-2 w-full py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium rounded-sm"
+              className="mt-2 w-full py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium rounded-2xl"
             >
               ⬇ 一鍵匯出調閱清冊 CSV
             </button>
@@ -1030,13 +1030,13 @@ export default function AdminDashboardPage() {
 
         {/* ★ 核心新增：首頁版面與活動排程管理中心 (CMS) */}
         {activeTab === 'cms' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E3DC] pb-4">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F3DEE7] pb-4">
               <div>
-                <h3 className="text-base font-bold text-[#222222]">
+                <h3 className="text-base font-bold text-[#3B2B33]">
                   首頁版面、主題樓層與活動排程管理中心
                 </h3>
-                <p className="text-xs text-[#666666] mt-0.5">
+                <p className="text-xs text-[#8C7680] mt-0.5">
                   支援新增、刪除、暫停、編輯、排序首頁輪播與百貨樓層，可上傳活動圖片或引用圖片網址，並設定上下檔時間排程。
                 </p>
               </div>
@@ -1048,7 +1048,7 @@ export default function AdminDashboardPage() {
                       persistPortalConfig(DEFAULT_PORTAL_CONFIG, '已還原為系統預設首頁版面！');
                     }
                   }}
-                  className="px-3 py-1.5 border border-[#E6E3DC] bg-[#FAF9F5] text-xs text-[#666666] hover:text-[#222222] rounded-sm"
+                  className="px-3 py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] text-xs text-[#8C7680] hover:text-[#3B2B33] rounded-2xl"
                 >
                   還原預設版面
                 </button>
@@ -1056,14 +1056,14 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* CMS 子分頁切換 */}
-            <div className="flex flex-wrap gap-2 border-b border-[#E6E3DC] pb-3 text-xs">
+            <div className="flex flex-wrap gap-2 border-b border-[#F3DEE7] pb-3 text-xs">
               <button
                 type="button"
                 onClick={() => setCmsSubTab('campaigns')}
-                className={`px-4 py-2 rounded-sm font-bold transition-colors ${
+                className={`px-4 py-2 rounded-2xl font-bold transition-colors ${
                   cmsSubTab === 'campaigns'
-                    ? 'bg-[#7F0019] text-white'
-                    : 'bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222]'
+                    ? 'bg-[#D94F7C] text-white'
+                    : 'bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]'
                 }`}
               >
                 A. 首頁主視覺輪播與活動排程 ({portalConfig.heroCampaigns?.length || 0})
@@ -1071,10 +1071,10 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setCmsSubTab('floors')}
-                className={`px-4 py-2 rounded-sm font-bold transition-colors ${
+                className={`px-4 py-2 rounded-2xl font-bold transition-colors ${
                   cmsSubTab === 'floors'
-                    ? 'bg-[#7F0019] text-white'
-                    : 'bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222]'
+                    ? 'bg-[#D94F7C] text-white'
+                    : 'bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]'
                 }`}
               >
                 B. 百貨樓層主題館管理 1F~NF ({portalConfig.floors?.length || 0})
@@ -1082,10 +1082,10 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setCmsSubTab('settings')}
-                className={`px-4 py-2 rounded-sm font-bold transition-colors ${
+                className={`px-4 py-2 rounded-2xl font-bold transition-colors ${
                   cmsSubTab === 'settings'
-                    ? 'bg-[#7F0019] text-white'
-                    : 'bg-[#FAF9F5] border border-[#E6E3DC] text-[#222222]'
+                    ? 'bg-[#D94F7C] text-white'
+                    : 'bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]'
                 }`}
               >
                 C. 熱門搜尋詞、防詐公告與注目賣場設定
@@ -1096,13 +1096,13 @@ export default function AdminDashboardPage() {
             {cmsSubTab === 'campaigns' && (
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <div className="text-xs text-[#666666]">
+                  <div className="text-xs text-[#8C7680]">
                     提示：前台首頁僅會自動輪播狀態為「🟢 進行中」之活動；您可隨時新增檔期、暫停活動或設定未來的排程區間。
                   </div>
                   <button
                     type="button"
                     onClick={openCreateCampaign}
-                    className="px-4 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold rounded-sm"
+                    className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold rounded-2xl"
                   >
                     + 新增輪播活動橫幅
                   </button>
@@ -1111,7 +1111,7 @@ export default function AdminDashboardPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]">
+                      <tr className="border-b border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]">
                         <th className="p-3">順序</th>
                         <th className="p-3">活動橫幅預覽 / 頁籤名</th>
                         <th className="p-3">主標題 / 副標題</th>
@@ -1120,15 +1120,15 @@ export default function AdminDashboardPage() {
                         <th className="p-3 text-right">管理操作 (編輯/暫停/排序/刪除)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6E3DC]">
+                    <tbody className="divide-y divide-[#F3DEE7]">
                       {(portalConfig.heroCampaigns || []).map((camp, idx) => {
                         const sched = evaluateScheduleState(camp);
                         return (
-                          <tr key={camp.id} className="hover:bg-[#FAF9F5]/60">
-                            <td className="p-3 font-bold text-[#666666]">#{idx + 1}</td>
+                          <tr key={camp.id} className="hover:bg-[#FFF9F6]/60">
+                            <td className="p-3 font-bold text-[#8C7680]">#{idx + 1}</td>
                             <td className="p-3">
                               <div className="flex items-center space-x-3">
-                                <div className="w-24 h-14 bg-[#222222] border border-[#E6E3DC] rounded-sm overflow-hidden flex-shrink-0">
+                                <div className="w-24 h-14 bg-[#3B2B33] border border-[#F3DEE7] rounded-2xl overflow-hidden flex-shrink-0">
                                   {camp.image && (
                                     <img
                                       src={camp.image}
@@ -1138,20 +1138,20 @@ export default function AdminDashboardPage() {
                                   )}
                                 </div>
                                 <div>
-                                  <span className="px-1.5 py-0.5 text-[10px] bg-[#7F0019] text-white rounded-sm">
+                                  <span className="px-1.5 py-0.5 text-[10px] bg-[#D94F7C] text-white rounded-2xl">
                                     {camp.badge}
                                   </span>
-                                  <div className="font-bold text-[#222222] mt-1">
+                                  <div className="font-bold text-[#3B2B33] mt-1">
                                     頁籤：{camp.tabTitle}
                                   </div>
                                 </div>
                               </div>
                             </td>
                             <td className="p-3 max-w-xs">
-                              <div className="font-bold text-[#222222] line-clamp-1">
+                              <div className="font-bold text-[#3B2B33] line-clamp-1">
                                 {camp.title}
                               </div>
-                              <div className="text-[11px] text-[#666666] line-clamp-2 mt-0.5">
+                              <div className="text-[11px] text-[#8C7680] line-clamp-2 mt-0.5">
                                 {camp.subtitle}
                               </div>
                             </td>
@@ -1162,12 +1162,12 @@ export default function AdminDashboardPage() {
                                   <div>迄：{camp.endAt ? camp.endAt.replace('T', ' ') : '無期限'}</div>
                                 </div>
                               ) : (
-                                <span className="text-[#666666]">常駐不限期</span>
+                                <span className="text-[#8C7680]">常駐不限期</span>
                               )}
                             </td>
                             <td className="p-3">
                               <span
-                                className={`px-2 py-1 text-[11px] font-bold rounded-sm ${
+                                className={`px-2 py-1 text-[11px] font-bold rounded-2xl ${
                                   sched.isVisibleOnFrontend
                                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                     : sched.state === 'scheduled'
@@ -1183,7 +1183,7 @@ export default function AdminDashboardPage() {
                                 type="button"
                                 disabled={idx === 0}
                                 onClick={() => handleMoveCampaign(idx, -1)}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white disabled:opacity-30"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white disabled:opacity-30"
                                 title="上移"
                               >
                                 ▲
@@ -1192,7 +1192,7 @@ export default function AdminDashboardPage() {
                                 type="button"
                                 disabled={idx === portalConfig.heroCampaigns.length - 1}
                                 onClick={() => handleMoveCampaign(idx, 1)}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white disabled:opacity-30"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white disabled:opacity-30"
                                 title="下移"
                               >
                                 ▼
@@ -1200,7 +1200,7 @@ export default function AdminDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditCampaign(idx)}
-                                className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5] font-bold text-[#222222]"
+                                className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6] font-bold text-[#3B2B33]"
                               >
                                 編輯 / 排程
                               </button>
@@ -1218,7 +1218,7 @@ export default function AdminDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteCampaign(idx)}
-                                className="px-2 py-1 text-[#7F0019] hover:underline"
+                                className="px-2 py-1 text-[#D94F7C] hover:underline"
                               >
                                 刪除
                               </button>
@@ -1236,13 +1236,13 @@ export default function AdminDashboardPage() {
             {cmsSubTab === 'floors' && (
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <div className="text-xs text-[#666666]">
+                  <div className="text-xs text-[#8C7680]">
                     可自由新增百貨樓層（如 4F、5F）、更換樓層中欄主題海報圖、編輯左側「大家都在找」與底部快篩膠囊。
                   </div>
                   <button
                     type="button"
                     onClick={openCreateFloor}
-                    className="px-4 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-bold rounded-sm"
+                    className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold rounded-2xl"
                   >
                     + 新增百貨樓層專館
                   </button>
@@ -1251,7 +1251,7 @@ export default function AdminDashboardPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]">
+                      <tr className="border-b border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]">
                         <th className="p-3">樓層</th>
                         <th className="p-3">中欄海報 / 樓層名稱</th>
                         <th className="p-3">大家都在找 / 綁定分類</th>
@@ -1259,22 +1259,22 @@ export default function AdminDashboardPage() {
                         <th className="p-3 text-right">管理操作</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6E3DC]">
+                    <tbody className="divide-y divide-[#F3DEE7]">
                       {(portalConfig.floors || []).map((fl, idx) => {
                         const sched = evaluateScheduleState(fl);
                         return (
-                          <tr key={fl.id} className="hover:bg-[#FAF9F5]/60">
+                          <tr key={fl.id} className="hover:bg-[#FFF9F6]/60">
                             <td className="p-3">
                               <span
-                                className="px-2.5 py-1 text-xs font-bold text-white rounded-sm"
-                                style={{ backgroundColor: fl.accentColor || '#7F0019' }}
+                                className="px-2.5 py-1 text-xs font-bold text-white rounded-2xl"
+                                style={{ backgroundColor: fl.accentColor || '#D94F7C' }}
                               >
                                 {fl.floorNum}
                               </span>
                             </td>
                             <td className="p-3">
                               <div className="flex items-center space-x-3">
-                                <div className="w-16 h-16 bg-[#222222] border border-[#E6E3DC] rounded-sm overflow-hidden flex-shrink-0">
+                                <div className="w-16 h-16 bg-[#3B2B33] border border-[#F3DEE7] rounded-2xl overflow-hidden flex-shrink-0">
                                   {fl.bannerImg && (
                                     <img
                                       src={fl.bannerImg}
@@ -1284,25 +1284,25 @@ export default function AdminDashboardPage() {
                                   )}
                                 </div>
                                 <div>
-                                  <div className="font-bold text-[#222222]">{fl.title}</div>
-                                  <div className="text-[11px] text-[#666666]">{fl.subtitle}</div>
-                                  <div className="text-[11px] text-[#7F0019] mt-0.5">
+                                  <div className="font-bold text-[#3B2B33]">{fl.title}</div>
+                                  <div className="text-[11px] text-[#8C7680]">{fl.subtitle}</div>
+                                  <div className="text-[11px] text-[#D94F7C] mt-0.5">
                                     視覺卡：{fl.bannerTitle}
                                   </div>
                                 </div>
                               </div>
                             </td>
                             <td className="p-3">
-                              <div className="text-[11px] text-[#222222]">
+                              <div className="text-[11px] text-[#3B2B33]">
                                 熱門詞：{(fl.hotTags || []).join('、')}
                               </div>
-                              <div className="text-[11px] text-[#666666] mt-1">
+                              <div className="text-[11px] text-[#8C7680] mt-1">
                                 綁定分類：{(fl.matchCategories || []).join(' / ')}
                               </div>
                             </td>
                             <td className="p-3">
                               <span
-                                className={`px-2 py-1 text-[11px] font-bold rounded-sm ${
+                                className={`px-2 py-1 text-[11px] font-bold rounded-2xl ${
                                   sched.isVisibleOnFrontend
                                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                     : 'bg-gray-100 text-gray-600 border border-gray-300'
@@ -1316,7 +1316,7 @@ export default function AdminDashboardPage() {
                                 type="button"
                                 disabled={idx === 0}
                                 onClick={() => handleMoveFloor(idx, -1)}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white disabled:opacity-30"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white disabled:opacity-30"
                               >
                                 ▲
                               </button>
@@ -1324,28 +1324,28 @@ export default function AdminDashboardPage() {
                                 type="button"
                                 disabled={idx === portalConfig.floors.length - 1}
                                 onClick={() => handleMoveFloor(idx, 1)}
-                                className="px-2 py-1 border border-[#E6E3DC] bg-white disabled:opacity-30"
+                                className="px-2 py-1 border border-[#F3DEE7] bg-white disabled:opacity-30"
                               >
                                 ▼
                               </button>
                               <button
                                 type="button"
                                 onClick={() => openEditFloor(idx)}
-                                className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5] font-bold"
+                                className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6] font-bold"
                               >
                                 編輯樓層
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleToggleFloorStatus(idx)}
-                                className="px-2.5 py-1 border border-[#E6E3DC] bg-white"
+                                className="px-2.5 py-1 border border-[#F3DEE7] bg-white"
                               >
                                 {fl.status === 'active' ? '暫停' : '啟用'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDeleteFloor(idx)}
-                                className="px-2 py-1 text-[#7F0019] hover:underline"
+                                className="px-2 py-1 text-[#D94F7C] hover:underline"
                               >
                                 刪除
                               </button>
@@ -1362,8 +1362,8 @@ export default function AdminDashboardPage() {
             {/* 子分頁 C：熱門搜尋詞、防詐公告與注目賣場設定 */}
             {cmsSubTab === 'settings' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-4">
-                  <h4 className="font-bold text-sm text-[#222222]">
+                <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-4">
+                  <h4 className="font-bold text-sm text-[#3B2B33]">
                     1. 頂部防詐提醒／全站公告與注目賣場設定
                   </h4>
                   <div>
@@ -1374,7 +1374,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setPortalConfig({ ...portalConfig, antiFraudTitle: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-[#E6E3DC] bg-white"
+                      className="w-full px-3 py-2 border border-[#F3DEE7] bg-white"
                     />
                   </div>
                   <div>
@@ -1385,7 +1385,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setPortalConfig({ ...portalConfig, antiFraudText: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-[#E6E3DC] bg-white"
+                      className="w-full px-3 py-2 border border-[#F3DEE7] bg-white"
                     />
                   </div>
                   <div>
@@ -1395,7 +1395,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setPortalConfig({ ...portalConfig, featuredStoreId: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-[#E6E3DC] bg-white"
+                      className="w-full px-3 py-2 border border-[#F3DEE7] bg-white"
                     >
                       <option value="">
                         自動選取最新實名賣場（預設：{stores[0]?.name || '日貨小判'}）
@@ -1417,9 +1417,9 @@ export default function AdminDashboardPage() {
                           defaultShowDemoProducts: e.target.checked,
                         })
                       }
-                      className="accent-[#7F0019]"
+                      className="accent-[#D94F7C]"
                     />
-                    <span className="font-medium text-[#222222]">
+                    <span className="font-medium text-[#3B2B33]">
                       首頁預設勾選「併同顯示平台策展範例商品」
                     </span>
                   </label>
@@ -1427,14 +1427,14 @@ export default function AdminDashboardPage() {
                     type="button"
                     disabled={savingCms}
                     onClick={() => persistPortalConfig(portalConfig, '公告與注目賣場設定已更新！')}
-                    className="px-5 py-2 bg-[#7F0019] text-white font-bold rounded-sm"
+                    className="px-5 py-2 bg-[#D94F7C] text-white font-bold rounded-2xl"
                   >
                     {savingCms ? '儲存中...' : '儲存公告與賣場設定'}
                   </button>
                 </div>
 
-                <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-4">
-                  <h4 className="font-bold text-sm text-[#222222]">
+                <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-4">
+                  <h4 className="font-bold text-sm text-[#3B2B33]">
                     2. 搜尋框下方「熱門搜尋關鍵字」管理
                   </h4>
                   <div className="flex gap-2">
@@ -1443,19 +1443,19 @@ export default function AdminDashboardPage() {
                       value={newKwLabel}
                       onChange={(e) => setNewKwLabel(e.target.value)}
                       placeholder="顯示名稱（例：冬日大衣）"
-                      className="flex-1 px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="flex-1 px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                     <input
                       type="text"
                       value={newKwValue}
                       onChange={(e) => setNewKwValue(e.target.value)}
                       placeholder="搜尋詞（留空則同上）"
-                      className="flex-1 px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="flex-1 px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                     <button
                       type="button"
                       onClick={handleAddHotKeyword}
-                      className="px-3 py-1.5 bg-[#7F0019] text-white font-bold rounded-sm whitespace-nowrap"
+                      className="px-3 py-1.5 bg-[#D94F7C] text-white font-bold rounded-2xl whitespace-nowrap"
                     >
                       + 新增熱搜詞
                     </button>
@@ -1465,13 +1465,13 @@ export default function AdminDashboardPage() {
                     {(portalConfig.hotKeywords || []).map((kw) => (
                       <div
                         key={kw.id}
-                        className="px-3 py-1.5 bg-white border border-[#E6E3DC] rounded-sm flex items-center space-x-2"
+                        className="px-3 py-1.5 bg-white border border-[#F3DEE7] rounded-2xl flex items-center space-x-2"
                       >
-                        <span className="font-medium text-[#222222]">{kw.label}</span>
+                        <span className="font-medium text-[#3B2B33]">{kw.label}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveHotKeyword(kw.id)}
-                          className="text-[#7F0019] font-bold hover:underline"
+                          className="text-[#D94F7C] font-bold hover:underline"
                         >
                           ✕
                         </button>
@@ -1486,62 +1486,62 @@ export default function AdminDashboardPage() {
 
         {/* 0. 總覽儀表板 */}
         {activeTab === 'overview' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-6">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-6">
             <div>
-              <h3 className="text-base font-bold text-[#222222]">全站快速營運控制台</h3>
-              <p className="text-xs text-[#666666]">
+              <h3 className="text-base font-bold text-[#3B2B33]">全站快速營運控制台</h3>
+              <p className="text-xs text-[#8C7680]">
                 前臺與後臺資料庫 100% 即時連動，您可在此管理首頁活動排程、人工開戶、代建賣場與商品稽核。
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="p-4 border border-[#E6E3DC] bg-[#FAF9F5] space-y-2">
-                <div className="text-xs font-bold text-[#7F0019]">首頁活動與樓層排程</div>
-                <p className="text-[11px] text-[#666666]">
+              <div className="p-4 border border-[#F3DEE7] bg-[#FFF9F6] space-y-2">
+                <div className="text-xs font-bold text-[#D94F7C]">首頁活動與樓層排程</div>
+                <p className="text-[11px] text-[#8C7680]">
                   新增或暫停首頁輪播橫幅、上傳活動圖片、設定檔期排程與百貨樓層。
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveTab('cms')}
-                  className="px-3 py-1.5 bg-[#7F0019] text-white text-xs rounded-sm"
+                  className="px-3 py-1.5 bg-[#D94F7C] text-white text-xs rounded-2xl"
                 >
                   前往首頁活動管理
                 </button>
               </div>
-              <div className="p-4 border border-[#E6E3DC] bg-[#FAF9F5] space-y-2">
-                <div className="text-xs font-bold text-[#222222]">步驟 1：管理實名會員</div>
-                <p className="text-[11px] text-[#666666]">
+              <div className="p-4 border border-[#F3DEE7] bg-[#FFF9F6] space-y-2">
+                <div className="text-xs font-bold text-[#3B2B33]">步驟 1：管理實名會員</div>
+                <p className="text-[11px] text-[#8C7680]">
                   強制登錄真實姓名、身分證字號、行動電話與現居地址，防止幽靈詐騙帳號。
                 </p>
                 <button
                   type="button"
                   onClick={openCreateMember}
-                  className="px-3 py-1.5 bg-[#222222] text-white text-xs rounded-sm"
+                  className="px-3 py-1.5 bg-[#3B2B33] text-white text-xs rounded-2xl"
                 >
                   + 人工新增實名會員
                 </button>
               </div>
-              <div className="p-4 border border-[#E6E3DC] bg-[#FAF9F5] space-y-2">
-                <div className="text-xs font-bold text-[#222222]">步驟 2：開立與綁定賣場</div>
-                <p className="text-[11px] text-[#666666]">
+              <div className="p-4 border border-[#F3DEE7] bg-[#FFF9F6] space-y-2">
+                <div className="text-xs font-bold text-[#3B2B33]">步驟 2：開立與綁定賣場</div>
+                <p className="text-[11px] text-[#8C7680]">
                   為任一實名會員開立專屬賣場，設定 LINE、電話、面交地點與抽成費率。
                 </p>
                 <button
                   type="button"
                   onClick={openCreateStore}
-                  className="px-3 py-1.5 bg-[#222222] text-white text-xs rounded-sm"
+                  className="px-3 py-1.5 bg-[#3B2B33] text-white text-xs rounded-2xl"
                 >
                   + 後台新增賣場
                 </button>
               </div>
-              <div className="p-4 border border-[#E6E3DC] bg-[#FAF9F5] space-y-2">
-                <div className="text-xs font-bold text-[#222222]">步驟 3：上架與管理商品</div>
-                <p className="text-[11px] text-[#666666]">
+              <div className="p-4 border border-[#F3DEE7] bg-[#FFF9F6] space-y-2">
+                <div className="text-xs font-bold text-[#3B2B33]">步驟 3：上架與管理商品</div>
+                <p className="text-[11px] text-[#8C7680]">
                   支援多規格、庫存與外部圖床網址，儲存後立即顯示於前台首頁。
                 </p>
                 <button
                   type="button"
                   onClick={openCreateProduct}
-                  className="px-3 py-1.5 bg-[#222222] text-white text-xs rounded-sm"
+                  className="px-3 py-1.5 bg-[#3B2B33] text-white text-xs rounded-2xl"
                 >
                   + 後台直接上架商品
                 </button>
@@ -1552,20 +1552,20 @@ export default function AdminDashboardPage() {
 
         {/* 1. 實名制會員管理中心 */}
         {activeTab === 'members' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-4">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h3 className="text-base font-bold text-[#222222]">
+                <h3 className="text-base font-bold text-[#3B2B33]">
                   會員管理中心（防幽靈實名制清冊）
                 </h3>
-                <p className="text-xs text-[#666666]">
+                <p className="text-xs text-[#8C7680]">
                   支援依「真實姓名」、「身分證字號」、「行動電話」、「地址」即時檢索與完整編輯
                 </p>
               </div>
               <button
                 type="button"
                 onClick={openCreateMember}
-                className="px-4 py-2 bg-[#7F0019] hover:bg-[#660014] text-white text-xs font-medium rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium rounded-2xl"
               >
                 + 新增實名會員（人工建檔）
               </button>
@@ -1577,12 +1577,12 @@ export default function AdminDashboardPage() {
                 value={memberSearch}
                 onChange={(e) => setMemberSearch(e.target.value)}
                 placeholder="搜尋真實姓名、身分證字號、行動電話、地址或 Email..."
-                className="sm:col-span-2 px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="sm:col-span-2 px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6]"
               />
               <select
                 value={memberStatusFilter}
                 onChange={(e) => setMemberStatusFilter(e.target.value)}
-                className="px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 <option value="all">全部帳號狀態</option>
                 <option value="active">正常啟用 (active)</option>
@@ -1593,7 +1593,7 @@ export default function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]">
+                  <tr className="border-b border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]">
                     <th className="p-3">真實姓名</th>
                     <th className="p-3">身分證 / 居留證</th>
                     <th className="p-3">聯絡電話 / LINE</th>
@@ -1603,26 +1603,26 @@ export default function AdminDashboardPage() {
                     <th className="p-3 text-right">管理操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E3DC]">
+                <tbody className="divide-y divide-[#F3DEE7]">
                   {filteredMembers.map((m) => (
-                    <tr key={m.id} className="hover:bg-[#FAF9F5]/60">
-                      <td className="p-3 font-bold text-[#222222]">{m.full_name}</td>
-                      <td className="p-3 font-mono text-[#7F0019] font-medium">
+                    <tr key={m.id} className="hover:bg-[#FFF9F6]/60">
+                      <td className="p-3 font-bold text-[#3B2B33]">{m.full_name}</td>
+                      <td className="p-3 font-mono text-[#D94F7C] font-medium">
                         {m.id_card_number}
                       </td>
                       <td className="p-3">
                         <div>{m.phone}</div>
                         {m.line_id && (
-                          <div className="text-[11px] text-[#666666]">LINE: {m.line_id}</div>
+                          <div className="text-[11px] text-[#8C7680]">LINE: {m.line_id}</div>
                         )}
                       </td>
                       <td className="p-3">
-                        <div className="font-medium text-[#222222]">{m.email}</div>
-                        <div className="text-[11px] text-[#666666]">{m.address}</div>
+                        <div className="font-medium text-[#3B2B33]">{m.email}</div>
+                        <div className="text-[11px] text-[#8C7680]">{m.address}</div>
                       </td>
                       <td className="p-3">
                         <span
-                          className={`px-2 py-0.5 text-[10px] rounded-sm ${
+                          className={`px-2 py-0.5 text-[10px] rounded-2xl ${
                             m.status === 'active'
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : 'bg-red-50 text-red-800 border border-red-200'
@@ -1630,23 +1630,23 @@ export default function AdminDashboardPage() {
                         >
                           {m.status === 'active' ? '正常' : '已停權'}
                         </span>
-                        {m.notes && <div className="text-[10px] text-[#7F0019] mt-1">{m.notes}</div>}
+                        {m.notes && <div className="text-[10px] text-[#D94F7C] mt-1">{m.notes}</div>}
                       </td>
-                      <td className="p-3 text-[11px] text-[#666666]">
+                      <td className="p-3 text-[11px] text-[#8C7680]">
                         {new Date(m.created_at).toLocaleDateString('zh-TW')}
                       </td>
                       <td className="p-3 text-right space-x-2">
                         <button
                           type="button"
                           onClick={() => openEditMember(m)}
-                          className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5] font-medium"
+                          className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6] font-medium"
                         >
                           編輯所有資料
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteMember(m.id, m.full_name)}
-                          className="px-2 py-1 text-[#7F0019] hover:underline"
+                          className="px-2 py-1 text-[#D94F7C] hover:underline"
                         >
                           刪除
                         </button>
@@ -1661,18 +1661,18 @@ export default function AdminDashboardPage() {
 
         {/* 2. 賣場與賣家審查 */}
         {activeTab === 'stores' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-4">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h3 className="text-base font-bold text-[#222222]">賣場與賣家審查中心</h3>
-                <p className="text-xs text-[#666666]">
+                <h3 className="text-base font-bold text-[#3B2B33]">賣場與賣家審查中心</h3>
+                <p className="text-xs text-[#8C7680]">
                   檢視所有賣場、對應實名負責人、聯絡方式、面交地點與抽成費率
                 </p>
               </div>
               <button
                 type="button"
                 onClick={openCreateStore}
-                className="px-4 py-2 bg-[#7F0019] text-white text-xs font-medium rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-medium rounded-2xl"
               >
                 + 新增賣場
               </button>
@@ -1683,13 +1683,13 @@ export default function AdminDashboardPage() {
               value={storeSearch}
               onChange={(e) => setStoreSearch(e.target.value)}
               placeholder="搜尋賣場名稱、LINE ID 或聯絡電話..."
-              className="w-full px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5]"
+              className="w-full px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6]"
             />
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]">
+                  <tr className="border-b border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]">
                     <th className="p-3">賣場名稱</th>
                     <th className="p-3">實名負責人</th>
                     <th className="p-3">公開聯絡方式</th>
@@ -1698,25 +1698,25 @@ export default function AdminDashboardPage() {
                     <th className="p-3 text-right">管理操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E3DC]">
+                <tbody className="divide-y divide-[#F3DEE7]">
                   {filteredStores.map((s) => {
                     const owner = members.find((m) => m.id === s.user_id);
                     return (
-                      <tr key={s.id} className="hover:bg-[#FAF9F5]/60">
+                      <tr key={s.id} className="hover:bg-[#FFF9F6]/60">
                         <td className="p-3">
-                          <div className="font-bold text-[#222222]">{s.name}</div>
-                          <div className="text-[11px] text-[#666666]">{s.description}</div>
+                          <div className="font-bold text-[#3B2B33]">{s.name}</div>
+                          <div className="text-[11px] text-[#8C7680]">{s.description}</div>
                         </td>
                         <td className="p-3">
                           {owner ? (
                             <div>
                               <div className="font-medium">{owner.full_name}</div>
-                              <div className="text-[11px] font-mono text-[#7F0019]">
+                              <div className="text-[11px] font-mono text-[#D94F7C]">
                                 {owner.id_card_number}
                               </div>
                             </div>
                           ) : (
-                            <span className="text-[#666666]">系統指派</span>
+                            <span className="text-[#8C7680]">系統指派</span>
                           )}
                         </td>
                         <td className="p-3">
@@ -1725,14 +1725,14 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="p-3">
                           <div>面交: {s.meetup_location || '-'}</div>
-                          <div className="text-[11px] text-[#666666]">
+                          <div className="text-[11px] text-[#8C7680]">
                             寄送: {s.custom_shipping_note || '-'}
                           </div>
                         </td>
                         <td className="p-3">
                           <div>抽成: {(Number(s.commission_rate) * 100).toFixed(1)}%</div>
                           <span
-                            className={`inline-block mt-1 px-2 py-0.5 text-[10px] rounded-sm ${
+                            className={`inline-block mt-1 px-2 py-0.5 text-[10px] rounded-2xl ${
                               s.is_active
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : 'bg-red-50 text-red-800 border border-red-200'
@@ -1745,14 +1745,14 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => openEditStore(s)}
-                            className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5]"
+                            className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6]"
                           >
                             編輯賣場
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteStore(s.id, s.name)}
-                            className="px-2 py-1 text-[#7F0019] hover:underline"
+                            className="px-2 py-1 text-[#D94F7C] hover:underline"
                           >
                             刪除
                           </button>
@@ -1768,20 +1768,20 @@ export default function AdminDashboardPage() {
 
         {/* 3. 商品與規格管理 */}
         {activeTab === 'products' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-4">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h3 className="text-base font-bold text-[#222222]">
+                <h3 className="text-base font-bold text-[#3B2B33]">
                   全站商品與規格管理（與前台即時同步）
                 </h3>
-                <p className="text-xs text-[#666666]">
+                <p className="text-xs text-[#8C7680]">
                   可由後台直接代客上架、修改售價、管理多規格庫存或強制下架違規商品
                 </p>
               </div>
               <button
                 type="button"
                 onClick={openCreateProduct}
-                className="px-4 py-2 bg-[#7F0019] text-white text-xs font-medium rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-medium rounded-2xl"
               >
                 + 新增刊登商品
               </button>
@@ -1793,12 +1793,12 @@ export default function AdminDashboardPage() {
                 value={productSearch}
                 onChange={(e) => setProductSearch(e.target.value)}
                 placeholder="搜尋商品名稱..."
-                className="sm:col-span-2 px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="sm:col-span-2 px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6]"
               />
               <select
                 value={productStatusFilter}
                 onChange={(e) => setProductStatusFilter(e.target.value)}
-                className="px-3 py-2 text-xs border border-[#E6E3DC] bg-[#FAF9F5]"
+                className="px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6]"
               >
                 <option value="all">全部商品狀態</option>
                 <option value="published">上架中 (published)</option>
@@ -1810,7 +1810,7 @@ export default function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E6E3DC] bg-[#FAF9F5] text-[#666666]">
+                  <tr className="border-b border-[#F3DEE7] bg-[#FFF9F6] text-[#8C7680]">
                     <th className="p-3">商品圖片 / 名稱</th>
                     <th className="p-3">所屬賣場</th>
                     <th className="p-3">主售價</th>
@@ -1819,11 +1819,11 @@ export default function AdminDashboardPage() {
                     <th className="p-3 text-right">管理操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E3DC]">
+                <tbody className="divide-y divide-[#F3DEE7]">
                   {filteredProducts.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#FAF9F5]/60">
+                    <tr key={p.id} className="hover:bg-[#FFF9F6]/60">
                       <td className="p-3 flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-[#FAF9F5] border border-[#E6E3DC] flex-shrink-0 overflow-hidden flex items-center justify-center">
+                        <div className="w-12 h-12 bg-[#FFF9F6] border border-[#F3DEE7] flex-shrink-0 overflow-hidden flex items-center justify-center">
                           {p.images?.[0] ? (
                             <img
                               src={p.images[0]}
@@ -1831,14 +1831,14 @@ export default function AdminDashboardPage() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <span className="text-[10px] text-[#666666]">無圖</span>
+                            <span className="text-[10px] text-[#8C7680]">無圖</span>
                           )}
                         </div>
                         <div>
                           <Link
                             href={`/products/${p.id}`}
                             target="_blank"
-                            className="font-bold text-[#222222] hover:text-[#7F0019]"
+                            className="font-bold text-[#3B2B33] hover:text-[#D94F7C]"
                           >
                             {p.title} ↗
                           </Link>
@@ -1848,7 +1848,7 @@ export default function AdminDashboardPage() {
                       <td className="p-3 font-bold">NT$ {p.price.toLocaleString()}</td>
                       <td className="p-3">
                         {p.product_variants?.map((v, i) => (
-                          <div key={i} className="text-[11px] text-[#666666]">
+                          <div key={i} className="text-[11px] text-[#8C7680]">
                             {v.name === '__SINGLE__' ? '單一商品' : v.name} (NT${v.price} / 庫存:
                             {v.stock})
                           </div>
@@ -1856,7 +1856,7 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="p-3">
                         <span
-                          className={`px-2 py-0.5 text-[10px] rounded-sm ${
+                          className={`px-2 py-0.5 text-[10px] rounded-2xl ${
                             p.status === 'published'
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : 'bg-gray-100 text-gray-700 border border-gray-300'
@@ -1873,14 +1873,14 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => openEditProduct(p)}
-                          className="px-2.5 py-1 border border-[#E6E3DC] bg-white hover:bg-[#FAF9F5]"
+                          className="px-2.5 py-1 border border-[#F3DEE7] bg-white hover:bg-[#FFF9F6]"
                         >
                           編輯商品
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteProduct(p.id, p.title)}
-                          className="px-2 py-1 text-[#7F0019] hover:underline"
+                          className="px-2 py-1 text-[#D94F7C] hover:underline"
                         >
                           刪除
                         </button>
@@ -1895,27 +1895,27 @@ export default function AdminDashboardPage() {
 
         {/* 4. 警政與司法調閱中心 */}
         {activeTab === 'police' && (
-          <div className="bg-white border border-[#E6E3DC] p-6 rounded-sm space-y-4">
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-4">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-base font-bold text-[#222222]">
+                <h3 className="text-base font-bold text-[#3B2B33]">
                   警政 / 司法機關實名資料調閱專區
                 </h3>
-                <p className="text-xs text-[#666666]">
+                <p className="text-xs text-[#8C7680]">
                   當買家與賣家發生交易糾紛或疑似詐欺案件時，可一鍵匯出完整實名個資、電話、身分證字號與戶籍地址供警方偵辦。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={exportPoliceCsv}
-                className="px-4 py-2 bg-[#7F0019] text-white text-xs font-medium rounded-sm"
+                className="px-4 py-2 bg-[#D94F7C] text-white text-xs font-medium rounded-2xl"
               >
                 ⬇ 匯出完整實名清冊 CSV
               </button>
             </div>
-            <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] text-xs space-y-2">
-              <div className="font-bold text-[#222222]">調閱欄位包含：</div>
-              <p className="text-[#666666]">
+            <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] text-xs space-y-2">
+              <div className="font-bold text-[#3B2B33]">調閱欄位包含：</div>
+              <p className="text-[#8C7680]">
                 1. 會員系統唯一識別碼 (UUID)、2. 真實姓名、3. 國民身分證字號 / 居留證號、4. 認證行動電話、5. 電子信箱、6. LINE ID、7. 現居 / 戶籍地址、8. 關聯賣場名稱與刊登紀錄、9. 註冊與最後登入時間戳記。
               </p>
             </div>
@@ -1939,22 +1939,22 @@ export default function AdminDashboardPage() {
       {/* ★ 彈窗 A：新增 / 編輯首頁輪播活動與排程 (Hero Campaign Modal) */}
       {campaignModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-2xl rounded-sm p-6 max-h-[92vh] overflow-y-auto">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E6E3DC] mb-4">
-              <h3 className="text-base font-bold text-[#222222]">
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-2xl rounded-2xl p-6 max-h-[92vh] overflow-y-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-[#F3DEE7] mb-4">
+              <h3 className="text-base font-bold text-[#3B2B33]">
                 {editingCampaignIdx !== null ? '編輯首頁輪播活動與排程' : '新增首頁輪播活動與排程'}
               </h3>
               <button
                 type="button"
                 onClick={() => setCampaignModalOpen(false)}
-                className="text-[#666666] hover:text-[#222222]"
+                className="text-[#8C7680] hover:text-[#3B2B33]"
               >
                 ✕
               </button>
             </div>
 
             <form onSubmit={handleSaveCampaignModal} className="space-y-4 text-xs">
-              <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm">
+              <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl">
                 <SingleImageUploader
                   imageUrl={cForm.image}
                   label="活動主視覺圖片（支援直接上傳圖片檔案，或貼上外部圖片連結） *"
@@ -1971,7 +1971,7 @@ export default function AdminDashboardPage() {
                     value={cForm.tabTitle}
                     onChange={(e) => setCForm({ ...cForm, tabTitle: e.target.value })}
                     placeholder="例：雙11日貨免運 / 企業發票專區"
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -1982,7 +1982,7 @@ export default function AdminDashboardPage() {
                     value={cForm.badge}
                     onChange={(e) => setCForm({ ...cForm, badge: e.target.value })}
                     placeholder="例：SPECIAL CAMPAIGN"
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
               </div>
@@ -1995,7 +1995,7 @@ export default function AdminDashboardPage() {
                   value={cForm.title}
                   onChange={(e) => setCForm({ ...cForm, title: e.target.value })}
                   placeholder="例：秋冬日本連線代購祭・沒買到 100% 無息全額退費"
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
 
@@ -2006,7 +2006,7 @@ export default function AdminDashboardPage() {
                   required
                   value={cForm.subtitle}
                   onChange={(e) => setCForm({ ...cForm, subtitle: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
 
@@ -2017,7 +2017,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={cForm.ctaText}
                     onChange={(e) => setCForm({ ...cForm, ctaText: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2027,7 +2027,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) =>
                       setCForm({ ...cForm, filterMode: e.target.value as QuickFilterMode })
                     }
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
                     <option value="all">瀏覽全部商品</option>
                     <option value="in_stock">篩選：現貨供應</option>
@@ -2042,15 +2042,15 @@ export default function AdminDashboardPage() {
                     value={cForm.customUrl || ''}
                     onChange={(e) => setCForm({ ...cForm, customUrl: e.target.value })}
                     placeholder="例：/products/xxx"
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
               </div>
 
               {/* 活動狀態與時間排程 */}
-              <div className="p-4 bg-[#FAF9F5] border-2 border-[#7F0019]/30 rounded-sm space-y-3">
+              <div className="p-4 bg-[#FFF9F6] border-2 border-[#D94F7C]/30 rounded-2xl space-y-3">
                 <div className="flex flex-wrap justify-between items-center gap-2">
-                  <span className="font-bold text-[#7F0019]">⏰ 活動狀態與上下檔時間排程設定</span>
+                  <span className="font-bold text-[#D94F7C]">⏰ 活動狀態與上下檔時間排程設定</span>
                   <div className="flex items-center space-x-3">
                     <label className="flex items-center space-x-1.5 cursor-pointer">
                       <input
@@ -2059,7 +2059,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) =>
                           setCForm({ ...cForm, status: e.target.checked ? 'active' : 'paused' })
                         }
-                        className="accent-[#7F0019]"
+                        className="accent-[#D94F7C]"
                       />
                       <span className="font-bold">啟用此活動（取消勾選即暫停隱藏）</span>
                     </label>
@@ -2071,7 +2071,7 @@ export default function AdminDashboardPage() {
                     type="checkbox"
                     checked={cForm.scheduleEnabled}
                     onChange={(e) => setCForm({ ...cForm, scheduleEnabled: e.target.checked })}
-                    className="accent-[#7F0019]"
+                    className="accent-[#D94F7C]"
                   />
                   <span>啟用指定時間排程（僅在開始時間與結束時間之間自動於首頁上架）</span>
                 </label>
@@ -2084,7 +2084,7 @@ export default function AdminDashboardPage() {
                         type="datetime-local"
                         value={cForm.startAt}
                         onChange={(e) => setCForm({ ...cForm, startAt: e.target.value })}
-                        className="w-full px-3 py-1.5 border border-[#E6E3DC] bg-white"
+                        className="w-full px-3 py-1.5 border border-[#F3DEE7] bg-white"
                       />
                     </div>
                     <div>
@@ -2093,22 +2093,22 @@ export default function AdminDashboardPage() {
                         type="datetime-local"
                         value={cForm.endAt}
                         onChange={(e) => setCForm({ ...cForm, endAt: e.target.value })}
-                        className="w-full px-3 py-1.5 border border-[#E6E3DC] bg-white"
+                        className="w-full px-3 py-1.5 border border-[#F3DEE7] bg-white"
                       />
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="flex justify-end space-x-2 pt-3 border-t border-[#E6E3DC]">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#F3DEE7]">
                 <button
                   type="button"
                   onClick={() => setCampaignModalOpen(false)}
-                  className="px-4 py-2 border border-[#E6E3DC]"
+                  className="px-4 py-2 border border-[#F3DEE7]"
                 >
                   取消
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#7F0019] text-white font-bold">
+                <button type="submit" className="px-5 py-2 bg-[#D94F7C] text-white font-bold">
                   儲存活動並同步前台
                 </button>
               </div>
@@ -2120,15 +2120,15 @@ export default function AdminDashboardPage() {
       {/* ★ 彈窗 B：新增 / 編輯百貨樓層專館 (Floor Modal) */}
       {floorModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-2xl rounded-sm p-6 max-h-[92vh] overflow-y-auto">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E6E3DC] mb-4">
-              <h3 className="text-base font-bold text-[#222222]">
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-2xl rounded-2xl p-6 max-h-[92vh] overflow-y-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-[#F3DEE7] mb-4">
+              <h3 className="text-base font-bold text-[#3B2B33]">
                 {editingFloorIdx !== null ? '編輯百貨樓層主題館' : '新增百貨樓層主題館'}
               </h3>
               <button
                 type="button"
                 onClick={() => setFloorModalOpen(false)}
-                className="text-[#666666] hover:text-[#222222]"
+                className="text-[#8C7680] hover:text-[#3B2B33]"
               >
                 ✕
               </button>
@@ -2144,7 +2144,7 @@ export default function AdminDashboardPage() {
                     value={fForm.floorNum}
                     onChange={(e) => setFForm({ ...fForm, floorNum: e.target.value })}
                     placeholder="例：1F / 4F"
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -2155,7 +2155,7 @@ export default function AdminDashboardPage() {
                     value={fForm.title}
                     onChange={(e) => setFForm({ ...fForm, title: e.target.value })}
                     placeholder="例：精品服飾・生活良物館"
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2163,10 +2163,10 @@ export default function AdminDashboardPage() {
                   <select
                     value={fForm.accentColor}
                     onChange={(e) => setFForm({ ...fForm, accentColor: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
-                    <option value="#7F0019">無印深紅 (#7F0019)</option>
-                    <option value="#222222">炭灰黑 (#222222)</option>
+                    <option value="#D94F7C">無印深紅 (#D94F7C)</option>
+                    <option value="#3B2B33">炭灰黑 (#3B2B33)</option>
                     <option value="#4A463F">原木深褐 (#4A463F)</option>
                     <option value="#2C4A3E">沉靜森綠 (#2C4A3E)</option>
                   </select>
@@ -2179,11 +2179,11 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={fForm.subtitle}
                   onChange={(e) => setFForm({ ...fForm, subtitle: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
 
-              <div className="p-4 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-3">
+              <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-3">
                 <SingleImageUploader
                   aspectHint="顯示於樓層中欄之主題海報"
                   imageUrl={fForm.bannerImg}
@@ -2198,7 +2198,7 @@ export default function AdminDashboardPage() {
                       required
                       value={fForm.bannerTitle}
                       onChange={(e) => setFForm({ ...fForm, bannerTitle: e.target.value })}
-                      className="w-full px-3 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="w-full px-3 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                   </div>
                   <div>
@@ -2208,7 +2208,7 @@ export default function AdminDashboardPage() {
                       required
                       value={fForm.bannerDesc}
                       onChange={(e) => setFForm({ ...fForm, bannerDesc: e.target.value })}
-                      className="w-full px-3 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="w-full px-3 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                   </div>
                 </div>
@@ -2223,7 +2223,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={fForm.hotTagsStr}
                     onChange={(e) => setFForm({ ...fForm, hotTagsStr: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2234,7 +2234,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={fForm.bottomPillsStr}
                     onChange={(e) => setFForm({ ...fForm, bottomPillsStr: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
               </div>
@@ -2264,10 +2264,10 @@ export default function AdminDashboardPage() {
                             });
                           }
                         }}
-                        className={`px-2.5 py-1 border rounded-sm ${
+                        className={`px-2.5 py-1 border rounded-2xl ${
                           checked
-                            ? 'border-[#7F0019] bg-[#FAF9F5] text-[#7F0019] font-bold'
-                            : 'border-[#E6E3DC] bg-white text-[#666666]'
+                            ? 'border-[#D94F7C] bg-[#FFF9F6] text-[#D94F7C] font-bold'
+                            : 'border-[#F3DEE7] bg-white text-[#8C7680]'
                         }`}
                       >
                         {checked ? '☑ ' : '☐ '}
@@ -2278,7 +2278,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-3 bg-[#FAF9F5] border border-[#E6E3DC] rounded-sm space-y-2">
+              <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="flex items-center space-x-2 cursor-pointer">
                     <input
@@ -2287,7 +2287,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setFForm({ ...fForm, status: e.target.checked ? 'active' : 'paused' })
                       }
-                      className="accent-[#7F0019]"
+                      className="accent-[#D94F7C]"
                     />
                     <span className="font-bold">啟用顯示此樓層</span>
                   </label>
@@ -2296,7 +2296,7 @@ export default function AdminDashboardPage() {
                       type="checkbox"
                       checked={fForm.scheduleEnabled}
                       onChange={(e) => setFForm({ ...fForm, scheduleEnabled: e.target.checked })}
-                      className="accent-[#7F0019]"
+                      className="accent-[#D94F7C]"
                     />
                     <span>設定樓層檔期時間排程</span>
                   </label>
@@ -2307,27 +2307,27 @@ export default function AdminDashboardPage() {
                       type="datetime-local"
                       value={fForm.startAt}
                       onChange={(e) => setFForm({ ...fForm, startAt: e.target.value })}
-                      className="px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                     <input
                       type="datetime-local"
                       value={fForm.endAt}
                       onChange={(e) => setFForm({ ...fForm, endAt: e.target.value })}
-                      className="px-2.5 py-1.5 border border-[#E6E3DC] bg-white"
+                      className="px-2.5 py-1.5 border border-[#F3DEE7] bg-white"
                     />
                   </div>
                 )}
               </div>
 
-              <div className="flex justify-end space-x-2 pt-3 border-t border-[#E6E3DC]">
+              <div className="flex justify-end space-x-2 pt-3 border-t border-[#F3DEE7]">
                 <button
                   type="button"
                   onClick={() => setFloorModalOpen(false)}
-                  className="px-4 py-2 border border-[#E6E3DC]"
+                  className="px-4 py-2 border border-[#F3DEE7]"
                 >
                   取消
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#7F0019] text-white font-bold">
+                <button type="submit" className="px-5 py-2 bg-[#D94F7C] text-white font-bold">
                   儲存樓層並同步前台
                 </button>
               </div>
@@ -2339,8 +2339,8 @@ export default function AdminDashboardPage() {
       {/* 彈窗 1：新增 / 編輯實名會員 */}
       {memberModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-lg rounded-sm p-6 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-base font-bold text-[#222222] mb-4">
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base font-bold text-[#3B2B33] mb-4">
               {editingMemberId ? '編輯會員所有實名資料' : '人工新增實名制會員'}
             </h3>
             <form onSubmit={handleSaveMember} className="space-y-3 text-xs">
@@ -2352,7 +2352,7 @@ export default function AdminDashboardPage() {
                     required
                     value={mForm.email}
                     onChange={(e) => setMForm({ ...mForm, email: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2364,7 +2364,7 @@ export default function AdminDashboardPage() {
                     required={!editingMemberId}
                     value={mForm.password}
                     onChange={(e) => setMForm({ ...mForm, password: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                     placeholder="至少 6 碼"
                   />
                 </div>
@@ -2377,7 +2377,7 @@ export default function AdminDashboardPage() {
                     required
                     value={mForm.full_name}
                     onChange={(e) => setMForm({ ...mForm, full_name: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2389,7 +2389,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) =>
                       setMForm({ ...mForm, id_card_number: e.target.value.toUpperCase() })
                     }
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5] uppercase"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6] uppercase"
                   />
                 </div>
               </div>
@@ -2401,7 +2401,7 @@ export default function AdminDashboardPage() {
                     required
                     value={mForm.phone}
                     onChange={(e) => setMForm({ ...mForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2410,7 +2410,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={mForm.line_id}
                     onChange={(e) => setMForm({ ...mForm, line_id: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
               </div>
@@ -2421,7 +2421,7 @@ export default function AdminDashboardPage() {
                   required
                   value={mForm.address}
                   onChange={(e) => setMForm({ ...mForm, address: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -2430,7 +2430,7 @@ export default function AdminDashboardPage() {
                   <select
                     value={mForm.status}
                     onChange={(e) => setMForm({ ...mForm, status: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
                     <option value="active">正常啟用 (active)</option>
                     <option value="suspended">停權凍結 (suspended)</option>
@@ -2441,7 +2441,7 @@ export default function AdminDashboardPage() {
                   <select
                     value={mForm.role}
                     onChange={(e) => setMForm({ ...mForm, role: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
                     <option value="seller">實名買賣家 (seller)</option>
                     <option value="admin">系統管理員 (admin)</option>
@@ -2454,19 +2454,19 @@ export default function AdminDashboardPage() {
                   rows={2}
                   value={mForm.notes}
                   onChange={(e) => setMForm({ ...mForm, notes: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   placeholder="可記錄實名查核紀錄、糾紛案號等..."
                 />
               </div>
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#E6E3DC]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#F3DEE7]">
                 <button
                   type="button"
                   onClick={() => setMemberModalOpen(false)}
-                  className="px-4 py-2 border border-[#E6E3DC]"
+                  className="px-4 py-2 border border-[#F3DEE7]"
                 >
                   取消
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#7F0019] text-white font-medium">
+                <button type="submit" className="px-5 py-2 bg-[#D94F7C] text-white font-medium">
                   儲存會員資料
                 </button>
               </div>
@@ -2478,8 +2478,8 @@ export default function AdminDashboardPage() {
       {/* 彈窗 2：新增 / 編輯賣場 */}
       {storeModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E3DC] w-full max-w-lg rounded-sm p-6 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-base font-bold text-[#222222] mb-4">
+          <div className="bg-white border border-[#F3DEE7] w-full max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base font-bold text-[#3B2B33] mb-4">
               {editingStoreId ? '編輯賣場設定' : '後台新增賣場'}
             </h3>
             <form onSubmit={handleSaveStore} className="space-y-3 text-xs">
@@ -2489,7 +2489,7 @@ export default function AdminDashboardPage() {
                   required
                   value={sForm.user_id}
                   onChange={(e) => setSForm({ ...sForm, user_id: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 >
                   <option value="">-- 請選擇實名會員 --</option>
                   {members.map((m) => (
@@ -2506,7 +2506,7 @@ export default function AdminDashboardPage() {
                   required
                   value={sForm.name}
                   onChange={(e) => setSForm({ ...sForm, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
               <div>
@@ -2515,7 +2515,7 @@ export default function AdminDashboardPage() {
                   rows={2}
                   value={sForm.description}
                   onChange={(e) => setSForm({ ...sForm, description: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -2525,7 +2525,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={sForm.contact_line}
                     onChange={(e) => setSForm({ ...sForm, contact_line: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2534,7 +2534,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={sForm.contact_phone}
                     onChange={(e) => setSForm({ ...sForm, contact_phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
               </div>
@@ -2544,7 +2544,7 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={sForm.meetup_location}
                   onChange={(e) => setSForm({ ...sForm, meetup_location: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
               <div>
@@ -2553,7 +2553,7 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={sForm.custom_shipping_note}
                   onChange={(e) => setSForm({ ...sForm, custom_shipping_note: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                  className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -2566,7 +2566,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) =>
                       setSForm({ ...sForm, commission_rate: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   />
                 </div>
                 <div>
@@ -2574,22 +2574,22 @@ export default function AdminDashboardPage() {
                   <select
                     value={sForm.is_active ? 'true' : 'false'}
                     onChange={(e) => setSForm({ ...sForm, is_active: e.target.value === 'true' })}
-                    className="w-full px-3 py-2 border border-[#E6E3DC] bg-[#FAF9F5]"
+                    className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                   >
                     <option value="true">正常營業</option>
                     <option value="false">停權關閉</option>
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#E6E3DC]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#F3DEE7]">
                 <button
                   type="button"
                   onClick={() => setStoreModalOpen(false)}
-                  className="px-4 py-2 border border-[#E6E3DC]"
+                  className="px-4 py-2 border border-[#F3DEE7]"
                 >
                   取消
                 </button>
-                <button type="submit" className="px-5 py-2 bg-[#7F0019] text-white font-medium">
+                <button type="submit" className="px-5 py-2 bg-[#D94F7C] text-white font-medium">
                   儲存賣場
                 </button>
               </div>
