@@ -150,7 +150,6 @@ export default function SellerCenterPage() {
           contact_phone: contactPhone,
           meetup_location: meetupLocation,
           custom_shipping_note: shippingNote,
-          is_active: true,
         },
       }),
     });

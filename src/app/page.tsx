@@ -45,21 +45,39 @@ export default async function HomePage() {
         ),
         stores (
           id,
+          user_id,
           name,
           meetup_location,
           description,
           contact_line,
-          custom_shipping_note
+          custom_shipping_note,
+          is_active
         )
       `)
       .eq('status', 'published')
       .order('created_at', { ascending: false }),
-    supabase.from('stores').select('*').eq('is_active', true).order('created_at', { ascending: false }),
+    supabase
+      .from('stores')
+      .select('id, user_id, name, description, contact_line, meetup_location, custom_shipping_note, is_active')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false }),
     getInitialPortalConfig(),
   ]);
 
-  const products: PortalProductItem[] = (dbProducts as unknown as PortalProductItem[]) || [];
-  const stores: PortalStoreItem[] = (dbStores as unknown as PortalStoreItem[]) || [];
+  // P0 狀態過濾：關店（is_active=false）與停權賣家的商品不曝光
+  const adminSb = getServiceSupabase();
+  const { data: suspendedProfiles } = await adminSb
+    .from('profiles')
+    .select('id')
+    .eq('status', 'suspended');
+  const suspendedIds = new Set((suspendedProfiles || []).map((p: { id: string }) => p.id));
+  const rawProducts = (dbProducts as unknown as Array<PortalProductItem & { stores: (PortalProductItem['stores'] & { user_id?: string; is_active?: boolean }) | null }>) || [];
+  const products: PortalProductItem[] = rawProducts.filter(
+    (p) => p.stores && p.stores.is_active !== false && !suspendedIds.has(p.stores.user_id || '')
+  );
+  const stores: PortalStoreItem[] = ((dbStores as unknown as Array<PortalStoreItem & { user_id?: string }>) || []).filter(
+    (s) => !suspendedIds.has(s.user_id || '')
+  );
 
   return (
     <HomePortalClient

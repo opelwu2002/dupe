@@ -73,6 +73,13 @@ export interface FeedbackTicket {
   content: string;
   isPublic: boolean;
   status: 'pending' | 'replied';
+  handled?: boolean;
+  handledAt?: string;
+  productId?: string;
+  productTitle?: string;
+  storeId?: string;
+  storeName?: string;
+  reportReason?: string;
   adminReply?: string;
   repliedAt?: string;
   createdAt: string;

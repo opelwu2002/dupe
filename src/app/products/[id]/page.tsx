@@ -31,6 +31,7 @@ interface ProductData {
   product_variants: ProductVariant[];
   stores: {
     id: string;
+    is_active?: boolean;
     name: string;
     contact_line?: string;
     contact_phone?: string;
@@ -127,6 +128,10 @@ export default function ProductDetailPage() {
   const [reportReason, setReportReason] = useState('疑似詐騙／要求先匯款');
   const [reportDetail, setReportDetail] = useState('');
   const [reportCopyStatus, setReportCopyStatus] = useState<string | null>(null);
+  const [reportName, setReportName] = useState('');
+  const [reportEmail, setReportEmail] = useState('');
+  const [reportSubmitting, setReportSubmitting] = useState(false);
+  const [reportSubmitted, setReportSubmitted] = useState(false);
 
   useEffect(() => {
     async function loadProduct() {
@@ -149,6 +154,7 @@ export default function ProductDetailPage() {
           ),
           stores (
             id,
+            is_active,
             name,
             contact_line,
             contact_phone,
@@ -198,6 +204,18 @@ export default function ProductDetailPage() {
     return (
       <div className="p-16 text-center space-y-4">
         <p className="text-sm text-[#3B2B33]">查無此商品或該商品已下架</p>
+        <Link className="inline-block text-xs text-[#D94F7C] underline" href="/">
+          返回首頁
+        </Link>
+      </div>
+    );
+  }
+
+  if (product.status !== 'published' || product.stores?.is_active === false) {
+    return (
+      <div className="p-16 text-center space-y-4">
+        <p className="text-sm text-[#3B2B33]">此商品已下架</p>
+        <p className="text-xs text-[#8C7680]">商品目前未上架或賣場已關閉，無法查看聯絡資訊。</p>
         <Link className="inline-block text-xs text-[#D94F7C] underline" href="/">
           返回首頁
         </Link>
@@ -305,6 +323,38 @@ export default function ProductDetailPage() {
     if (reportDetail.trim()) lines.push(`補充說明：${reportDetail.trim()}`);
     lines.push('請平台協助查核，謝謝。');
     return lines.join('\n');
+  };
+
+  const submitReport = async () => {
+    if (!product || reportSubmitting) return;
+    setReportSubmitting(true);
+    try {
+      const res = await fetch('/api/system', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submit_feedback',
+          payload: {
+            name: reportName.trim() || buyerName || undefined,
+            email: reportEmail.trim() || undefined,
+            category: '檢舉違規與警政協查',
+            subject: `檢舉：${product.title}`,
+            content: buildReportText(),
+            isPublic: false,
+            productId,
+            productTitle: product.title,
+            storeId: product.stores?.id,
+            storeName: product.stores?.name,
+            reportReason,
+          },
+        }),
+      });
+      const result = await res.json();
+      if (result.ok) setReportSubmitted(true);
+    } catch {
+      // 失敗時保留 mailto / 複製備援
+    }
+    setReportSubmitting(false);
   };
 
   const reportMailto = `mailto:opelwu2002@gmail.com?subject=${encodeURIComponent(
@@ -851,6 +901,20 @@ export default function ProductDetailPage() {
                   className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
                 />
               </div>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  value={reportName}
+                  onChange={(e) => setReportName(e.target.value)}
+                  placeholder="稱呼（選填）"
+                  className="px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
+                />
+                <input
+                  value={reportEmail}
+                  onChange={(e) => setReportEmail(e.target.value)}
+                  placeholder="聯絡信箱（選填）"
+                  className="px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
+                />
+              </div>
               <div className="p-3 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl">
                 <div className="font-bold text-[#3B2B33] mb-1">將送出的檢舉內容預覽</div>
                 <pre className="text-[11px] text-[#3B2B33] whitespace-pre-wrap font-sans">
@@ -860,6 +924,14 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="space-y-2">
+              <button
+                type="button"
+                onClick={submitReport}
+                disabled={reportSubmitting || reportSubmitted}
+                className="block w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] disabled:opacity-60 text-white text-xs font-bold text-center rounded-2xl"
+              >
+                {reportSubmitted ? '✓ 檢舉已送出，平台將私密處理' : reportSubmitting ? '送出中...' : '送出檢舉（私密）'}
+              </button>
               <a
                 href={reportMailto}
                 className="block w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-bold text-center rounded-2xl"

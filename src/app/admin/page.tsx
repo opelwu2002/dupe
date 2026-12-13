@@ -18,6 +18,12 @@ import {
   INITIAL_FEEDBACK_TICKETS,
 } from '@/lib/portalConfig';
 
+const adminHeaders = () => ({
+  'Content-Type': 'application/json',
+  'x-admin-token':
+    typeof window !== 'undefined' ? sessionStorage.getItem('dupe_admin_token') || '' : '',
+});
+
 interface Member {
   id: string;
   email: string;
@@ -77,7 +83,7 @@ export default function AdminDashboardPage() {
   const [loginError, setLoginError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<
-    'cms' | 'overview' | 'members' | 'stores' | 'products' | 'batch' | 'police' | 'contact'
+    'cms' | 'overview' | 'members' | 'stores' | 'products' | 'batch' | 'police' | 'contact' | 'reports'
   >('cms');
 
   const [cmsSubTab, setCmsSubTab] = useState<'campaigns' | 'floors' | 'settings'>('campaigns');
@@ -206,7 +212,7 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders(),
         body: JSON.stringify({ action: 'fetch_all_data' }),
       });
       const data = await res.json();
@@ -252,7 +258,7 @@ export default function AdminDashboardPage() {
     setPortalConfig(nextConfig);
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({
         action: 'save_portal_config',
         payload: nextConfig,
@@ -487,7 +493,7 @@ export default function AdminDashboardPage() {
     setLoginError(null);
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({
         action: 'admin_login',
         payload: { username, password },
@@ -496,6 +502,7 @@ export default function AdminDashboardPage() {
     const result = await res.json();
     if (result.ok) {
       sessionStorage.setItem('dupe_admin_session', 'verified');
+      if (result.token) sessionStorage.setItem('dupe_admin_token', result.token);
       setIsAuthenticated(true);
       fetchAllData();
     } else {
@@ -545,7 +552,7 @@ export default function AdminDashboardPage() {
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({ action, payload }),
     });
     const result = await res.json();
@@ -562,7 +569,7 @@ export default function AdminDashboardPage() {
     if (!confirm(`確定要永久刪除會員「${name}」及其關聯賣場嗎？`)) return;
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({ action: 'delete_user', payload: { user_id: id } }),
     });
     const result = await res.json();
@@ -609,7 +616,7 @@ export default function AdminDashboardPage() {
     e.preventDefault();
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({
         action: 'save_store',
         payload: { id: editingStoreId, ...sForm },
@@ -629,7 +636,7 @@ export default function AdminDashboardPage() {
     if (!confirm(`確定要刪除賣場「${name}」及其所有商品嗎？`)) return;
     await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({ action: 'delete_store', payload: { id } }),
     });
     showToast('賣場已刪除');
@@ -655,7 +662,7 @@ export default function AdminDashboardPage() {
     if (!confirm(`確定要刪除商品「${title}」嗎？`)) return;
     await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders(),
       body: JSON.stringify({ action: 'delete_product', payload: { id } }),
     });
     showToast('商品已刪除');
@@ -680,7 +687,7 @@ export default function AdminDashboardPage() {
       const stock = Number(stockStr) || 1;
       await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders(),
         body: JSON.stringify({
           action: 'save_product',
           payload: {
@@ -925,6 +932,24 @@ export default function AdminDashboardPage() {
               <span>5. 與我們聯絡與留言管理</span>
               <span>{feedbackTickets.length}</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('reports')}
+              className={`w-full text-left px-3 py-2.5 rounded-2xl font-medium flex justify-between ${
+                activeTab === 'reports'
+                  ? 'bg-[#D94F7C] text-white'
+                  : 'text-[#3B2B33] hover:bg-[#FFF9F6]'
+              }`}
+            >
+              <span>6. 檢舉清單</span>
+              <span>
+                {
+                  feedbackTickets.filter(
+                    (t) => t.category === '檢舉違規與警政協查' && !t.handled
+                  ).length
+                }
+              </span>
+            </button>
           </nav>
         </div>
 
@@ -947,6 +972,7 @@ export default function AdminDashboardPage() {
             type="button"
             onClick={() => {
               sessionStorage.removeItem('dupe_admin_session');
+              sessionStorage.removeItem('dupe_admin_token');
               setIsAuthenticated(false);
             }}
             className="w-full py-2 text-xs text-[#8C7680] hover:text-[#D94F7C]"
@@ -1920,6 +1946,19 @@ export default function AdminDashboardPage() {
               </p>
             </div>
           </div>
+        )}
+
+        {activeTab === 'reports' && (
+          <AdminContactSection
+            feedbackTickets={feedbackTickets}
+            onSavePortalConfig={persistPortalConfig}
+            portalConfig={portalConfig}
+            savingCms={savingCms}
+            setFeedbackTickets={setFeedbackTickets}
+            setPortalConfig={setPortalConfig}
+            showToast={showToast}
+            reportsOnly
+          />
         )}
 
         {/* 5. 與我們聯絡與留言管理 */}

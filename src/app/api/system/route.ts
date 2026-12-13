@@ -13,6 +13,28 @@ const ADMIN_PASS = 'Opel6439';
 const BUCKET_NAME = 'product-images';
 const CMS_CONFIG_PATH = 'cms/portal_config.json';
 const FEEDBACK_STORAGE_PATH = 'cms/feedback_tickets.json';
+const ADMIN_TOKEN_VALUE = 'dupe_admin_verified_token_2026';
+const REPORT_CATEGORY = '檢舉違規與警政協查';
+
+function isAdminRequest(req: NextRequest): boolean {
+  const token = req.headers.get('x-admin-token') || '';
+  return token.length > 0 && token === ADMIN_TOKEN_VALUE;
+}
+
+async function isOwnerSuspended(
+  adminSb: ReturnType<typeof getServiceSupabase>,
+  userId: string | null | undefined
+): Promise<boolean> {
+  if (!userId) return false;
+  const { data: profile } = await adminSb
+    .from('profiles')
+    .select('status')
+    .eq('id', userId)
+    .maybeSingle();
+  if (profile?.status === 'suspended') return true;
+  const { data: authUser } = await adminSb.auth.admin.getUserById(userId);
+  return authUser?.user?.user_metadata?.status === 'suspended';
+}
 
 async function ensureBucketExists(adminSb: ReturnType<typeof getServiceSupabase>) {
   const { data: buckets } = await adminSb.storage.listBuckets();
@@ -148,24 +170,36 @@ export async function POST(req: NextRequest) {
     if (action === 'get_contact_and_feedback') {
       const config = await loadPortalConfigFromStorage(adminSb);
       const tickets = await loadFeedbackTicketsFromStorage(adminSb);
+      const ownEmail = String(payload?.email || '').trim().toLowerCase();
+      const visibleTickets = isAdminRequest(req)
+        ? tickets
+        : tickets.filter(
+            (t) => t.isPublic || (ownEmail && t.email.toLowerCase() === ownEmail)
+          );
       return NextResponse.json({
         ok: true,
         contactPage: config.contactPage || DEFAULT_CONTACT_PAGE_CONFIG,
-        feedbackTickets: tickets,
+        feedbackTickets: visibleTickets,
       });
     }
 
     // 0-E. 前台訪客／會員提交聯絡我們或意見反映留言
     if (action === 'submit_feedback') {
       const {
-        name,
-        email,
         phone = '',
         category = '一般平台諮詢',
         subject,
         content,
-        isPublic = true,
+        isPublic = false,
+        productId,
+        productTitle,
+        storeId,
+        storeName,
+        reportReason,
       } = payload;
+      const isReport = category === REPORT_CATEGORY;
+      const name = payload.name || (isReport ? '匿名檢舉' : '');
+      const email = payload.email || (isReport ? 'anonymous@dupe.local' : '');
 
       if (!name || !email || !subject || !content) {
         return NextResponse.json(
@@ -183,19 +217,25 @@ export async function POST(req: NextRequest) {
         category,
         subject: String(subject).trim(),
         content: String(content).trim(),
-        isPublic: Boolean(isPublic),
+        isPublic: isReport ? false : Boolean(isPublic),
         status: 'pending',
+        handled: false,
+        productId: productId ? String(productId) : undefined,
+        productTitle: productTitle ? String(productTitle) : undefined,
+        storeId: storeId ? String(storeId) : undefined,
+        storeName: storeName ? String(storeName) : undefined,
+        reportReason: reportReason ? String(reportReason) : undefined,
         createdAt: new Date().toISOString(),
       };
 
       const nextTickets = [newTicket, ...currentTickets];
       await saveFeedbackTicketsToStorage(adminSb, nextTickets);
-      return NextResponse.json({ ok: true, ticket: newTicket, feedbackTickets: nextTickets });
+      return NextResponse.json({ ok: true, ticket: newTicket });
     }
 
     // 0-F. 後台管理員回覆或更新留言狀態
     if (action === 'reply_feedback') {
-      const { id, adminReply, isPublic, status } = payload;
+      const { id, adminReply, isPublic, status, handled } = payload;
       const currentTickets = await loadFeedbackTicketsFromStorage(adminSb);
       const nextTickets = currentTickets.map((t) => {
         if (t.id !== id) return t;
@@ -204,7 +244,10 @@ export async function POST(req: NextRequest) {
           ...t,
           adminReply: typeof adminReply === 'string' ? adminReply.trim() : t.adminReply,
           isPublic: typeof isPublic === 'boolean' ? isPublic : t.isPublic,
-          status: status || (hasReply ? 'replied' : 'pending'),
+          status: status || (hasReply ? 'replied' : t.status || 'pending'),
+          handled: typeof handled === 'boolean' ? handled : t.handled,
+          handledAt:
+            handled === true ? new Date().toISOString() : handled === false ? undefined : t.handledAt,
           repliedAt: hasReply ? new Date().toISOString() : t.repliedAt,
         };
       });
@@ -224,13 +267,16 @@ export async function POST(req: NextRequest) {
     // 1. 管理員帳號密碼驗證
     if (action === 'admin_login') {
       if (payload.username === ADMIN_USER && payload.password === ADMIN_PASS) {
-        return NextResponse.json({ ok: true, token: 'dupe_admin_verified_token_2026' });
+        return NextResponse.json({ ok: true, token: ADMIN_TOKEN_VALUE });
       }
       return NextResponse.json({ ok: false, error: '管理員帳號或密碼錯誤' }, { status: 401 });
     }
 
     // 2. 前台/後台 實名制會員註冊與新增
     if (action === 'register_user' || action === 'admin_create_user') {
+      if (action === 'admin_create_user' && !isAdminRequest(req)) {
+        return NextResponse.json({ ok: false, error: '未授權' }, { status: 403 });
+      }
       const {
         email,
         password,
@@ -258,9 +304,9 @@ export async function POST(req: NextRequest) {
           phone: phone.trim(),
           address: address.trim(),
           line_id: line_id.trim(),
-          role,
-          status,
-          notes,
+          role: action === 'register_user' ? 'seller' : role,
+          status: action === 'register_user' ? 'active' : status,
+          notes: action === 'register_user' ? '' : notes,
           updated_at: new Date().toISOString(),
         },
       });
@@ -288,16 +334,31 @@ export async function POST(req: NextRequest) {
         notes,
       } = payload;
 
+      const { data: existingUser } = await adminSb.auth.admin.getUserById(user_id);
+      const existingMeta = existingUser?.user?.user_metadata || {};
+      const wantsRoleChange = role !== undefined && role !== existingMeta.role;
+      const wantsStatusChange = status !== undefined && status !== existingMeta.status;
+      if ((wantsRoleChange || wantsStatusChange) && !isAdminRequest(req)) {
+        return NextResponse.json(
+          { ok: false, error: '角色與停權狀態僅能由管理員變更' },
+          { status: 403 }
+        );
+      }
+      const nextStatus = status !== undefined ? status : existingMeta.status || 'active';
       const updateData: Record<string, unknown> = {
         user_metadata: {
-          full_name,
-          id_card_number: id_card_number?.toUpperCase(),
-          phone,
-          address,
-          line_id: line_id || '',
-          role: role || 'seller',
-          status: status || 'active',
-          notes: notes || '',
+          ...existingMeta,
+          full_name: full_name !== undefined ? full_name : existingMeta.full_name,
+          id_card_number:
+            id_card_number !== undefined
+              ? id_card_number?.toUpperCase()
+              : existingMeta.id_card_number,
+          phone: phone !== undefined ? phone : existingMeta.phone,
+          address: address !== undefined ? address : existingMeta.address,
+          line_id: line_id !== undefined ? line_id || '' : existingMeta.line_id || '',
+          role: role !== undefined ? role : existingMeta.role || 'seller',
+          status: nextStatus,
+          notes: notes !== undefined ? notes || '' : existingMeta.notes || '',
           updated_at: new Date().toISOString(),
         },
       };
@@ -309,6 +370,8 @@ export async function POST(req: NextRequest) {
 
       const { data, error } = await adminSb.auth.admin.updateUserById(user_id, updateData);
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+      // 同步 profiles.status，讓首頁停權過濾與 metadata 一致
+      await adminSb.from('profiles').update({ status: nextStatus }).eq('id', user_id);
       return NextResponse.json({ ok: true, user: data.user });
     }
 
@@ -385,11 +448,38 @@ export async function POST(req: NextRequest) {
         meetup_location,
         custom_shipping_note,
         commission_rate = 0,
-        is_active = true,
+        is_active,
       } = payload;
 
+      let existingStore: { user_id: string; is_active: boolean } | null = null;
+      if (id) {
+        const { data } = await adminSb
+          .from('stores')
+          .select('user_id, is_active')
+          .eq('id', id)
+          .maybeSingle();
+        existingStore = data;
+        if (!existingStore) {
+          return NextResponse.json({ ok: false, error: '查無此賣場' }, { status: 404 });
+        }
+      } else if (await isOwnerSuspended(adminSb, user_id)) {
+        return NextResponse.json(
+          { ok: false, error: '帳號停權中，無法建立賣場' },
+          { status: 403 }
+        );
+      }
+      const requestedActive = is_active === undefined ? undefined : Boolean(is_active);
+      const nextIsActive = existingStore
+        ? existingStore.is_active === false && requestedActive === true && !isAdminRequest(req)
+          ? false
+          : requestedActive !== undefined
+            ? requestedActive
+            : existingStore.is_active
+        : requestedActive !== undefined
+          ? requestedActive
+          : true;
       const storeRecord = {
-        user_id,
+        user_id: existingStore ? existingStore.user_id : user_id,
         name,
         description: description || '',
         contact_line: contact_line || '',
@@ -397,7 +487,7 @@ export async function POST(req: NextRequest) {
         meetup_location: meetup_location || '',
         custom_shipping_note: custom_shipping_note || '',
         commission_rate: Number(commission_rate) || 0,
-        is_active: Boolean(is_active),
+        is_active: nextIsActive,
         updated_at: new Date().toISOString(),
       };
 
@@ -444,11 +534,47 @@ export async function POST(req: NextRequest) {
         single_stock = 1,
       } = payload;
 
+      const allowedStatuses = ['draft', 'published', 'sold_out', 'archived'];
+      if (!allowedStatuses.includes(status)) {
+        return NextResponse.json({ ok: false, error: '不支援的商品狀態' }, { status: 400 });
+      }
+      let existingProduct: { store_id: string } | null = null;
+      if (id) {
+        const { data } = await adminSb
+          .from('products')
+          .select('store_id')
+          .eq('id', id)
+          .maybeSingle();
+        existingProduct = data;
+        if (!existingProduct) {
+          return NextResponse.json({ ok: false, error: '查無此商品' }, { status: 404 });
+        }
+      }
+      const effectiveStoreId = existingProduct ? existingProduct.store_id : store_id;
+      if (status === 'published' && !isAdminRequest(req)) {
+        const { data: ownerStore } = await adminSb
+          .from('stores')
+          .select('user_id, is_active')
+          .eq('id', effectiveStoreId)
+          .maybeSingle();
+        if (!ownerStore || ownerStore.is_active === false) {
+          return NextResponse.json(
+            { ok: false, error: '賣場已關閉，無法上架商品' },
+            { status: 403 }
+          );
+        }
+        if (await isOwnerSuspended(adminSb, ownerStore.user_id)) {
+          return NextResponse.json(
+            { ok: false, error: '帳號停權中，無法上架商品' },
+            { status: 403 }
+          );
+        }
+      }
       const numericPrice = Number(price) || 0;
       const safeImages = Array.isArray(images) ? images.slice(0, 5) : [];
 
       const productRecord = {
-        store_id,
+        store_id: effectiveStoreId,
         title,
         description: description || '',
         price: numericPrice,

@@ -33,19 +33,22 @@ export default function ContactPage() {
   const [category, setCategory] = useState<FeedbackTicket['category']>('一般平台諮詢');
   const [subject, setSubject] = useState('');
   const [content, setContent] = useState('');
-  const [isPublic, setIsPublic] = useState(true);
+  const [isPublic, setIsPublic] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<string | null>(null);
 
   // 留言板查詢關鍵字（可依主旨或自己的信箱查詢私密留言回覆）
   const [boardSearch, setBoardSearch] = useState('');
 
-  const loadContactData = useCallback(async () => {
+  const loadContactData = useCallback(async (ownEmail?: string) => {
     setLoading(true);
     try {
       const res = await fetch('/api/system', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'get_contact_and_feedback' }),
+        body: JSON.stringify({
+          action: 'get_contact_and_feedback',
+          payload: { email: ownEmail || '' },
+        }),
       });
       const data = await res.json();
       if (data.ok) {
@@ -95,7 +98,7 @@ export default function ContactPage() {
             category,
             subject,
             content,
-            isPublic,
+            isPublic: category === '檢舉違規與警政協查' ? false : isPublic,
           },
         }),
       });
@@ -106,8 +109,8 @@ export default function ContactPage() {
         );
         setSubject('');
         setContent('');
-        if (result.feedbackTickets) {
-          setTickets(result.feedbackTickets);
+        if (result.ticket) {
+          setTickets((prev) => [result.ticket, ...prev]);
         }
       } else {
         setSubmitMessage(`送出失敗：${result.error}`);
@@ -119,6 +122,11 @@ export default function ContactPage() {
   };
 
   // 顯示公開留言，或當使用者輸入自己的 Email 時可一併查閱自己的非公開留言與官方回覆
+  const handleBoardSearch = () => {
+    const q = boardSearch.trim();
+    if (q.includes('@')) loadContactData(q);
+  };
+
   const visibleTickets = tickets.filter((t) => {
     const q = boardSearch.trim().toLowerCase();
     const isOwnerSearching = q && t.email.toLowerCase() === q;
@@ -332,7 +340,11 @@ export default function ContactPage() {
                 </label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as FeedbackTicket['category'])}
+                  onChange={(e) => {
+                    const next = e.target.value as FeedbackTicket['category'];
+                    setCategory(next);
+                    if (next === '檢舉違規與警政協查') setIsPublic(false);
+                  }}
                   className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6]"
                 >
                   {FEEDBACK_CATEGORIES.map((c) => (
@@ -376,12 +388,15 @@ export default function ContactPage() {
               <label className="flex items-center space-x-2 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={isPublic}
+                  checked={category === '檢舉違規與警政協查' ? false : isPublic}
+                  disabled={category === '檢舉違規與警政協查'}
                   onChange={(e) => setIsPublic(e.target.checked)}
                   className="accent-[#D94F7C]"
                 />
                 <span className="text-[#3B2B33] font-medium">
-                  公開顯示於下方「平台留言板」（若涉及個人隱私或檢舉可取消勾選，改為私密留言）
+                  {category === '檢舉違規與警政協查'
+                    ? '檢舉留言一律私密處理，不會公開顯示'
+                    : '公開顯示於下方「平台留言板」（預設不公開，勾選才公開）'}
                 </span>
               </label>
             </div>
@@ -413,6 +428,10 @@ export default function ContactPage() {
               type="text"
               value={boardSearch}
               onChange={(e) => setBoardSearch(e.target.value)}
+              onBlur={handleBoardSearch}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleBoardSearch();
+              }}
               placeholder="搜尋留言關鍵字或輸入您的 Email 查詢..."
               className="w-full px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
             />

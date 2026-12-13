@@ -57,8 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const { data: products } = await supabase
       .from('products')
-      .select('id, updated_at')
-      .eq('status', 'published');
+      .select('id, updated_at, stores!inner(is_active)')
+      .eq('status', 'published')
+      .eq('stores.is_active', true);
 
     productRoutes = (products || []).map((p) => ({
       url: `${baseUrl}/products/${p.id}`,

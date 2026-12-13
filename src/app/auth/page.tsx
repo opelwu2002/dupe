@@ -15,6 +15,7 @@ export default function AuthPage() {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [lineId, setLineId] = useState('');
+  const [agreedTerms, setAgreedTerms] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -52,6 +53,11 @@ export default function AuthPage() {
         router.push('/');
         router.refresh();
       } else {
+        if (!agreedTerms) {
+          setErrorMsg('請先閱讀並勾選同意服務條款與隱私權政策');
+          setLoading(false);
+          return;
+        }
         if (!validateTwId(idCardNumber)) {
           setErrorMsg('身分證字號或居留證號格式不正確（請輸入 1 碼英文字母加 9 碼數字）');
           setLoading(false);
@@ -234,9 +240,27 @@ export default function AuthPage() {
             </div>
           )}
 
+          {!isLogin && (
+            <label className="flex items-start space-x-2 text-xs text-[#3B2B33] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={agreedTerms}
+                onChange={(e) => setAgreedTerms(e.target.checked)}
+                className="mt-0.5 accent-[#D94F7C]"
+              />
+              <span>
+                我已閱讀並同意
+                <Link href="/terms" target="_blank" className="text-[#D94F7C] underline mx-1">
+                  服務條款與隱私權政策
+                </Link>
+                ，並了解平台為蒐集實名資料（姓名、證號、電話、地址）用於交易安全與爭議處理。
+              </span>
+            </label>
+          )}
+
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || (!isLogin && !agreedTerms)}
             className="w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-xs font-medium tracking-wider rounded-2xl transition-colors disabled:opacity-50"
           >
             {loading ? '系統處理中...' : isLogin ? '登入並前往拍賣首頁' : '完成實名註冊並進入首頁'}

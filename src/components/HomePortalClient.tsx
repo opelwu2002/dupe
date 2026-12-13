@@ -904,7 +904,10 @@ export default function HomePortalClient({
               {featuredStore?.name || '日貨小判・實名精選賣場'}
             </h3>
             <p className="text-xs text-[#8C7680] leading-relaxed">
-              {featuredStore?.description ||
+              {featuredStore?.description &&
+              featuredStore.description.trim().toUpperCase() !== 'TEST'
+                ? featuredStore.description
+                :
                 '專營日本直送精品包袋、限定周邊與生活器物，全館透明標示含稅與未稅價，支援開立二聯／三聯式發票。'}
             </p>
             <div className="pt-2 border-t border-[#F3DEE7] space-y-1 text-[11px] text-[#3B2B33]">

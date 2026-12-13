@@ -18,6 +18,7 @@ interface AdminContactSectionProps {
   savingCms?: boolean;
   setPortalConfig?: React.Dispatch<React.SetStateAction<PortalConfig>>;
   showToast?: (msg: string) => void;
+  reportsOnly?: boolean;
 }
 
 export default function AdminContactSection({
@@ -27,8 +28,9 @@ export default function AdminContactSection({
   setFeedbackTickets: setExternalTickets,
   savingCms,
   showToast,
+  reportsOnly = false,
 }: AdminContactSectionProps) {
-  const [subTab, setSubTab] = useState<'tickets' | 'config'>('config');
+  const [subTab, setSubTab] = useState<'tickets' | 'config'>(reportsOnly ? 'tickets' : 'config');
   const [tickets, setTickets] = useState<FeedbackTicket[]>(externalTickets || []);
   const [contactForm, setContactForm] = useState<ContactPageConfig>(
     portalConfig.contactPage || DEFAULT_CONTACT_PAGE_CONFIG
@@ -63,7 +65,10 @@ export default function AdminContactSection({
   const loadTickets = useCallback(async () => {
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-token': sessionStorage.getItem('dupe_admin_token') || '',
+      },
       body: JSON.stringify({ action: 'get_contact_and_feedback' }),
     });
     const data = await res.json();
@@ -151,7 +156,10 @@ export default function AdminContactSection({
     if (!replyingTicket) return;
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-token': sessionStorage.getItem('dupe_admin_token') || '',
+      },
       body: JSON.stringify({
         action: 'reply_feedback',
         payload: {
@@ -171,11 +179,38 @@ export default function AdminContactSection({
     }
   };
 
+  const visibleTickets = reportsOnly
+    ? tickets.filter((t) => t.category === '檢舉違規與警政協查')
+    : tickets;
+
+  const handleToggleHandled = async (t: FeedbackTicket) => {
+    const res = await fetch('/api/system', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-token': sessionStorage.getItem('dupe_admin_token') || '',
+      },
+      body: JSON.stringify({
+        action: 'reply_feedback',
+        payload: { id: t.id, handled: !t.handled },
+      }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      setTickets(data.feedbackTickets || []);
+      if (setExternalTickets) setExternalTickets(data.feedbackTickets || []);
+      if (showToast) showToast(t.handled ? '已改回未處理' : '檢舉已標記處理完成');
+    }
+  };
+
   const handleDeleteTicket = async (id: string) => {
     if (!confirm('確定要刪除此則留言嗎？')) return;
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-token': sessionStorage.getItem('dupe_admin_token') || '',
+      },
       body: JSON.stringify({ action: 'delete_feedback', payload: { id } }),
     });
     const data = await res.json();
@@ -216,8 +251,9 @@ export default function AdminContactSection({
               : 'bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33]'
           }`}
         >
-          A. 客服留言板與官方回覆管理 ({tickets.length})
+          A. {reportsOnly ? '檢舉清單' : '客服留言板與官方回覆管理'} ({visibleTickets.length})
         </button>
+        {!reportsOnly && (
         <button
           type="button"
           onClick={() => setSubTab('config')}
@@ -229,6 +265,7 @@ export default function AdminContactSection({
         >
           B. 「與我們聯絡」頁面內容與 FAQ 管理（支援修改/排序/刪除）
         </button>
+        )}
       </div>
 
       {subTab === 'tickets' ? (
@@ -244,7 +281,7 @@ export default function AdminContactSection({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3DEE7]">
-              {tickets.map((t) => (
+              {visibleTickets.map((t) => (
                 <tr key={t.id} className="hover:bg-[#FFF9F6]/60">
                   <td className="p-3">
                     <span className="px-2 py-0.5 text-[10px] font-bold bg-[#3B2B33] text-white rounded-2xl">
@@ -261,6 +298,23 @@ export default function AdminContactSection({
                   </td>
                   <td className="p-3 max-w-xs">
                     <div className="font-bold text-[#3B2B33]">{t.subject}</div>
+                    {t.productId && (
+                      <div className="mt-1 space-x-2">
+                        <Link
+                          href={`/products/${t.productId}`}
+                          target="_blank"
+                          className="text-[#D94F7C] underline"
+                        >
+                          查看商品{t.productTitle ? `：${t.productTitle}` : ''}
+                        </Link>
+                        {t.storeName && <span className="text-[#8C7680]">賣場：{t.storeName}</span>}
+                      </div>
+                    )}
+                    {t.category === '檢舉違規與警政協查' && (
+                      <div className={t.handled ? 'text-emerald-700 mt-1' : 'text-amber-700 mt-1'}>
+                        {t.handled ? '✓ 已處理' : '⏳ 未處理'}
+                      </div>
+                    )}
                     <div className="text-[#8C7680] line-clamp-2 mt-0.5">{t.content}</div>
                   </td>
                   <td className="p-3 max-w-xs">
@@ -284,6 +338,15 @@ export default function AdminContactSection({
                     >
                       {t.adminReply ? '修改回覆' : '撰寫回覆'}
                     </button>
+                    {t.category === '檢舉違規與警政協查' && (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleHandled(t)}
+                        className="px-3 py-1 bg-[#3B2B33] text-white font-bold rounded-2xl"
+                      >
+                        {t.handled ? '改回未處理' : '標記已處理'}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleDeleteTicket(t.id)}
