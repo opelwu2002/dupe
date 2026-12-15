@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -44,7 +45,7 @@ export default function ContactPage() {
     try {
       const res = await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await getSystemAuthHeaders(),
         body: JSON.stringify({
           action: 'get_contact_and_feedback',
           payload: { email: ownEmail || '' },
@@ -88,7 +89,7 @@ export default function ContactPage() {
     try {
       const res = await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await getSystemAuthHeaders(),
         body: JSON.stringify({
           action: 'submit_feedback',
           payload: {
