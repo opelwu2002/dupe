@@ -569,6 +569,7 @@ export default function HomePortalClient({
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-10">
+      <h1 className="sr-only">DUPE 嘟屁｜零抽成、實名認證的 P2P 拍賣資訊平台</h1>
       {/* 1. 頂部搜尋列 ＋ 熱門關鍵字 ＋ 防詐騙提醒條 */}
       <section className="bg-gradient-to-br from-white via-white to-[#FDF2F6] border border-[#F3DEE7] rounded-3xl p-4 shadow-soft">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
