@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useState, useEffect } from 'react';
 import ImageUploader5 from '@/components/ImageUploader5';
 import {
@@ -277,7 +278,7 @@ export default function AdminProductModal({
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({
         action: 'save_product',
         payload: {
