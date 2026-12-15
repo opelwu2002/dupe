@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useState, useRef } from 'react';
 import {
   PRODUCT_CATEGORIES,
@@ -135,7 +136,7 @@ export default function ShopeeBatchMigrator({
 
       const res = await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await getSystemAuthHeaders(),
         body: JSON.stringify({
           action: 'save_product',
           payload: {
