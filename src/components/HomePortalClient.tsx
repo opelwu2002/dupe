@@ -854,12 +854,21 @@ export default function HomePortalClient({
                 >
                   賣家管理中心
                 </Link>
-                <Link
-                  href="/admin"
-                  className="py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#3B2B33] text-center text-xs font-medium rounded-2xl"
-                >
-                  首頁與營運後台
-                </Link>
+                {userInfo ? (
+                  <Link
+                    href="/admin"
+                    className="py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#3B2B33] text-center text-xs font-medium rounded-2xl"
+                  >
+                    首頁與營運後台
+                  </Link>
+                ) : (
+                  <Link
+                    href="/become-seller"
+                    className="py-1.5 border border-[#F3DEE7] bg-[#FFF9F6] hover:bg-white text-[#D94F7C] text-center text-xs font-bold rounded-2xl"
+                  >
+                    ♥ 成為賣家
+                  </Link>
+                )}
               </div>
             </div>
           </div>
