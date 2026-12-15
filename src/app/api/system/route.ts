@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getServiceSupabase, SUPABASE_URL } from '@/lib/supabase';
+import { SUPABASE_URL } from '@/lib/supabase';
+import { getServiceSupabase } from '@/lib/supabaseAdmin';
+import { ADMIN_TOKEN, checkAdminCredentials, isAdminToken } from '@/lib/adminAuth';
 import {
   DEFAULT_CONTACT_PAGE_CONFIG,
   DEFAULT_PORTAL_CONFIG,
@@ -8,18 +10,38 @@ import {
   PortalConfig,
 } from '@/lib/portalConfig';
 
-const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'Opel6439';
 const BUCKET_NAME = 'product-images';
 const CMS_CONFIG_PATH = 'cms/portal_config.json';
 const FEEDBACK_STORAGE_PATH = 'cms/feedback_tickets.json';
-const ADMIN_TOKEN_VALUE = 'dupe_admin_verified_token_2026';
 const REPORT_CATEGORY = '檢舉違規與警政協查';
 
 function isAdminRequest(req: NextRequest): boolean {
-  const token = req.headers.get('x-admin-token') || '';
-  return token.length > 0 && token === ADMIN_TOKEN_VALUE;
+  return (
+    isAdminToken(req.headers.get('x-admin-token')) ||
+    isAdminToken(req.cookies.get('dupe_admin_session')?.value)
+  );
 }
+
+type Caller = { id: string; email: string };
+
+// Signed-in member from the Supabase session token the frontend sends as
+// Authorization: Bearer <access_token>. Verified against Supabase Auth.
+async function getCaller(
+  req: NextRequest,
+  adminSb: ReturnType<typeof getServiceSupabase>
+): Promise<Caller | null> {
+  const auth = req.headers.get('authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!token) return null;
+  const { data, error } = await adminSb.auth.getUser(token);
+  if (error || !data.user) return null;
+  return { id: data.user.id, email: (data.user.email || '').toLowerCase() };
+}
+
+const unauthorized = () =>
+  NextResponse.json({ ok: false, error: '未授權，請先登入' }, { status: 401 });
+const forbidden = (error = '未授權') =>
+  NextResponse.json({ ok: false, error }, { status: 403 });
 
 async function isOwnerSuspended(
   adminSb: ReturnType<typeof getServiceSupabase>,
@@ -109,19 +131,40 @@ async function saveFeedbackTicketsToStorage(
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { action, payload } = body;
+    const { action } = body;
+    const payload = body.payload || {};
     const adminSb = getServiceSupabase();
+    const isAdmin = isAdminRequest(req);
+    let caller: Caller | null = null;
+    let callerResolved = false;
+    // Admin, or a signed-in member (ownership is checked per action below).
+    const resolveCaller = async (): Promise<Caller | null> => {
+      if (!callerResolved) {
+        caller = isAdmin ? null : await getCaller(req, adminSb);
+        callerResolved = true;
+      }
+      return caller;
+    };
 
     // 0. 圖片上傳至 Supabase Storage
     if (action === 'upload_image') {
+      if (!isAdmin && !(await resolveCaller())) return unauthorized();
       const { base64, ext = 'jpg', contentType = 'image/jpeg' } = payload;
       if (!base64) {
         return NextResponse.json({ ok: false, error: '未收到圖片資料' }, { status: 400 });
       }
+      const safeExt = String(ext).toLowerCase();
+      if (!['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(safeExt) ||
+          !String(contentType).startsWith('image/')) {
+        return NextResponse.json({ ok: false, error: '僅支援圖片檔案' }, { status: 400 });
+      }
+      if (String(base64).length > 7_000_000) {
+        return NextResponse.json({ ok: false, error: '圖片檔案過大' }, { status: 400 });
+      }
 
       await ensureBucketExists(adminSb);
       const fileBuffer = Buffer.from(base64, 'base64');
-      const fileName = `items/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const fileName = `items/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
 
       const { error: uploadErr } = await adminSb.storage
         .from(BUCKET_NAME)
@@ -146,6 +189,7 @@ export async function POST(req: NextRequest) {
 
     // 0-C. 儲存首頁與活動排程設定 (CMS)
     if (action === 'save_portal_config') {
+      if (!isAdmin) return forbidden('僅管理員可儲存網站設定');
       await ensureBucketExists(adminSb);
       const updatedConfig: PortalConfig = {
         ...DEFAULT_PORTAL_CONFIG,
@@ -171,10 +215,13 @@ export async function POST(req: NextRequest) {
       const config = await loadPortalConfigFromStorage(adminSb);
       const tickets = await loadFeedbackTicketsFromStorage(adminSb);
       const ownEmail = String(payload?.email || '').trim().toLowerCase();
-      const visibleTickets = isAdminRequest(req)
+      const verifiedCaller = isAdmin ? null : await resolveCaller();
+      const canSeeOwn =
+        Boolean(ownEmail) && verifiedCaller?.email === ownEmail;
+      const visibleTickets = isAdmin
         ? tickets
         : tickets.filter(
-            (t) => t.isPublic || (ownEmail && t.email.toLowerCase() === ownEmail)
+            (t) => t.isPublic || (canSeeOwn && t.email.toLowerCase() === ownEmail)
           );
       return NextResponse.json({
         ok: true,
@@ -235,6 +282,7 @@ export async function POST(req: NextRequest) {
 
     // 0-F. 後台管理員回覆或更新留言狀態
     if (action === 'reply_feedback') {
+      if (!isAdmin) return forbidden('僅管理員可回覆留言');
       const { id, adminReply, isPublic, status, handled } = payload;
       const currentTickets = await loadFeedbackTicketsFromStorage(adminSb);
       const nextTickets = currentTickets.map((t) => {
@@ -257,6 +305,7 @@ export async function POST(req: NextRequest) {
 
     // 0-G. 後台管理員刪除留言
     if (action === 'delete_feedback') {
+      if (!isAdmin) return forbidden('僅管理員可刪除留言');
       const { id } = payload;
       const currentTickets = await loadFeedbackTicketsFromStorage(adminSb);
       const nextTickets = currentTickets.filter((t) => t.id !== id);
@@ -266,15 +315,15 @@ export async function POST(req: NextRequest) {
 
     // 1. 管理員帳號密碼驗證
     if (action === 'admin_login') {
-      if (payload.username === ADMIN_USER && payload.password === ADMIN_PASS) {
-        return NextResponse.json({ ok: true, token: ADMIN_TOKEN_VALUE });
+      if (checkAdminCredentials(payload.username, payload.password)) {
+        return NextResponse.json({ ok: true, token: ADMIN_TOKEN });
       }
       return NextResponse.json({ ok: false, error: '管理員帳號或密碼錯誤' }, { status: 401 });
     }
 
     // 2. 前台/後台 實名制會員註冊與新增
     if (action === 'register_user' || action === 'admin_create_user') {
-      if (action === 'admin_create_user' && !isAdminRequest(req)) {
+      if (action === 'admin_create_user' && !isAdmin) {
         return NextResponse.json({ ok: false, error: '未授權' }, { status: 403 });
       }
       const {
@@ -334,15 +383,24 @@ export async function POST(req: NextRequest) {
         notes,
       } = payload;
 
+      if (!isAdmin) {
+        const self = await resolveCaller();
+        if (!self) return unauthorized();
+        if (self.id !== user_id) return forbidden('僅能更新自己的會員資料');
+      }
       const { data: existingUser } = await adminSb.auth.admin.getUserById(user_id);
       const existingMeta = existingUser?.user?.user_metadata || {};
       const wantsRoleChange = role !== undefined && role !== existingMeta.role;
       const wantsStatusChange = status !== undefined && status !== existingMeta.status;
-      if ((wantsRoleChange || wantsStatusChange) && !isAdminRequest(req)) {
+      const wantsNotesChange = notes !== undefined && notes !== (existingMeta.notes || '');
+      if ((wantsRoleChange || wantsStatusChange || wantsNotesChange) && !isAdmin) {
         return NextResponse.json(
           { ok: false, error: '角色與停權狀態僅能由管理員變更' },
           { status: 403 }
         );
+      }
+      if (!isAdmin && email && email.trim().toLowerCase() !== (existingUser?.user?.email || '').toLowerCase()) {
+        return forbidden('登入信箱變更請聯絡管理員協助');
       }
       const nextStatus = status !== undefined ? status : existingMeta.status || 'active';
       const updateData: Record<string, unknown> = {
@@ -377,6 +435,7 @@ export async function POST(req: NextRequest) {
 
     // 4. 刪除會員
     if (action === 'delete_user') {
+      if (!isAdmin) return forbidden('僅管理員可刪除會員');
       const { user_id } = payload;
       const { error } = await adminSb.auth.admin.deleteUser(user_id);
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
@@ -385,6 +444,8 @@ export async function POST(req: NextRequest) {
 
     // 5. 取得全站同步資料（含首頁 CMS 設定）
     if (action === 'fetch_all_data') {
+      const member = isAdmin ? null : await resolveCaller();
+      if (!isAdmin && !member) return unauthorized();
       const { data: usersData, error: usersErr } = await adminSb.auth.admin.listUsers({
         page: 1,
         perPage: 1000,
@@ -424,13 +485,28 @@ export async function POST(req: NextRequest) {
         .order('created_at', { ascending: false });
 
       const portalConfig = await loadPortalConfigFromStorage(adminSb);
-      const feedbackTickets = await loadFeedbackTicketsFromStorage(adminSb);
+      const feedbackTickets = isAdmin
+        ? await loadFeedbackTicketsFromStorage(adminSb)
+        : [];
 
+      if (isAdmin) {
+        return NextResponse.json({
+          ok: true,
+          members,
+          stores: stores || [],
+          products: products || [],
+          portalConfig,
+          feedbackTickets,
+        });
+      }
+      // Signed-in member: only their own member row, store(s) and products.
+      const ownStores = (stores || []).filter((st) => st.user_id === member!.id);
+      const ownStoreIds = new Set(ownStores.map((st) => st.id));
       return NextResponse.json({
         ok: true,
-        members,
-        stores: stores || [],
-        products: products || [],
+        members: members.filter((mb) => mb.id === member!.id),
+        stores: ownStores,
+        products: (products || []).filter((pr) => ownStoreIds.has(pr.store_id)),
         portalConfig,
         feedbackTickets,
       });
@@ -468,9 +544,15 @@ export async function POST(req: NextRequest) {
           { status: 403 }
         );
       }
+      if (!isAdmin) {
+        const self = await resolveCaller();
+        if (!self) return unauthorized();
+        const ownerId = existingStore ? existingStore.user_id : user_id;
+        if (ownerId !== self.id) return forbidden('僅能管理自己的賣場');
+      }
       const requestedActive = is_active === undefined ? undefined : Boolean(is_active);
       const nextIsActive = existingStore
-        ? existingStore.is_active === false && requestedActive === true && !isAdminRequest(req)
+        ? existingStore.is_active === false && requestedActive === true && !isAdmin
           ? false
           : requestedActive !== undefined
             ? requestedActive
@@ -513,6 +595,7 @@ export async function POST(req: NextRequest) {
 
     // 7. 刪除賣場
     if (action === 'delete_store') {
+      if (!isAdmin) return forbidden('僅管理員可刪除賣場');
       const { id } = payload;
       const { error } = await adminSb.from('stores').delete().eq('id', id);
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
@@ -551,13 +634,21 @@ export async function POST(req: NextRequest) {
         }
       }
       const effectiveStoreId = existingProduct ? existingProduct.store_id : store_id;
-      if (status === 'published' && !isAdminRequest(req)) {
+      if (!isAdmin) {
+        const self = await resolveCaller();
+        if (!self) return unauthorized();
         const { data: ownerStore } = await adminSb
           .from('stores')
           .select('user_id, is_active')
           .eq('id', effectiveStoreId)
           .maybeSingle();
-        if (!ownerStore || ownerStore.is_active === false) {
+        if (!ownerStore) {
+          return NextResponse.json({ ok: false, error: '查無此賣場' }, { status: 404 });
+        }
+        if (ownerStore.user_id !== self.id) {
+          return forbidden('僅能管理自己賣場的商品');
+        }
+        if (status === 'published' && ownerStore.is_active === false) {
           return NextResponse.json(
             { ok: false, error: '賣場已關閉，無法上架商品' },
             { status: 403 }
@@ -642,6 +733,26 @@ export async function POST(req: NextRequest) {
     // 9. 刪除商品
     if (action === 'delete_product') {
       const { id } = payload;
+      if (!isAdmin) {
+        const self = await resolveCaller();
+        if (!self) return unauthorized();
+        const { data: product } = await adminSb
+          .from('products')
+          .select('store_id')
+          .eq('id', id)
+          .maybeSingle();
+        if (!product) {
+          return NextResponse.json({ ok: false, error: '查無此商品' }, { status: 404 });
+        }
+        const { data: ownerStore } = await adminSb
+          .from('stores')
+          .select('user_id')
+          .eq('id', product.store_id)
+          .maybeSingle();
+        if (!ownerStore || ownerStore.user_id !== self.id) {
+          return forbidden('僅能刪除自己賣場的商品');
+        }
+      }
       const { error } = await adminSb.from('products').delete().eq('id', id);
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
       return NextResponse.json({ ok: true });
