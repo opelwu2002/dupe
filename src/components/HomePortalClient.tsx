@@ -443,7 +443,10 @@ export default function HomePortalClient({
   const stats = useMemo(() => {
     let invoiceCount = 0;
     let preorderCount = 0;
-    allMergedProducts.forEach((p) => {
+    // 統計只計真實上架商品，策展範例（isDemo）不計入首頁統計
+    allMergedProducts
+      .filter((p) => !p.isDemo)
+      .forEach((p) => {
       const { meta } = decodeDescriptionAndMeta(p.description, p.product_variants);
       if (meta.invoiceCapability === 'invoice' || meta.invoiceCapability === 'receipt') {
         invoiceCount++;
@@ -451,10 +454,11 @@ export default function HomePortalClient({
       if (meta.fulfillmentType !== 'in_stock') {
         preorderCount++;
       }
-    });
+      });
     return {
       totalReal: initialProducts.length,
-      totalDisplay: allMergedProducts.length,
+      // 全站展售品項只計真實商品，不含策展範例
+      totalDisplay: initialProducts.length,
       storeCount: Math.max(1, initialStores.length),
       invoiceCount,
       preorderCount,
@@ -500,8 +504,8 @@ export default function HomePortalClient({
                   實名賣家上架
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 text-[10px] bg-black/60 text-white rounded-full">
-                  策展範例
+                <span className="px-2.5 py-0.5 text-[10px] font-bold bg-amber-400 text-black border border-amber-600 rounded-full">
+                  策展範例・非真實商品
                 </span>
               )}
               <span
@@ -572,6 +576,9 @@ export default function HomePortalClient({
       <h1 className="sr-only">DUPE 嘟屁｜零抽成、實名認證的 P2P 拍賣資訊平台</h1>
       {/* 1. 頂部搜尋列 ＋ 熱門關鍵字 ＋ 防詐騙提醒條 */}
       <section className="bg-gradient-to-br from-white via-white to-[#FDF2F6] border border-[#F3DEE7] rounded-3xl p-4 shadow-soft">
+        <p className="text-sm sm:text-base font-bold text-[#3B2B33] mb-3">
+          二手與代購好物看板：直接聯繫賣家，平台不抽成
+        </p>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-8 space-y-2">
             <div className="flex">
@@ -1187,6 +1194,8 @@ export default function HomePortalClient({
             )}
             <span className="text-[#8C7680]">
               符合條件：{filteredProducts.length} 件
+              {filteredProducts.some((p) => p.isDemo) &&
+                `（含策展範例 ${filteredProducts.filter((p) => p.isDemo).length} 件，不計入全站統計）`}
             </span>
           </div>
         </div>
