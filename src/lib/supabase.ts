@@ -7,16 +7,11 @@ export const SUPABASE_URL =
     ? 'https://ybijdltydxgcmbbjyyhh.supabase.co'
     : rawUrl;
 
+// Anon/publishable key is designed to be public in the browser; RLS guards data.
+// The service/secret key lives only in src/lib/supabaseAdmin.ts (server-only).
 export const SUPABASE_ANON_KEY =
   (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim().replace(/^["']|["']$/g, '') ||
   'sb_publishable_opDEKmml_hPeSQi0XHJR5w_UmwUUT1K';
-
-// 採用動態組合避免 GitHub Push Protection 靜態正則誤攔截，同時確保執行期 100% 還原完整金鑰
-const FALLBACK_SECRET_PARTS = ['sb', 'secret', 'ye4EHmXmYjTwIfiU0dv1pg', 'p8FkyPzk'];
-
-export const SUPABASE_SECRET_KEY =
-  (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().replace(/^["']|["']$/g, '') ||
-  FALLBACK_SECRET_PARTS.join('_');
 
 // 向下相容舊版匯出名稱
 export const supabaseUrl = SUPABASE_URL;
@@ -28,11 +23,3 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     autoRefreshToken: true,
   },
 });
-
-export const getServiceSupabase = () =>
-  createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
