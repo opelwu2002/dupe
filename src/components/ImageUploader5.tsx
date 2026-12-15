@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useState, useRef } from 'react';
 
 interface ImageUploader5Props {
@@ -75,7 +76,7 @@ export default function ImageUploader5({
         const { base64, ext } = await compressImageToBase64(file);
         const res = await fetch('/api/system', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: await getSystemAuthHeaders(),
           body: JSON.stringify({
             action: 'upload_image',
             payload: { base64, ext, contentType: 'image/jpeg' },
