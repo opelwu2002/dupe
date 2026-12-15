@@ -107,7 +107,7 @@ export default function ProductDetailPage() {
   const [buyQty, setBuyQty] = useState<number>(1);
 
   // 預購 / 代購等待期與沒買到取消條款知情勾選
-  const [agreedToPreorderTerms, setAgreedToPreorderTerms] = useState(true);
+  const [agreedToPreorderTerms, setAgreedToPreorderTerms] = useState(false);
 
   // 買家發票預填狀態
   const [buyerInvoiceChoice, setBuyerInvoiceChoice] = useState<'personal_2' | 'company_3' | 'none'>(
