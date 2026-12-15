@@ -65,12 +65,14 @@ export default function Navbar() {
           >
             與我們聯絡
           </Link>
-          <Link
-            className="text-[#8C7680] hover:text-[#3B2B33] transition-colors"
-            href="/admin"
-          >
-            管理後台
-          </Link>
+          {user && (
+            <Link
+              className="text-[#8C7680] hover:text-[#3B2B33] transition-colors"
+              href="/admin"
+            >
+              管理後台
+            </Link>
+          )}
 
           {user ? (
             <div className="flex items-center space-x-2 pl-1 border-l border-[#F3DEE7]">
