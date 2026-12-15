@@ -1,4 +1,5 @@
-import { supabase, getServiceSupabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase';
+import { getServiceSupabase } from '@/lib/supabaseAdmin';
 import { DEFAULT_PORTAL_CONFIG, PortalConfig } from '@/lib/portalConfig';
 import HomePortalClient, {
   PortalProductItem,
