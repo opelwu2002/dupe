@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
@@ -87,7 +88,7 @@ export default function SellerCenterPage() {
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({ action: 'fetch_all_data' }),
     });
     const result = await res.json();
@@ -138,7 +139,7 @@ export default function SellerCenterPage() {
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({
         action: 'save_store',
         payload: {
@@ -171,7 +172,7 @@ export default function SellerCenterPage() {
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({
         action: 'update_user',
         payload: {
@@ -199,7 +200,7 @@ export default function SellerCenterPage() {
     const { meta } = decodeDescriptionAndMeta(prod.description, prod.product_variants);
     await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({
         action: 'save_product',
         payload: {
@@ -223,7 +224,7 @@ export default function SellerCenterPage() {
     if (!confirm('確定要永久刪除此商品嗎？')) return;
     await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({ action: 'delete_product', payload: { id } }),
     });
     loadSellerData();
