@@ -1,5 +1,6 @@
 'use client';
 
+import { getSystemAuthHeaders } from '@/lib/systemApi';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
@@ -134,7 +135,7 @@ export default function NewProductPage() {
       }
       const res = await fetch('/api/system', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await getSystemAuthHeaders(),
         body: JSON.stringify({ action: 'fetch_all_data' }),
       });
       const result = await res.json();
@@ -235,7 +236,7 @@ export default function NewProductPage() {
 
     const res = await fetch('/api/system', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await getSystemAuthHeaders(),
       body: JSON.stringify({
         action: 'save_product',
         payload: {
