@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
-import { supabaseUrl, supabaseAnonKey } from '@/lib/supabase';
+import { getServiceSupabase } from '@/lib/supabaseAdmin';
+import { ADMIN_TOKEN, ADMIN_USERNAME, checkAdminCredentials, isAdminToken } from '@/lib/adminAuth';
 
-const ADMIN_ACCOUNT = 'admin';
-const ADMIN_PASS = 'Opel6439';
-const ADMIN_TOKEN = 'dupe_admin_verified_token_2026';
 
 function isAdminAuthorized(req: NextRequest): boolean {
-  const cookieToken = req.cookies.get('dupe_admin_session')?.value;
-  const headerToken = req.headers.get('x-admin-token');
-  return cookieToken === ADMIN_TOKEN || headerToken === ADMIN_TOKEN;
+  return (
+    isAdminToken(req.cookies.get('dupe_admin_session')?.value) ||
+    isAdminToken(req.headers.get('x-admin-token'))
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -19,11 +17,11 @@ export async function POST(req: NextRequest) {
 
     // 1. 管理員登入驗證
     if (action === 'admin_login') {
-      if (username === ADMIN_ACCOUNT && password === ADMIN_PASS) {
+      if (checkAdminCredentials(username, password)) {
         const res = NextResponse.json({
           success: true,
           token: ADMIN_TOKEN,
-          admin: { username: ADMIN_ACCOUNT, role: 'admin' },
+          admin: { username: ADMIN_USERNAME, role: 'admin' },
         });
         res.cookies.set('dupe_admin_session', ADMIN_TOKEN, {
           httpOnly: true,
@@ -48,10 +46,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: '未授權的管理員存取，請重新登入後台' }, { status: 403 });
     }
 
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey;
-    const db = createClient(supabaseUrl, serviceKey, {
-      auth: { persistSession: false },
-    });
+    const db = getServiceSupabase();
 
     // 3. 總覽資料讀取
     if (action === 'fetch_all') {
