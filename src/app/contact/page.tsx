@@ -10,6 +10,17 @@ import {
   FeedbackTicket,
 } from '@/lib/portalConfig';
 
+// 客服聯繫入口（F1）：公開客服信箱固定使用 opelwu@muse.ai，不公開私人信箱；
+const SUPPORT_EMAIL = 'opelwu@muse.ai';
+const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+  '【DUPE 嘟屁】客服詢問'
+)}&body=${encodeURIComponent(
+  '您好，我想詢問 DUPE 嘟屁客服：\n\n問題說明：\n\n訂單或商品連結（沒有可留空）：\n\n希望回覆方式（Email／站內留言板）：\n\n※ 請勿填寫密碼、身分證字號、銀行帳號或驗證碼。'
+)}`;
+// 後台舊設定若仍存私人信箱，顯示前一律換成公開客服信箱
+const scrubPrivateEmail = (text: string) =>
+  text.replace(/[A-Za-z0-9._%+-]+@gmail\.com/g, SUPPORT_EMAIL);
+
 const FEEDBACK_CATEGORIES: Array<FeedbackTicket['category']> = [
   '一般平台諮詢',
   '賣場與商品刊登問題',
@@ -53,8 +64,19 @@ export default function ContactPage() {
       });
       const data = await res.json();
       if (data.ok) {
-        if (data.contactPage) setContactConfig(data.contactPage);
-        if (data.feedbackTickets) setTickets(data.feedbackTickets);
+        if (data.contactPage) {
+          const scrubbed = JSON.parse(
+            scrubPrivateEmail(JSON.stringify(data.contactPage))
+          ) as ContactPageConfig;
+          setContactConfig({ ...scrubbed, contactEmail: SUPPORT_EMAIL });
+        }
+        if (data.feedbackTickets)
+          setTickets(
+            data.feedbackTickets.map((t: FeedbackTicket) => ({
+              ...t,
+              adminReply: t.adminReply ? scrubPrivateEmail(t.adminReply) : t.adminReply,
+            }))
+          );
       }
     } catch {
       // ignore
@@ -76,7 +98,7 @@ export default function ContactPage() {
   }, [loadContactData]);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(contactConfig.contactEmail);
+    navigator.clipboard.writeText(SUPPORT_EMAIL);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -117,7 +139,7 @@ export default function ContactPage() {
         setSubmitMessage(`送出失敗：${result.error}`);
       }
     } catch {
-      setSubmitMessage('網路連線異常，請稍後再試或直接來信 opelwu2002@gmail.com');
+      setSubmitMessage('網路連線異常，請稍後再試或直接來信 opelwu@muse.ai');
     }
     setSubmitting(false);
   };
@@ -184,7 +206,7 @@ export default function ContactPage() {
           <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-1.5">
             <div className="text-[11px] text-[#8C7680]">官方客服與商務聯絡信箱</div>
             <div className="font-bold text-[#D94F7C] text-sm font-mono">
-              {contactConfig.contactEmail}
+              {SUPPORT_EMAIL}
             </div>
             <div className="flex items-center space-x-2 pt-1">
               <button
@@ -195,10 +217,10 @@ export default function ContactPage() {
                 {copiedEmail ? '✓ 已複製信箱' : '複製信箱'}
               </button>
               <a
-                href={`mailto:${contactConfig.contactEmail}?subject=【DUPE嘟屁平台洽詢】`}
+                href={SUPPORT_MAILTO}
                 className="px-2.5 py-1 bg-[#D94F7C] text-white text-[11px] font-medium rounded-2xl"
               >
-                直接發送郵件
+                寄客服詢問信
               </a>
             </div>
           </div>
@@ -244,7 +266,7 @@ export default function ContactPage() {
                   2. 企業 B2B 採購、二／三聯發票報帳與跨界合作提案
                 </div>
                 <p className="text-[#8C7680] leading-relaxed">
-                  宇沛實業股份有限公司歡迎各大品牌商、日貨批發、工程與長照設備供應商進駐合作，或透過 opelwu2002@gmail.com 洽談專案合作。
+                  宇沛實業股份有限公司歡迎各大品牌商、日貨批發、工程與長照設備供應商進駐合作，或透過 opelwu@muse.ai 洽談專案合作。
                 </p>
               </div>
               <div className="p-3.5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-1">
@@ -282,8 +304,11 @@ export default function ContactPage() {
           <h2 className="text-base font-bold text-[#3B2B33] border-l-4 border-[#D94F7C] pl-2.5 mb-1">
             線上意見反映與客服留言單
           </h2>
-          <p className="text-xs text-[#8C7680] mb-6">
-            填寫後將直接同步至平台管理後台，管理員回覆後您可於下方留言板或透過信箱查看。
+          <p className="text-xs text-[#8C7680] mb-3">
+            填寫後將直接同步至平台管理後台，管理員回覆後您可於下方留言板或透過信箱查看；也可以直接寄信到客服信箱 opelwu@muse.ai。
+          </p>
+          <p className="text-xs text-[#D94F7C] bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl px-3 py-2 mb-6 leading-relaxed">
+            個資最小化提醒：只填處理問題需要的資料就好，請勿填寫密碼、身分證字號、銀行帳號或驗證碼；電話選填，不填也可以。
           </p>
 
           {submitMessage && (
@@ -309,7 +334,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <label className="block font-bold text-[#3B2B33] mb-1">
-                  聯絡電話（選填，加速聯繫）
+                  聯絡電話（選填，不填也可以）
                 </label>
                 <input
                   type="text"
@@ -366,7 +391,7 @@ export default function ContactPage() {
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="請簡述您的問題、建議或合作主旨..."
+                placeholder="例：商品刊登問題／訂單詢問（請勿填密碼或身分證字號）"
                 className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
               />
             </div>
@@ -380,7 +405,7 @@ export default function ContactPage() {
                 required
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder="請詳述您的問題、相關賣場或商品名稱，管理員將儘速為您處理並回覆..."
+                placeholder="請寫：1) 問題說明 2) 訂單或商品連結（沒有可留空）3) 希望回覆方式（Email／站內留言板）。請勿填密碼、身分證字號、銀行帳號或驗證碼。"
                 className="w-full px-3 py-2 border border-[#F3DEE7] bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
               />
             </div>
