@@ -63,7 +63,7 @@ export default function Navbar() {
             className="text-[#3B2B33] hover:text-[#D94F7C] font-medium transition-colors"
             href="/contact"
           >
-            與我們聯絡
+            客服詢問
           </Link>
           {user && (
             <Link
