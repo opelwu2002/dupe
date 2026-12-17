@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import ConditionGuideSection from '@/components/ConditionGuideSection';
 import {
   decodeDescriptionAndMeta,
   calculateTaxBreakdown,
@@ -755,6 +756,11 @@ export default function ProductDetailPage() {
           {cleanDescription || '賣家未提供進一步備註。'}
         </div>
       </section>
+
+      {/* 狀態分級說明：幫買家看懂賣家標示，缺陷須明示 */}
+      <div className="mt-6">
+        <ConditionGuideSection variant="buyer" currentCondition={meta.condition} />
+      </div>
 
       {/* 聯繫賣家與一鍵複製採購/預購退費保障明細彈窗 */}
       {isModalOpen && (
