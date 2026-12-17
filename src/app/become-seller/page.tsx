@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ConditionGuideSection from '@/components/ConditionGuideSection';
 
 export const metadata: Metadata = {
   title: 'DUPE 嘟屁賣家招募：0 抽成、免費上架，賣多少就拿多少',
@@ -156,6 +157,9 @@ export default function BecomeSellerPage() {
           ：拍照、寫品名價格、標示現貨或預購，一步步帶你上架。
         </p>
       </section>
+
+      {/* 商品狀態分級：誠實標示、缺陷明示 */}
+      <ConditionGuideSection variant="full" />
 
       {/* 面交地點 */}
       <section className="bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl p-5 space-y-2">
