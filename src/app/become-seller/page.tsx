@@ -91,6 +91,14 @@ export default function BecomeSellerPage() {
           >
             ♥ 免費開店・立即註冊
           </Link>
+          <ul
+            aria-label="開店費用說明"
+            className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 rounded-2xl border border-[#F3DEE7] bg-white/80 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#3B2B33]"
+          >
+            <li><span className="text-[#D94F7C]">✓</span> 免費刊登</li>
+            <li><span className="text-[#D94F7C]">✓</span> 成交抽成 0%</li>
+            <li><span className="text-[#D94F7C]">✓</span> 不用先付費，賣多少拿多少</li>
+          </ul>
           <p className="text-[11px] text-[#8C7680] mt-2">已有帳號？登入後直接到賣家管理中心開店</p>
         </div>
       </div>
@@ -209,6 +217,14 @@ export default function BecomeSellerPage() {
             先看刊登教學 →
           </Link>
         </div>
+        <ul
+          aria-label="開店費用說明"
+          className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 pt-1 text-xs sm:text-sm font-bold text-white"
+        >
+          <li>✓ 免費刊登</li>
+          <li>✓ 成交抽成 0%</li>
+          <li>✓ 不用先付費，賣多少拿多少</li>
+        </ul>
       </section>
 
       <div className="flex flex-wrap justify-center gap-3">
