@@ -21,6 +21,30 @@ const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
 const scrubPrivateEmail = (text: string) =>
   text.replace(/[A-Za-z0-9._%+-]+@gmail\.com/g, SUPPORT_EMAIL);
 
+// 客服 FAQ 精華短版（彥彥 012）：先講清楚金流邊界，再給買家可直接照做的下一步。
+const SUPPORT_FAQ_SHORT = [
+  {
+    title: '平台不經手金流',
+    body: 'DUPE 嘟屁是買賣雙方聯繫與刊登的平台，不代收貨款、也不保管款項。付款、退款都由買家與賣家依雙方確認的條件直接處理；有爭議時，客服可協助聯繫與整理紀錄，但不會宣稱平台能直接退錢給您。',
+  },
+  {
+    title: '現貨／代購，先確認再付款',
+    body: '下單前請向賣家確認：是現貨還是預購代購、是否買得到、總價（含運費與稅）、出貨時間，以及沒買到或缺貨時的退款方式與期限。條件寫在對話或訂單裡，確認好再付款。',
+  },
+  {
+    title: '匯款前，多看一眼',
+    body: '匯款前核對收款戶名、金額與賣家身分是否一致；不要點陌生連結付款，也不要提供密碼、驗證碼或身分證字號。保留匯款證明與對話截圖；覺得不對勁就先停下來，來信客服確認，不要急著匯。',
+  },
+  {
+    title: '退款／客訴，附連結與截圖',
+    body: '退款或客訴會轉交客服負責人豚豚親自確認。請附上商品或訂單連結、與賣家的對話截圖、付款證明（帳號請遮蔽）和事情經過；資料越完整，越能一次查清楚、少來回補件。',
+  },
+  {
+    title: '先接住，再給下一步',
+    body: '收到詢問後，客服會先確認我們理解您的問題，再告訴您下一步由誰處理、需要補什麼資料、會用 Email 還是站內留言板回覆。您不用重複說明同一件事。',
+  },
+];
+
 const FEEDBACK_CATEGORIES: Array<FeedbackTicket['category']> = [
   '一般平台諮詢',
   '賣場與商品刊登問題',
@@ -242,6 +266,43 @@ export default function ContactPage() {
             {contactConfig.announcement}
           </div>
         )}
+      </section>
+
+      {/* 客服 FAQ 精華短版：先看這 5 點，再填表或寄信 */}
+      <section className="bg-white border border-[#F3DEE7] rounded-2xl p-6 sm:p-8 shadow-soft space-y-4">
+        <div>
+          <h2 className="text-base font-bold text-[#3B2B33] border-l-4 border-[#D94F7C] pl-2.5">
+            客服 FAQ 精華短版
+          </h2>
+          <p className="text-xs text-[#8C7680] mt-1.5 leading-relaxed">
+            先看這 5 點，多數交易問題都能先自己確認；還需要幫忙，再用下方表單或寄信到 {SUPPORT_EMAIL}。
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          {SUPPORT_FAQ_SHORT.map((item, index) => (
+            <article
+              key={item.title}
+              className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-1.5 text-xs"
+            >
+              <h3 className="font-bold text-[#3B2B33]">
+                {index + 1}. {item.title}
+              </h3>
+              <p className="text-[#8C7680] leading-relaxed">{item.body}</p>
+            </article>
+          ))}
+          <article className="p-4 bg-[#FFF9F6] border border-[#D94F7C] rounded-2xl space-y-2 text-xs">
+            <h3 className="font-bold text-[#D94F7C]">還是不確定？直接問客服</h3>
+            <p className="text-[#8C7680] leading-relaxed">
+              附上商品或訂單連結與截圖，客服先接住問題，再告訴您下一步。
+            </p>
+            <a
+              href={SUPPORT_MAILTO}
+              className="inline-block px-3 py-1.5 bg-[#D94F7C] text-white text-[11px] font-medium rounded-2xl"
+            >
+              寄客服詢問信
+            </a>
+          </article>
+        </div>
       </section>
 
       {/* 中段雙欄：左側「常見問題與三大服務專責說明」 ＋ 右側「線上意見反映與客服留言表單」 */}
