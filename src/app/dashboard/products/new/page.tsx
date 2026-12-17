@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import ImageUploader5 from '@/components/ImageUploader5';
+import ConditionGuideSection from '@/components/ConditionGuideSection';
 import {
   encodeDescriptionWithMeta,
   calculateTaxBreakdown,
@@ -408,6 +409,9 @@ export default function NewProductPage() {
               </div>
             </div>
 
+            {/* 狀態分級說明：選新舊物況時對照誠實標示，缺陷須明示 */}
+            <ConditionGuideSection variant="seller" currentCondition={condition} />
+
             <div>
               <label className="block text-xs font-medium text-[#3B2B33] mb-1">
                 詳細商品說明與預購／代購注意事項 <span className="text-[#D94F7C]">*</span>
@@ -418,7 +422,7 @@ export default function NewProductPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-3 py-2 text-sm border border-[#F3DEE7] rounded-2xl bg-[#FFF9F6] focus:bg-white focus:outline-none focus:border-[#D94F7C]"
-                placeholder="請詳述尺寸規格、預購或代購時程、沒買到時之通知與退費方式..."
+                placeholder="請詳述尺寸規格、實際狀況與缺陷（位置、程度、是否影響功能）、預購或代購時程、沒買到時之通知與退費方式..."
               />
             </div>
           </section>
