@@ -8,6 +8,7 @@ import {
   FeedbackTicket,
   INITIAL_FEEDBACK_TICKETS,
   PortalConfig,
+  scrubSupportContact,
 } from '@/lib/portalConfig';
 
 const BUCKET_NAME = 'product-images';
@@ -77,7 +78,7 @@ async function loadPortalConfigFromStorage(
     if (error || !data) return DEFAULT_PORTAL_CONFIG;
     const text = await data.text();
     const parsed = JSON.parse(text);
-    return {
+    return scrubSupportContact({
       ...DEFAULT_PORTAL_CONFIG,
       ...parsed,
       heroCampaigns: Array.isArray(parsed.heroCampaigns)
@@ -96,7 +97,7 @@ async function loadPortalConfigFromStorage(
               : DEFAULT_CONTACT_PAGE_CONFIG.faqs,
           }
         : DEFAULT_CONTACT_PAGE_CONFIG,
-    };
+    });
   } catch {
     return DEFAULT_PORTAL_CONFIG;
   }
@@ -191,11 +192,11 @@ export async function POST(req: NextRequest) {
     if (action === 'save_portal_config') {
       if (!isAdmin) return forbidden('僅管理員可儲存網站設定');
       await ensureBucketExists(adminSb);
-      const updatedConfig: PortalConfig = {
+      const updatedConfig: PortalConfig = scrubSupportContact({
         ...DEFAULT_PORTAL_CONFIG,
         ...payload,
         updatedAt: new Date().toISOString(),
-      };
+      });
       const jsonBuffer = Buffer.from(JSON.stringify(updatedConfig, null, 2), 'utf-8');
       const { error: saveErr } = await adminSb.storage
         .from(BUCKET_NAME)
@@ -226,7 +227,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         ok: true,
         contactPage: config.contactPage || DEFAULT_CONTACT_PAGE_CONFIG,
-        feedbackTickets: visibleTickets,
+        feedbackTickets: visibleTickets.map((t) => ({
+          ...t,
+          adminReply: t.adminReply
+            ? scrubSupportContact(t.adminReply)
+            : t.adminReply,
+        })),
       });
     }
 
