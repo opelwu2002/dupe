@@ -357,7 +357,7 @@ export default function ProductDetailPage() {
     setReportSubmitting(false);
   };
 
-  const reportMailto = `mailto:opelwu2002@gmail.com?subject=${encodeURIComponent(
+  const reportMailto = `mailto:opelwu@muse.ai?subject=${encodeURIComponent(
     `【DUPE檢舉】${product?.title || productId}`
   )}&body=${encodeURIComponent(buildReportText())}`;
 
