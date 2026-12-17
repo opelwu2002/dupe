@@ -517,6 +517,19 @@ export default function ProductDetailPage() {
               ・交易前請看<Link href="/guide/safety" className="text-[#D94F7C] underline">安全交易守則</Link>
             </p>
 
+            {/* 買家安心卡：下單前三步驟，資訊 upfront 不藏（日本安心設計） */}
+            <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl mb-5 text-xs">
+              <p className="font-bold text-[#3B2B33] mb-2">🛟 買家安心卡：付款前先做這 3 步</p>
+              <ol className="space-y-1.5 leading-relaxed text-[#6B5560]">
+                <li><strong className="text-[#3B2B33]">1. 先聯繫賣家確認</strong>：商品還在嗎、總價含運費多少、什麼時候出貨，談好再付款。</li>
+                <li><strong className="text-[#3B2B33]">2. 付款前核對</strong>：收款帳戶名稱與金額是否和對話一致，保留對話與匯款紀錄截圖；賣家傳來的陌生連結不要點。</li>
+                <li><strong className="text-[#3B2B33]">3. 有疑慮先停下來</strong>：價格好到不合理、催你立刻匯款的，先用上方「檢舉可疑商品」或到<Link href="/contact" className="text-[#D94F7C] underline">客服詢問</Link>，不要急著付。</li>
+              </ol>
+              <p className="mt-2 text-[11px] text-[#8C7680]">
+                DUPE 不抽成、也不經手買賣款項，付款與出貨由買賣雙方自行約定；細節見<Link href="/guide/safety" className="text-[#D94F7C] underline">安全交易守則</Link>。
+              </p>
+            </div>
+
             {/* 預購 / 海外代購 / 較長備貨 與「沒買到／缺貨砍單取消退費保障」專區 */}
             {isPreorderOrProxy && (
               <div className="p-4 bg-white border-2 border-[#D94F7C] rounded-2xl mb-5 space-y-2.5 text-xs">
