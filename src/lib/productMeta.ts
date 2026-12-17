@@ -315,12 +315,17 @@ export const PRODUCT_CATEGORIES = [
   '其他精選好物',
 ];
 
+// 六級狀態分級（全新／近全新／良好／普通／有使用痕跡／有缺陷需明示），
+// 代購預購與老件為來源／年代標示，仍須在說明中明示實際狀況與缺陷。
+// 說明文案見 src/components/ConditionGuideSection.tsx；舊商品的既有字串保持相容。
 export const PRODUCT_CONDITIONS = [
   '全新未拆 (New)',
   '全新代購／預購品 (Pre-order / Proxy)',
   '近全新・僅拆檢 (Like New)',
   '二手保存良好 (Good)',
+  '二手普通・稍有傷痕髒污 (Fair)',
   '二手有正常使用痕跡 (Fair)',
+  '有缺陷・需明示缺陷 (Defect)',
   '歲月老件／收藏品 (Vintage)',
 ];
 
