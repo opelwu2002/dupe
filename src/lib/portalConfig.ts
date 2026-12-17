@@ -272,7 +272,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
   ],
   contactPage: {
     companyName: '宇沛實業股份有限公司(UPAY Medical Technology Corporation) Estd. 2024',
-    contactEmail: 'opelwu2002@gmail.com',
+    contactEmail: 'opelwu@muse.ai',
     serviceHours: '週一至週五 09:30 - 18:30（例假日及國定假日歡迎線上留言或來信）',
     headquartersNote: '台灣實名制去中心化 P2P 拍賣資訊看板・企業級資安與法遵維運團隊',
     pageTitle: '與我們聯絡・平台意見反映與客服留言中心',
@@ -303,7 +303,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
         id: 'faq-4',
         question: 'Q4. 若發生交易糾紛或疑似遇到詐騙，平台如何協助？',
         answer:
-          '全站會員皆須通過實名制驗證（含真實姓名、身分證／居留證字號、電話與戶籍／現居地址）。若發生重大履約爭議或詐欺案件，請於本頁提交申訴或來信 opelwu2002@gmail.com，後台可立即配合警政與司法機關調閱完整實名清冊。',
+          '全站會員皆須通過實名制驗證（含真實姓名、身分證／居留證字號、電話與戶籍／現居地址）。若發生重大履約爭議或詐欺案件，請於本頁提交申訴或來信 opelwu@muse.ai，後台可立即配合警政與司法機關調閱完整實名清冊。',
       },
     ],
   },
@@ -325,7 +325,7 @@ export const INITIAL_FEEDBACK_TICKETS: FeedbackTicket[] = [
     isPublic: true,
     status: 'replied',
     adminReply:
-      '陳小姐您好，感謝您的來訊！在商品詳情頁中點選「三聯式統一發票（公司報帳）」並填入貴司「公司抬頭」與「8 碼統一編號」後，點擊下方「一鍵複製完整採購／預購單並聯繫賣家」，系統就會自動將您選購的規格、含稅／未稅金額、5% 營業稅額以及貴司統編抬頭完整打包成文字單據，您可直接貼給賣家確認並隨貨開立三聯式發票！如有大宗採購需求亦歡迎隨時來信 opelwu2002@gmail.com。',
+      '陳小姐您好，感謝您的來訊！在商品詳情頁中點選「三聯式統一發票（公司報帳）」並填入貴司「公司抬頭」與「8 碼統一編號」後，點擊下方「一鍵複製完整採購／預購單並聯繫賣家」，系統就會自動將您選購的規格、含稅／未稅金額、5% 營業稅額以及貴司統編抬頭完整打包成文字單據，您可直接貼給賣家確認並隨貨開立三聯式發票！如有大宗採購需求亦歡迎隨時來信 opelwu@muse.ai。',
     repliedAt: '2026-11-03T10:30:00.000Z',
     createdAt: '2026-11-03T09:15:00.000Z',
   },
