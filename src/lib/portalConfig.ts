@@ -312,6 +312,15 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
 export const DEFAULT_CONTACT_PAGE_CONFIG: ContactPageConfig =
   DEFAULT_PORTAL_CONFIG.contactPage!;
 
+// 公開客服信箱固定使用 opelwu@muse.ai；後台舊設定若仍存私人 Gmail，
+// 對外輸出前一律換成客服信箱，不公開私人信箱（客服批次 F1）。
+export const SUPPORT_EMAIL = 'opelwu@muse.ai';
+export function scrubSupportContact<T>(value: T): T {
+  return JSON.parse(
+    JSON.stringify(value).replace(/[A-Za-z0-9._%+-]+@gmail\.com/g, SUPPORT_EMAIL)
+  ) as T;
+}
+
 export const INITIAL_FEEDBACK_TICKETS: FeedbackTicket[] = [
   {
     id: 'fb-demo-1',
