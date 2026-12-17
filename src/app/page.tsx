@@ -1,6 +1,10 @@
 import { supabase } from '@/lib/supabase';
 import { getServiceSupabase } from '@/lib/supabaseAdmin';
-import { DEFAULT_PORTAL_CONFIG, PortalConfig } from '@/lib/portalConfig';
+import {
+  DEFAULT_PORTAL_CONFIG,
+  PortalConfig,
+  scrubSupportContact,
+} from '@/lib/portalConfig';
 import HomePortalClient, {
   PortalProductItem,
   PortalStoreItem,
@@ -17,10 +21,10 @@ async function getInitialPortalConfig(): Promise<PortalConfig> {
     if (error || !data) return DEFAULT_PORTAL_CONFIG;
     const text = await data.text();
     const parsed = JSON.parse(text);
-    return {
+    return scrubSupportContact({
       ...DEFAULT_PORTAL_CONFIG,
       ...parsed,
-    };
+    });
   } catch {
     return DEFAULT_PORTAL_CONFIG;
   }
