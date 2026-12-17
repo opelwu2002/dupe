@@ -58,14 +58,25 @@ export default function SellGuidePage() {
       </section>
 
       <section className="bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl p-5 space-y-2">
-        <h2 className="text-base font-bold text-[#3B2B33]">刊登前先檢查三件事</h2>
-        <ul className="list-disc pl-5 text-sm text-[#8C7680] leading-relaxed space-y-1">
-          <li>價格是否已寫明含稅或未稅，是否可開發票。</li>
-          <li>現貨或預購／代購是否標示清楚，等待期寫了嗎？</li>
-          <li>面交地點與聯繫方式是否正確，買家聯繫得到你嗎？</li>
+        <h2 className="text-base font-bold text-[#3B2B33]">刊登前檢查清單（勾完再上架）</h2>
+        <ul className="text-sm text-[#8C7680] leading-relaxed space-y-2">
+          {['品名寫出品牌／型號，買家搜尋找得到','價格寫明含稅或未稅、是否可開發票','現貨或預購／代購標示清楚，等待期有寫','商品狀態照六級分級誠實選，缺陷有明示','面交地點與聯繫方式正確，買家聯繫得到你','照片至少 3 張：全貌、細節、瑕疵處'].map((t)=>(<li key={t}>☐ {t}</li>))}
         </ul>
       </section>
 
+
+      <section className="bg-white border border-[#F3DEE7] rounded-2xl p-5 space-y-3">
+        <h2 className="text-base font-bold text-[#3B2B33]">拍照教學：手機就能拍出好賣相</h2>
+        <ol className="list-decimal pl-5 text-sm text-[#8C7680] leading-relaxed space-y-2">
+          <li><strong>靠窗自然光：</strong>白天靠窗拍，不開閃光燈，顏色最接近實品。</li>
+          <li><strong>素色背景：</strong>白牆或素色桌面，商品自己跳出來，不要雜物搶戲。</li>
+          <li><strong>五張拍滿：</strong>正面全貌、背面、標籤／型號、細節特寫、瑕疵處各一張。</li>
+          <li><strong>瑕疵特寫：</strong>刮痕、污漬、缺件直接拍清楚，買家反而更信任你。</li>
+          <li><strong>比例參照：</strong>旁邊放硬幣或手掌，買家一眼懂尺寸。</li>
+          <li><strong>不要修圖調色：</strong>色差是退貨主因，原圖上傳最安心。</li>
+        </ol>
+        <p className="text-sm text-[#8C7680]">拍不好或刊登卡住？<a className="text-[#D94F7C] font-bold" href="/contact">問客服</a>，我們陪你上架。</p>
+      </section>
       <div className="flex flex-wrap gap-3">
         <Link href="/dashboard/products/new" className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold rounded-2xl">
           + 免費刊登商品
