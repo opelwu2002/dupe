@@ -31,7 +31,7 @@ const PILLAR_CARDS: Array<{
     key: 'refund_guarantee',
     badge: 'REFUND GUARANTEE',
     title: '預購／代購沒買到退費',
-    desc: '現場缺貨或官方砍單，保證取消訂單並全額退費',
+    desc: '現場缺貨或官方砍單，由賣家依承諾取消訂單並全額退費',
     hint: '點擊查看：代購三大收款模式 ＆ 沒買到退費條款 →',
     filterMode: 'preorder_proxy',
   },
@@ -262,13 +262,13 @@ export default function PillarGuideSection({
                       徹底解決「日本連線代購、展覽限定品、海外預購」沒買到與砍單的退款糾紛
                     </div>
                     <p className="text-[#8C7680]">
-                      針對等待期較長的「預購商品」與現場變數大的「海外／日本連線代購」，DUPE 嘟屁強制要求賣家於上架時透明公開「收單截止日」、「預計抵台到貨期」以及「當下沒買到／官方砍單之訂單取消與全額退費承諾」。
+                      針對等待期較長的「預購商品」與現場變數大的「海外／日本連線代購」，DUPE 嘟屁強制要求賣家於上架時透明公開「收單截止日」、「預計抵台到貨期」以及「當下沒買到／官方砍單之訂單取消與全額退費承諾」。退費責任歸屬賣家：平台負責要求揭露、保存採購單紀錄與協助申訴，不保管買家款項，也不代賣家墊付或保證退費；下單前請確認商品頁的賣家承諾與收款方式。
                     </p>
                   </div>
 
                   <div className="space-y-2.5">
                     <h4 className="font-bold text-sm text-[#3B2B33]">
-                      🛡️ 平台支援之三大代購／預購安全收款與退費模式
+                      🛡️ 賣家可採用的三大代購／預購收款與退費模式（平台不經手款項）
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="p-4 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl space-y-1.5">
@@ -300,7 +300,7 @@ export default function PillarGuideSection({
                           模式三（全額預付保障）
                         </span>
                         <div className="font-bold text-[#3B2B33] text-sm pt-1">
-                          沒買到 24 小時全額無息退費
+                          賣家承諾沒買到 24 小時全額無息退費
                         </div>
                         <p className="text-[11px] text-[#8C7680]">
                           若採全額預付委託，一旦發生現場缺貨、官方砍單或團購流團，賣家必須主動通知取消訂單，並於 24 小時內 100% 全額退還款項（嚴禁扣除跨行轉帳手續費）。
