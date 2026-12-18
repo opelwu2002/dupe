@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
 
   const [activeTab, setActiveTab] = useState<
     'cms' | 'overview' | 'members' | 'stores' | 'products' | 'batch' | 'police' | 'contact' | 'reports'
-  >('cms');
+  >('overview');
 
   const [cmsSubTab, setCmsSubTab] = useState<'campaigns' | 'floors' | 'settings'>('campaigns');
 
@@ -1053,6 +1053,41 @@ export default function AdminDashboardPage() {
             </button>
           </div>
         </div>
+
+
+        {/* 自動管理中心：異常偵測與待辦佇列 */}
+        {activeTab === 'overview' && (() => {
+          const now = Date.now();
+          const day = 86400000;
+          const unhandled = feedbackTickets.filter(t=>!t.handled);
+          const reports = unhandled.filter(t=>t.category==='檢舉違規與警政協查');
+          const staleReports = reports.filter(t=> now - new Date((t as any).createdAt||(t as any).created_at||now).getTime() > day);
+          const lowStock = products.filter(p=>p.status==='published' && (p.product_variants||[]).some(v=>v.stock<=2));
+          const noImage = products.filter(p=>p.status==='published' && (!p.images||p.images.length===0));
+          const inactiveStoreProducts = products.filter(p=>p.status==='published' && stores.find(st=>st.id===p.store_id && !st.is_active));
+          const suspendedWithStore = members.filter(m=>m.status==='suspended' && stores.some(st=>st.user_id===m.id && st.is_active));
+          const noContactStore = stores.filter(st=>st.is_active && !st.contact_line && !st.contact_phone);
+          const newMembers7 = members.filter(m=> now-new Date(m.created_at).getTime()<7*day).length;
+          const newProducts7 = products.filter(p=> now-new Date(p.created_at).getTime()<7*day).length;
+          const todos=[
+            {label:'未處理檢舉',n:reports.length,tab:'reports' as const,urgent:staleReports.length>0},
+            {label:'未處理客服/回饋',n:unhandled.length-reports.length,tab:'contact' as const,urgent:false},
+            {label:'低庫存(≤2)上架商品',n:lowStock.length,tab:'products' as const,urgent:false},
+            {label:'無圖片上架商品',n:noImage.length,tab:'products' as const,urgent:noImage.length>0},
+            {label:'停用賣場仍有上架商品',n:inactiveStoreProducts.length,tab:'products' as const,urgent:inactiveStoreProducts.length>0},
+            {label:'停權會員賣場仍啟用',n:suspendedWithStore.length,tab:'stores' as const,urgent:suspendedWithStore.length>0},
+            {label:'啟用賣場無聯絡方式',n:noContactStore.length,tab:'stores' as const,urgent:false},
+          ];
+          const total=todos.reduce((a,t)=>a+t.n,0);
+          return (
+          <div className="bg-white border border-[#F3DEE7] p-6 rounded-2xl space-y-4 mb-6">
+            <div className="flex justify-between items-center"><h2 className="font-bold">🤖 自動管理中心</h2><span className="text-xs">近7天 新會員 {newMembers7}・新商品 {newProducts7}</span></div>
+            <p className="text-xs text-[#8C7680]">{total===0?'✅ 目前無異常待辦，系統自動巡檢正常。':`⚠️ 共 ${total} 項待辦，點下方卡片直接前往處理。`}</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {todos.map(t=>(<button key={t.label} onClick={()=>setActiveTab(t.tab)} className={`p-3 rounded-2xl border text-left ${t.urgent&&t.n>0?'border-red-300 bg-red-50':'border-[#F3DEE7]'}`}><div className="text-xl font-bold">{t.n}</div><div className="text-xs">{t.label}</div></button>))}
+            </div>
+            <button onClick={fetchAllData} className="text-xs px-3 py-2 rounded-full bg-[#D94F7C] text-white">重新巡檢</button>
+          </div>)})()}
 
         {/* ★ 核心新增：首頁版面與活動排程管理中心 (CMS) */}
         {activeTab === 'cms' && (
