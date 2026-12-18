@@ -16,6 +16,7 @@ const CMS_CONFIG_PATH = 'cms/portal_config.json';
 const FEEDBACK_STORAGE_PATH = 'cms/feedback_tickets.json';
 const REPORT_CATEGORY = '檢舉違規與警政協查';
 const INQUIRIES_STORAGE_PATH = 'cms/inquiries.json';
+const MODERATION_STORAGE_PATH = 'cms/moderation_log.json';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Inquiry = {
@@ -61,6 +62,33 @@ async function sendSellerEmail(to: string, subject: string, text: string, replyT
     if (/activate|activation/i.test(body)) return 'activation_required';
     return r.ok ? 'sent' : 'failed';
   } catch { return 'failed'; }
+}
+
+
+// 自動下架：疑似詐騙關鍵字（強訊號）與同賣場重複商品。紀錄存 storage，後台可看可復原，復原後列入豁免不再自動下架。
+type ModerationLog = { id:string; productId:string; productTitle:string; storeId:string; reason:string; detail:string; status:'archived'|'restored'; createdAt:string; restoredAt?:string };
+const SCAM_PATTERNS: {re:RegExp;label:string}[] = [
+  {re:/保證獲利|穩賺不賠|保證賺錢|高報酬保證/,label:'保證獲利話術'},
+  {re:/代操|帶單|跟單賺|投資群組|飆股群/,label:'投資代操話術'},
+  {re:/刷單|刷評價賺|兼職日領|在家賺錢|手機賺錢|點讚賺錢/,label:'刷單兼職詐騙話術'},
+  {re:/先匯款|先轉帳|匯款後出貨|轉帳後寄出|先付訂金加賴|加LINE匯款/i,label:'要求先匯款話術'},
+  {re:/免費領取.*(現金|紅包)|領錢加賴|加賴領|LINE.*領現金/i,label:'加賴領錢話術'},
+  {re:/解除分期|ATM操作|網銀驗證碼|提供驗證碼/,label:'ATM/驗證碼詐騙話術'},
+  {re:/博弈|賭場代理|娛樂城代理|彩票代購保證/,label:'博弈代理話術'},
+];
+function scamHit(title:string, description:string): string|null {
+  const text=`${title} ${description}`;
+  for(const p of SCAM_PATTERNS) if(p.re.test(text)) return p.label;
+  return null;
+}
+const normTitle=(t:string)=>String(t||'').toLowerCase().replace(/[^\w\u4e00-\u9fff]+/g,'');
+async function loadModeration(adminSb: ReturnType<typeof getServiceSupabase>): Promise<ModerationLog[]> {
+  try{const{data,error}=await adminSb.storage.from(BUCKET_NAME).download(MODERATION_STORAGE_PATH);
+  if(error||!data)return[];const v=JSON.parse(await data.text());return Array.isArray(v)?v:[];}catch{return[];}
+}
+async function saveModeration(adminSb: ReturnType<typeof getServiceSupabase>, list:ModerationLog[]){
+  await ensureBucketExists(adminSb);
+  await adminSb.storage.from(BUCKET_NAME).upload(MODERATION_STORAGE_PATH,Buffer.from(JSON.stringify(list.slice(0,1000),null,2),'utf-8'),{contentType:'application/json',upsert:true});
 }
 
 function isAdminRequest(req: NextRequest): boolean {
@@ -546,6 +574,7 @@ export async function POST(req: NextRequest) {
         ? await loadFeedbackTicketsFromStorage(adminSb)
         : [];
       const allInquiries = await loadInquiries(adminSb);
+      const moderationLogs = isAdmin ? await loadModeration(adminSb) : [];
 
       if (isAdmin) {
         return NextResponse.json({
@@ -556,6 +585,7 @@ export async function POST(req: NextRequest) {
           portalConfig,
           feedbackTickets,
           inquiries: allInquiries,
+          moderationLogs,
         });
       }
       // Signed-in member: only their own member row, store(s) and products.
@@ -728,6 +758,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+
+    // 自動下架掃描（管理員）：疑似詐騙關鍵字＋同賣場重複商品（同標題同價，保留最早上架）
+    if (action === 'run_auto_moderation') {
+      if (!isAdmin) return forbidden('僅管理員可執行自動下架掃描');
+      const logs = await loadModeration(adminSb);
+      const exempt = new Set(logs.filter(l=>l.status==='restored').map(l=>l.productId));
+      const { data: pubs } = await adminSb.from('products').select('id,title,description,price,store_id,created_at').eq('status','published').order('created_at',{ascending:true});
+      const seen = new Map<string,string>(); const hits:{id:string;title:string;store_id:string;reason:string;detail:string}[]=[];
+      for(const pr of pubs||[]){
+        if(exempt.has(pr.id)) continue;
+        const hit=scamHit(pr.title||'',pr.description||'');
+        if(hit){hits.push({id:pr.id,title:pr.title,store_id:pr.store_id,reason:'疑似詐騙關鍵字',detail:hit});continue;}
+        const key=`${pr.store_id}|${normTitle(pr.title)}|${pr.price}`;
+        if(seen.has(key)) hits.push({id:pr.id,title:pr.title,store_id:pr.store_id,reason:'重複商品',detail:`與已上架商品 ${seen.get(key)} 同賣場同標題同價格`});
+        else seen.set(key,pr.id);
+      }
+      for(const h of hits){
+        await adminSb.from('products').update({status:'archived',updated_at:new Date().toISOString()}).eq('id',h.id);
+        logs.unshift({id:`mod-${Date.now()}-${h.id}`,productId:h.id,productTitle:h.title,storeId:h.store_id,reason:h.reason,detail:h.detail,status:'archived',createdAt:new Date().toISOString()});
+      }
+      await saveModeration(adminSb,logs);
+      return NextResponse.json({ok:true,archived:hits.length,hits,moderationLogs:logs});
+    }
+    // 復原自動下架商品（管理員）：重新上架並豁免後續自動掃描
+    if (action === 'restore_moderated') {
+      if (!isAdmin) return forbidden('僅管理員可復原商品');
+      const logs = await loadModeration(adminSb);
+      const log = logs.find(l=>l.id===payload.id);
+      if(!log) return NextResponse.json({ok:false,error:'查無此下架紀錄'},{status:404});
+      const { error } = await adminSb.from('products').update({status:'published',updated_at:new Date().toISOString()}).eq('id',log.productId);
+      if(error) return NextResponse.json({ok:false,error:error.message},{status:400});
+      log.status='restored'; log.restoredAt=new Date().toISOString();
+      await saveModeration(adminSb,logs);
+      return NextResponse.json({ok:true,moderationLogs:logs});
+    }
+
     // 8. 新增或更新商品與規格
     if (action === 'save_product') {
       const {
@@ -790,13 +856,14 @@ export async function POST(req: NextRequest) {
       const numericPrice = Number(price) || 0;
       const safeImages = Array.isArray(images) ? images.slice(0, 5) : [];
 
+      const autoHit = status === 'published' ? scamHit(String(title||''), String(description||'')) : null;
       const productRecord = {
         store_id: effectiveStoreId,
         title,
         description: description || '',
         price: numericPrice,
         images: safeImages,
-        status,
+        status: autoHit ? 'archived' : status,
         updated_at: new Date().toISOString(),
       };
 
@@ -852,7 +919,12 @@ export async function POST(req: NextRequest) {
       }
 
       await adminSb.from('product_variants').insert(validVariants);
-
+      if (autoHit) {
+        const logs = await loadModeration(adminSb);
+        logs.unshift({id:`mod-${Date.now()}-${productId}`,productId:String(productId),productTitle:String(title||''),storeId:effectiveStoreId,reason:'疑似詐騙關鍵字',detail:autoHit,status:'archived',createdAt:new Date().toISOString()});
+        await saveModeration(adminSb, logs);
+        return NextResponse.json({ ok: true, product_id: productId, moderated: true, moderationReason: autoHit });
+      }
       return NextResponse.json({ ok: true, product_id: productId });
     }
 
