@@ -69,6 +69,9 @@ export default function SafetyGuidePage() {
         <Link href="/" className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold rounded-2xl">
           回首頁逛逛
         </Link>
+        <Link href="/guide/buyer-message" className="px-4 py-2 border border-[#F3DEE7] bg-white text-sm font-medium rounded-2xl hover:text-[#D94F7C]">
+          不知道怎麼問賣家？用詢問訊息產生器 →
+        </Link>
         <Link href="/guide/no-fee" className="px-4 py-2 border border-[#F3DEE7] bg-white text-sm font-medium rounded-2xl hover:text-[#D94F7C]">
           了解不抽成是怎麼回事 →
         </Link>
