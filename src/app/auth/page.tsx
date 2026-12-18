@@ -58,6 +58,11 @@ export default function AuthPage() {
           setLoading(false);
           return;
         }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+          setErrorMsg('電子信箱格式不正確：註冊須留下可收訂單通知的信箱');
+          setLoading(false);
+          return;
+        }
         if (!validateTwId(idCardNumber)) {
           setErrorMsg('身分證字號或居留證號格式不正確（請輸入 1 碼英文字母加 9 碼數字）');
           setLoading(false);
@@ -133,7 +138,7 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-[#3B2B33] mb-1">
-              電子信箱（登入帳號） <span className="text-[#D94F7C]">*</span>
+              電子信箱（登入帳號・訂單通知信箱，買家賣家必填） <span className="text-[#D94F7C]">*</span>
             </label>
             <input
               type="email"
