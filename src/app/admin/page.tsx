@@ -92,6 +92,7 @@ export default function AdminDashboardPage() {
   const [stores, setStores] = useState<Store[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [portalConfig, setPortalConfig] = useState<PortalConfig>(DEFAULT_PORTAL_CONFIG);
+  const [moderationLogs, setModerationLogs] = useState<any[]>([]);
   const [feedbackTickets, setFeedbackTickets] = useState<FeedbackTicket[]>(
     INITIAL_FEEDBACK_TICKETS
   );
@@ -226,6 +227,7 @@ export default function AdminDashboardPage() {
         if (data.feedbackTickets) {
           setFeedbackTickets(data.feedbackTickets);
         }
+        if (data.moderationLogs) setModerationLogs(data.moderationLogs);
         if (data.stores?.[0]?.id && !batchStoreId) {
           setBatchStoreId(data.stores[0].id);
         }
@@ -247,6 +249,20 @@ export default function AdminDashboardPage() {
   const showToast = (msg: string) => {
     setNotice(msg);
     setTimeout(() => setNotice(null), 4000);
+  };
+
+
+  const runAutoModeration = async () => {
+    const res = await fetch('/api/system',{method:'POST',headers:adminHeaders(),body:JSON.stringify({action:'run_auto_moderation'})});
+    const data = await res.json();
+    if(data.ok){ setModerationLogs(data.moderationLogs||[]); showToast(`自動下架掃描完成：下架 ${data.archived} 件`); fetchAllData(); }
+    else showToast(data.error||'掃描失敗');
+  };
+  const restoreModerated = async (id:string) => {
+    const res = await fetch('/api/system',{method:'POST',headers:adminHeaders(),body:JSON.stringify({action:'restore_moderated',payload:{id}})});
+    const data = await res.json();
+    if(data.ok){ setModerationLogs(data.moderationLogs||[]); showToast('已復原上架（之後不再自動下架此商品）'); fetchAllData(); }
+    else showToast(data.error||'復原失敗');
   };
 
   // 儲存並同步首頁 CMS 設定至雲端
@@ -1087,6 +1103,15 @@ export default function AdminDashboardPage() {
               {todos.map(t=>(<button key={t.label} onClick={()=>setActiveTab(t.tab)} className={`p-3 rounded-2xl border text-left ${t.urgent&&t.n>0?'border-red-300 bg-red-50':'border-[#F3DEE7]'}`}><div className="text-xl font-bold">{t.n}</div><div className="text-xs">{t.label}</div></button>))}
             </div>
             <button onClick={fetchAllData} className="text-xs px-3 py-2 rounded-full bg-[#D94F7C] text-white">重新巡檢</button>
+            <div className="border-t border-[#F3DEE7] pt-3 space-y-2">
+              <div className="flex items-center justify-between"><h3 className="text-sm font-bold">🛡️ 自動下架（重複商品／疑似詐騙關鍵字）</h3><button onClick={runAutoModeration} className="text-xs px-3 py-2 rounded-full bg-red-500 text-white">立即掃描並自動下架</button></div>
+              <p className="text-xs text-[#8C7680]">新商品上架時也會自動檢查疑似詐騙關鍵字並直接下架；下架紀錄如下，可復原，復原後不再自動下架該商品。</p>
+              {moderationLogs.length===0 ? <p className="text-xs">尚無自動下架紀錄。</p> : moderationLogs.slice(0,20).map((l:any)=>(
+                <div key={l.id} className="flex items-center justify-between gap-2 text-xs border border-[#F3DEE7] rounded-xl p-2">
+                  <span>{l.status==='archived'?'⛔ 已下架':'✅ 已復原'}｜{l.productTitle}｜{l.reason}：{l.detail}｜{new Date(l.createdAt).toLocaleString('zh-TW')}</span>
+                  {l.status==='archived' && <button onClick={()=>restoreModerated(l.id)} className="shrink-0 px-2 py-1 rounded-full bg-[#D94F7C] text-white">復原上架</button>}
+                </div>))}
+            </div>
           </div>)})()}
 
         {/* ★ 核心新增：首頁版面與活動排程管理中心 (CMS) */}
