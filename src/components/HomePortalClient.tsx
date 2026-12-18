@@ -530,7 +530,7 @@ export default function HomePortalClient({
             {isPreorderOrProxy && (
               <div className="absolute bottom-0 inset-x-0 bg-[#D94F7C]/90 text-white text-[10px] px-2.5 py-1 flex justify-between items-center">
                 <span>⏳ {meta.estimatedArrival || '較長備貨'}</span>
-                <span>✓ 沒買到100%退費</span>
+                <span>✓ 賣家承諾沒買到100%退費</span>
               </div>
             )}
           </div>
@@ -883,7 +883,7 @@ export default function HomePortalClient({
           <div className="p-2.5 bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl text-[11px] space-y-1">
             <div className="font-bold text-[#3B2B33]">★ 嘟屁三大交易準則</div>
             <div className="text-[#8C7680]">1. 含稅／未稅價格與發票主動揭露</div>
-            <div className="text-[#8C7680]">2. 預購／代購沒買到無條件退費取消</div>
+            <div className="text-[#8C7680]">2. 預購／代購沒買到：賣家承諾無條件退費取消（平台要求揭露並協助申訴，非平台代墊退費）</div>
             <div className="text-[#8C7680]">3. 實名制防幽靈，支援警政調閱</div>
           </div>
         </div>
@@ -1065,7 +1065,7 @@ export default function HomePortalClient({
                 <h2 className="text-lg font-bold text-[#3B2B33]">猜你喜歡・全站精選刊登看板</h2>
               </div>
               <p className="text-xs text-[#8C7680] mt-1">
-                透明標示現貨／預購代購等待期、沒買到 100% 退費承諾與含稅／未稅發票資訊
+                透明標示現貨／預購代購等待期、賣家沒買到 100% 退費承諾（退費責任歸賣家）與含稅／未稅發票資訊
               </p>
             </div>
 
