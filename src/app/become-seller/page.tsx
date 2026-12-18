@@ -161,6 +161,31 @@ export default function BecomeSellerPage() {
       {/* 商品狀態分級：誠實標示、缺陷明示 */}
       <ConditionGuideSection variant="full" />
 
+      {/* 店家介紹範本：買家聯繫前先確認賣家是誰、會不會如期交貨 */}
+      <section className="bg-white border border-[#F3DEE7] rounded-2xl p-5 space-y-3">
+        <h2 className="text-base font-bold text-[#3B2B33]">店家介紹這樣寫，買家才敢聯繫你</h2>
+        <p className="text-sm text-[#8C7680] leading-relaxed">
+          買家看到喜歡的商品後，通常會先看賣場介紹，確認「這位賣家賣什麼、多久能交貨、出問題找得到人嗎」，
+          才決定要不要聯繫。介紹不用長，照下面四行填就好，開店時貼進賣場介紹欄位再改成你的內容：
+        </p>
+        <div className="whitespace-pre-line rounded-2xl bg-[#FFF9F6] border border-[#F3DEE7] p-4 text-sm leading-relaxed text-[#3B2B33]">
+          {`【賣什麼】主要販售日貨雜貨與閒置好物，商品狀況都照實標示。
+【怎麼交貨】台北市松山區面交為主，也可店到店；現貨約好後 2 天內可交貨，預購會先講明等待期。
+【聯繫時間】平日晚上與假日回覆較快，留言後請稍等，不要重複傳訊。
+【售後約定】面交當場驗貨；寄送商品收到後如與描述不符，請在 3 天內聯繫我處理。`}
+        </div>
+        <ul className="list-disc pl-5 text-sm text-[#8C7680] leading-relaxed space-y-1">
+          <li>寫你真的做得到的事：交貨時間、回覆時間寫保守一點，做到比說得好更讓人信任。</li>
+          <li>不要放身分證字號、完整地址或銀行帳號；聯繫方式用平台欄位留的 LINE 或電話就好。</li>
+          <li>賣場資訊有變（面交地點、交貨方式、暫停接單）就回來更新，舊資訊最容易讓買家卻步。</li>
+        </ul>
+        <p className="text-xs text-[#8C7680] leading-relaxed">
+          還沒開店？先
+          <Link href="/auth" className="text-[#D94F7C] font-medium underline">註冊實名會員</Link>
+          ，再到賣家管理中心開立賣場，把這四行填好就能上架。
+        </p>
+      </section>
+
       {/* 面交地點 */}
       <section className="bg-[#FFF9F6] border border-[#F3DEE7] rounded-2xl p-5 space-y-2">
         <h2 className="text-base font-bold text-[#3B2B33]">面交地點：台北市松山區為主，店到店也方便</h2>
