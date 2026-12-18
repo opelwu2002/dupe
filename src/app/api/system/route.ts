@@ -15,6 +15,53 @@ const BUCKET_NAME = 'product-images';
 const CMS_CONFIG_PATH = 'cms/portal_config.json';
 const FEEDBACK_STORAGE_PATH = 'cms/feedback_tickets.json';
 const REPORT_CATEGORY = '檢舉違規與警政協查';
+const INQUIRIES_STORAGE_PATH = 'cms/inquiries.json';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+type Inquiry = {
+  id: string; productId: string; productTitle: string; storeId: string; storeName: string;
+  sellerUserId: string; buyerName: string; buyerEmail: string; buyerPhone: string;
+  quantity: number; variantName: string; unitPrice: number; total: number;
+  message: string; emailStatus: string; status: 'pending' | 'handled'; createdAt: string;
+};
+
+async function loadInquiries(adminSb: ReturnType<typeof getServiceSupabase>): Promise<Inquiry[]> {
+  try {
+    const { data, error } = await adminSb.storage.from(BUCKET_NAME).download(INQUIRIES_STORAGE_PATH);
+    if (error || !data) return [];
+    const parsed = JSON.parse(await data.text());
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+async function saveInquiries(adminSb: ReturnType<typeof getServiceSupabase>, list: Inquiry[]) {
+  await ensureBucketExists(adminSb);
+  await adminSb.storage.from(BUCKET_NAME).upload(INQUIRIES_STORAGE_PATH,
+    Buffer.from(JSON.stringify(list.slice(0, 1000), null, 2), 'utf-8'),
+    { contentType: 'application/json', upsert: true });
+}
+// 免費寄信：優先 Resend（若已設定環境變數），否則 FormSubmit 免費轉寄（賣家首次需點啟用信）。
+async function sendSellerEmail(to: string, subject: string, text: string, replyTo: string): Promise<string> {
+  try {
+    const key = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    if (key && from) {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: [to], subject, text, reply_to: replyTo }),
+      });
+      return r.ok ? 'sent' : 'failed';
+    }
+    const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: subject, _replyto: replyTo, _template: 'basic', message: text }),
+    });
+    const body = await r.text();
+    if (/activate|activation/i.test(body)) return 'activation_required';
+    return r.ok ? 'sent' : 'failed';
+  } catch { return 'failed'; }
+}
 
 function isAdminRequest(req: NextRequest): boolean {
   return (
@@ -346,7 +393,10 @@ export async function POST(req: NextRequest) {
       } = payload;
 
       if (!email || !password || !full_name || !id_card_number || !phone || !address) {
-        return NextResponse.json({ ok: false, error: '所有實名制欄位皆為必填' }, { status: 400 });
+        return NextResponse.json({ ok: false, error: '所有實名制欄位皆為必填（電子信箱為登入帳號與訂單通知信箱）' }, { status: 400 });
+      }
+      if (!EMAIL_RE.test(String(email).trim())) {
+        return NextResponse.json({ ok: false, error: '電子信箱格式不正確，買家與賣家註冊皆須留下可收訂單通知的信箱' }, { status: 400 });
       }
 
       const { data, error } = await adminSb.auth.admin.createUser({
@@ -359,6 +409,7 @@ export async function POST(req: NextRequest) {
           phone: phone.trim(),
           address: address.trim(),
           line_id: line_id.trim(),
+          contact_email: email.trim().toLowerCase(),
           role: action === 'register_user' ? 'seller' : role,
           status: action === 'register_user' ? 'active' : status,
           notes: action === 'register_user' ? '' : notes,
@@ -494,6 +545,7 @@ export async function POST(req: NextRequest) {
       const feedbackTickets = isAdmin
         ? await loadFeedbackTicketsFromStorage(adminSb)
         : [];
+      const allInquiries = await loadInquiries(adminSb);
 
       if (isAdmin) {
         return NextResponse.json({
@@ -503,6 +555,7 @@ export async function POST(req: NextRequest) {
           products: products || [],
           portalConfig,
           feedbackTickets,
+          inquiries: allInquiries,
         });
       }
       // Signed-in member: only their own member row, store(s) and products.
@@ -515,7 +568,74 @@ export async function POST(req: NextRequest) {
         products: (products || []).filter((pr) => ownStoreIds.has(pr.store_id)),
         portalConfig,
         feedbackTickets,
+        inquiries: allInquiries.filter((q) => q.sellerUserId === member!.id),
       });
+    }
+
+    // 5-B. 買家送出洽詢／訂單意向：寫入後台並寄信通知賣家註冊信箱
+    if (action === 'submit_inquiry') {
+      const buyerName = String(payload.buyerName || '').trim();
+      const buyerEmail = String(payload.buyerEmail || '').trim().toLowerCase();
+      const buyerPhone = String(payload.buyerPhone || '').trim();
+      const quantity = Math.min(999, Math.max(1, Number(payload.quantity) || 1));
+      if (!buyerName || !buyerPhone || !EMAIL_RE.test(buyerEmail)) {
+        return NextResponse.json({ ok: false, error: '請填寫買家姓名、電話與正確的電子信箱（必填，賣家回覆與訂單通知用）' }, { status: 400 });
+      }
+      const { data: product } = await adminSb.from('products')
+        .select('id,title,price,status,store_id,stores(id,name,user_id,is_active)')
+        .eq('id', String(payload.productId || '')).maybeSingle();
+      const store = (product as any)?.stores;
+      if (!product || product.status !== 'published' || !store || store.is_active === false) {
+        return NextResponse.json({ ok: false, error: '商品已下架或查無此商品' }, { status: 404 });
+      }
+      if (await isOwnerSuspended(adminSb, store.user_id)) {
+        return NextResponse.json({ ok: false, error: '賣家帳號停權中，無法受理洽詢' }, { status: 403 });
+      }
+      const { data: sellerAuth } = await adminSb.auth.admin.getUserById(store.user_id);
+      const sellerEmail = sellerAuth?.user?.email || sellerAuth?.user?.user_metadata?.contact_email || '';
+      const unitPrice = Number(product.price) || 0;
+      const inquiry: Inquiry = {
+        id: `inq-${Date.now()}`, productId: product.id, productTitle: product.title,
+        storeId: store.id, storeName: store.name || '', sellerUserId: store.user_id,
+        buyerName, buyerEmail, buyerPhone, quantity,
+        variantName: String(payload.variantName || '單一標準品').slice(0, 100),
+        unitPrice, total: unitPrice * quantity,
+        message: String(payload.message || '').slice(0, 3000),
+        emailStatus: sellerEmail ? 'pending' : 'no_seller_email',
+        status: 'pending', createdAt: new Date().toISOString(),
+      };
+      if (sellerEmail) {
+        const text = [
+          `您好，您在嘟屁 DUPE 的商品收到新的買家洽詢／訂單意向：`, '',
+          `商品：${inquiry.productTitle}`,
+          `規格：${inquiry.variantName}，數量 ${quantity} 件`,
+          `單價 NT$ ${unitPrice.toLocaleString()}，合計 NT$ ${inquiry.total.toLocaleString()}`,
+          `買家：${buyerName}（信箱 ${buyerEmail}，電話 ${buyerPhone}）`,
+          `商品連結：https://dupe-one.vercel.app/products/${product.id}`,
+          `賣家後台查看洽詢：https://dupe-one.vercel.app/dashboard/store?tab=inquiries`, '',
+          inquiry.message || '（買家未附加訊息）', '',
+          '請直接回覆買家信箱或電話聯繫出貨事宜。— 嘟屁 DUPE',
+        ].join('\n');
+        inquiry.emailStatus = await sendSellerEmail(sellerEmail, `【DUPE 新洽詢】${inquiry.productTitle}`, text, buyerEmail);
+      }
+      const list = await loadInquiries(adminSb);
+      await saveInquiries(adminSb, [inquiry, ...list]);
+      return NextResponse.json({ ok: true, inquiryId: inquiry.id, emailStatus: inquiry.emailStatus });
+    }
+
+    // 5-C. 賣家／管理員標記洽詢已處理
+    if (action === 'update_inquiry_status') {
+      const list = await loadInquiries(adminSb);
+      const target = list.find((q) => q.id === payload.id);
+      if (!target) return NextResponse.json({ ok: false, error: '查無此洽詢' }, { status: 404 });
+      if (!isAdmin) {
+        const self = await resolveCaller();
+        if (!self) return unauthorized();
+        if (target.sellerUserId !== self.id) return forbidden('僅能處理自己賣場的洽詢');
+      }
+      target.status = payload.status === 'handled' ? 'handled' : 'pending';
+      await saveInquiries(adminSb, list);
+      return NextResponse.json({ ok: true });
     }
 
     // 6. 建立或更新賣場
