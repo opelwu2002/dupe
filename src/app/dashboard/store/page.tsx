@@ -34,7 +34,7 @@ interface ProductItem {
 
 export default function SellerCenterPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'products' | 'batch' | 'store' | 'profile'>(
+  const [activeTab, setActiveTab] = useState<'products' | 'batch' | 'store' | 'profile' | 'inquiries'>(
     'products'
   );
   const [loading, setLoading] = useState(true);
@@ -61,6 +61,7 @@ export default function SellerCenterPage() {
 
   // 賣場商品列表與編輯彈窗狀態
   const [myProducts, setMyProducts] = useState<ProductItem[]>([]);
+  const [inquiries, setInquiries] = useState<any[]>([]);
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
 
   const loadSellerData = useCallback(async () => {
@@ -93,6 +94,7 @@ export default function SellerCenterPage() {
     });
     const result = await res.json();
     if (result.ok) {
+      setInquiries(Array.isArray(result.inquiries) ? result.inquiries : []);
       const userStore = result.stores.find((s: { user_id: string }) => s.user_id === user.id);
       if (userStore) {
         setStoreId(userStore.id);
@@ -112,6 +114,7 @@ export default function SellerCenterPage() {
           requestedTab === 'batch' ||
           requestedTab === 'store' ||
           requestedTab === 'profile' ||
+          requestedTab === 'inquiries' ||
           requestedTab === 'products'
         ) {
           setActiveTab(requestedTab);
@@ -317,6 +320,17 @@ export default function SellerCenterPage() {
           }`}
         >
           3. 賣場基本設定
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('inquiries')}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
+            activeTab === 'inquiries'
+              ? 'border-[#D94F7C] text-[#D94F7C]'
+              : 'border-transparent text-[#8C7680] hover:text-[#3B2B33]'
+          }`}
+        >
+          買家洽詢／訂單通知 ({inquiries.filter((q) => q.status !== 'handled').length} 待處理)
         </button>
         <button
           type="button"
@@ -719,6 +733,33 @@ export default function SellerCenterPage() {
           product={editingProduct}
           stores={[{ id: storeId, name: storeName || '我的賣場' }]}
         />
+      )}
+
+      {activeTab === 'inquiries' && (
+        <div className="bg-white border border-[#F3DEE7] rounded-2xl p-6 space-y-3">
+          <p className="text-xs text-[#8C7680]">買家送出洽詢時，系統會寄信到您的註冊信箱（{email}），同時記錄在此。有實體商品訂單請依買家聯絡方式確認出貨。</p>
+          {inquiries.length === 0 ? (
+            <p className="text-sm text-[#8C7680] text-center py-8">目前尚無買家洽詢</p>
+          ) : inquiries.map((q) => (
+            <div key={q.id} className="border border-[#F3DEE7] rounded-2xl p-4 text-xs space-y-1 bg-[#FFF9F6]">
+              <div className="flex justify-between gap-2">
+                <strong className="text-[#3B2B33]">{q.productTitle}</strong>
+                <span className={q.status === 'handled' ? 'text-emerald-700' : 'text-[#D94F7C] font-bold'}>{q.status === 'handled' ? '已處理' : '待處理'}</span>
+              </div>
+              <div>{q.variantName} × {q.quantity}，合計 NT$ {Number(q.total || 0).toLocaleString()}｜{new Date(q.createdAt).toLocaleString('zh-TW')}</div>
+              <div>買家：{q.buyerName}｜信箱 {q.buyerEmail}｜電話 {q.buyerPhone}</div>
+              <div className="text-[#8C7680]">通知信狀態：{q.emailStatus === 'sent' ? '已寄出' : q.emailStatus === 'activation_required' ? '首次需點啟用信' : q.emailStatus}</div>
+              {q.message && <pre className="whitespace-pre-wrap font-sans bg-white border border-[#F3DEE7] p-2">{q.message}</pre>}
+              {q.status !== 'handled' && (
+                <button type="button" className="px-3 py-1.5 bg-[#D94F7C] text-white font-bold rounded-2xl"
+                  onClick={async () => {
+                    await fetch('/api/system', { method: 'POST', headers: await getSystemAuthHeaders(), body: JSON.stringify({ action: 'update_inquiry_status', payload: { id: q.id, status: 'handled' } }) });
+                    loadSellerData();
+                  }}>標記已處理／已聯繫出貨</button>
+              )}
+            </div>
+          ))}
+        </div>
       )}
     </main>
   );
