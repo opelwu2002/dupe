@@ -123,6 +123,9 @@ export default function ProductDetailPage() {
   const [loading, setLoading] = useState(true);
   const [buyerName, setBuyerName] = useState('');
   const [buyerPhone, setBuyerPhone] = useState('');
+  const [buyerEmail, setBuyerEmail] = useState('');
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryResult, setInquiryResult] = useState<string | null>(null);
 
   // 檢舉可疑商品：不新增後端 API，以現有聯絡管道（檢舉信 + /contact 表單）處理
   const [isReportOpen, setIsReportOpen] = useState(false);
@@ -187,6 +190,7 @@ export default function ProductDetailPage() {
         const meta = user.user_metadata || {};
         if (meta.full_name) setBuyerName(meta.full_name);
         if (meta.phone) setBuyerPhone(meta.phone);
+        if (user.email) setBuyerEmail(user.email);
       }
     });
   }, [productId]);
@@ -356,6 +360,40 @@ export default function ProductDetailPage() {
       // 失敗時保留 mailto / 複製備援
     }
     setReportSubmitting(false);
+  };
+
+  const submitInquiry = async () => {
+    if (!product || inquirySubmitting) return;
+    if (!buyerName.trim() || !buyerPhone.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(buyerEmail.trim())) {
+      setInquiryResult('請填寫買家姓名、電話與正確的電子信箱（必填，賣家回覆與訂單通知用）');
+      return;
+    }
+    setInquirySubmitting(true);
+    setInquiryResult(null);
+    try {
+      const res = await fetch('/api/system', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submit_inquiry',
+          payload: {
+            productId: product.id, buyerName: buyerName.trim(), buyerEmail: buyerEmail.trim(),
+            buyerPhone: buyerPhone.trim(), quantity: buyQty,
+            variantName: showMultiVariants && selectedVariant ? selectedVariant.name : '單一標準品',
+            message: buildOrderInquiryText(),
+          },
+        }),
+      });
+      const result = await res.json();
+      setInquiryResult(result.ok
+        ? (result.emailStatus === 'sent'
+            ? '✓ 洽詢已送出，並已寄信通知賣家信箱，請留意賣家回覆。'
+            : '✓ 洽詢已送出並記錄在賣家後台，賣家登入即可查看；也可再用下方 LINE／電話聯繫。')
+        : `送出失敗：${result.error}`);
+    } catch {
+      setInquiryResult('送出失敗，請改用下方 LINE／電話聯繫賣家。');
+    }
+    setInquirySubmitting(false);
   };
 
   const reportMailto = `mailto:opelwu@muse.ai?subject=${encodeURIComponent(
@@ -808,6 +846,19 @@ export default function ProductDetailPage() {
               <pre className="text-[11px] text-[#3B2B33] whitespace-pre-wrap font-sans bg-white p-2.5 border border-[#F3DEE7]">
                 {buildOrderInquiryText()}
               </pre>
+            </div>
+
+            <div className="mb-5 p-3.5 bg-white border border-[#F3DEE7] rounded-2xl space-y-2">
+              <div className="text-xs font-bold text-[#3B2B33]">✉️ 送出洽詢，系統寄信通知賣家</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input value={buyerName} onChange={(e) => setBuyerName(e.target.value)} placeholder="買家姓名 *" className="px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] rounded-2xl" />
+                <input value={buyerPhone} onChange={(e) => setBuyerPhone(e.target.value)} placeholder="買家電話 *" className="px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] rounded-2xl" />
+                <input type="email" value={buyerEmail} onChange={(e) => setBuyerEmail(e.target.value)} placeholder="買家電子信箱 *" className="px-3 py-2 text-xs border border-[#F3DEE7] bg-[#FFF9F6] rounded-2xl" />
+              </div>
+              <button type="button" onClick={submitInquiry} disabled={inquirySubmitting} className="w-full py-2.5 bg-[#D94F7C] hover:bg-[#B93A66] disabled:opacity-60 text-white text-xs font-bold rounded-2xl">
+                {inquirySubmitting ? '送出中...' : '送出洽詢並通知賣家信箱'}
+              </button>
+              {inquiryResult && <p className="text-[11px] text-[#3B2B33]">{inquiryResult}</p>}
             </div>
 
             <div className="space-y-3 mb-6">
