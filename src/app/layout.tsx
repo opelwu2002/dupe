@@ -77,6 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 買家詢問訊息產生器
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#D94F7C] underline" href="/guide/seller-profile">
+                店家介紹產生器
+              </Link>
+              <span>｜</span>
               <Link className="hover:text-[#D94F7C] underline" href="/guide/no-fee">
                 不抽成說明
               </Link>
