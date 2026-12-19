@@ -180,7 +180,9 @@ export default function BecomeSellerPage() {
           <li>賣場資訊有變（面交地點、交貨方式、暫停接單）就回來更新，舊資訊最容易讓買家卻步。</li>
         </ul>
         <p className="text-xs text-[#8C7680] leading-relaxed">
-          還沒開店？先
+          不知道怎麼下筆？用
+          <Link href="/guide/seller-profile" className="text-[#D94F7C] font-medium underline">店家介紹產生器</Link>
+          五格填好、一鍵複製。還沒開店？先
           <Link href="/auth" className="text-[#D94F7C] font-medium underline">註冊實名會員</Link>
           ，再到賣家管理中心開立賣場，把這四行填好就能上架。
         </p>
