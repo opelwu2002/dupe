@@ -243,7 +243,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
       accentColor: '#3B2B33',
       hotTags: ['咒術迴戰', '五條悟/夏油傑', '原宿限定代購', '免預付買到再付', '沒買到全額退', '同人誌畫集'],
       bannerTitle: '日本連線代購・賣家退費承諾揭露',
-      bannerDesc: '賣家須揭露「先登記買到再付」或「沒買到 24 小時全額無息退費」承諾；退費由賣家負責，平台不經手款項、不代墊退費。',
+      bannerDesc: '賣家須揭露「先登記買到再付」或「賣家承諾沒買到全額退費」；退費由賣家負責，平台不經手款項、不代墊退費。',
       bannerImg: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&q=80',
       bottomPills: ['日本展覽代購', '壓克力立牌', '趴娃/指娃', '痛包配件', '預購免訂金', '官方周邊'],
       matchCategories: ['日貨／動漫周邊／展覽代購', '書籍／文具小物', '美妝保養／個人清潔'],
@@ -291,7 +291,7 @@ export const DEFAULT_PORTAL_CONFIG: PortalConfig = {
         id: 'faq-2',
         question: 'Q2. 購買「預購商品」或「日本連線代購」若遇到現場缺貨、官方砍單沒買到怎麼辦？',
         answer:
-          '本平台強制要求所有預購／代購商品於上架時明確公開「缺貨／未買到之退費取消保障」（如：確認未買到後 24 小時內 100% 全額無息退費，或採先登記買到再付款），買家複製採購單時亦會同步載明該保障條款作為履約依據。',
+          '本平台強制要求所有預購／代購商品於上架時明確公開「缺貨／未買到之退費取消保障」（如：確認未買到後由賣家全額退費，或採先登記買到再付款；退費由賣家負責，平台不經手款項、不代墊退費），買家複製採購單時亦會同步載明該保障條款作為履約依據。',
       },
       {
         id: 'faq-3',
@@ -316,9 +316,16 @@ export const DEFAULT_CONTACT_PAGE_CONFIG: ContactPageConfig =
 // 對外輸出前一律換成客服信箱，不公開私人信箱（客服批次 F1）。
 export const SUPPORT_EMAIL = 'opelwu@muse.ai';
 export function scrubSupportContact<T>(value: T): T {
-  return JSON.parse(
-    JSON.stringify(value).replace(/[A-Za-z0-9._%+-]+@gmail\.com/g, SUPPORT_EMAIL)
-  ) as T;
+  // 同時統一退費口徑（009 定案）：退費是賣家承諾，平台不代收、不代墊；
+  // 後台 CMS 舊設定若仍寫「零風險保障／24 小時退費」，對外輸出前一律換掉。
+  const text = JSON.stringify(value)
+    .replace(/[A-Za-z0-9._%+-]+@gmail\.com/g, SUPPORT_EMAIL)
+    .replace(/日本連線代購・零風險保障/g, '日本連線代購・賣家退費承諾揭露')
+    .replace(/零風險保障/g, '賣家退費承諾揭露')
+    .replace(/沒買到\s*24\s*小時全額無息退費/g, '賣家承諾沒買到全額退費')
+    .replace(/確認未買到後\s*24\s*小時內\s*100%\s*全額無息退費/g, '確認未買到後由賣家全額退費')
+    .replace(/徹底解決預購與代購砍單糾紛/g, '退費由賣家負責，平台不經手款項、不代墊退費');
+  return JSON.parse(text) as T;
 }
 
 export const INITIAL_FEEDBACK_TICKETS: FeedbackTicket[] = [
@@ -346,7 +353,7 @@ export const INITIAL_FEEDBACK_TICKETS: FeedbackTicket[] = [
     category: '預購代購與退費申訴',
     subject: '肯定平台的「日本代購沒買到 100% 退費取消機制」！',
     content:
-      '以前在其他社群跟團日本展覽代購，最怕遇到限量立牌沒買到結果賣家拖延退費或強迫換物。看到嘟屁把「沒買到 24 小時全額無息退費」跟「先登記買到再付」直接寫進商品頁跟採購單裡，對買家真的很有保障！',
+      '以前在其他社群跟團日本展覽代購，最怕遇到限量立牌沒買到結果賣家拖延退費或強迫換物。看到嘟屁把「賣家承諾沒買到全額退費」跟「先登記買到再付」直接寫進商品頁跟採購單裡，對買家真的很有保障！',
     isPublic: true,
     status: 'replied',
     adminReply:
