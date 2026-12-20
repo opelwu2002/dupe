@@ -102,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://upaycorp.kesug.com/#org\", \"name\": \"\u5b87\u6c9b\u5be6\u696d\u80a1\u4efd\u6709\u9650\u516c\u53f8\", \"url\": \"https://upaycorp.kesug.com/\", \"sameAs\": [\"https://dupe-one.vercel.app/\", \"https://omni-astrology.vercel.app/\", \"https://oshipulse.vercel.app/\", \"https://upay-buildaudit.vercel.app/\", \"https://upay-carbon-cloud.vercel.app/\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://dupe-one.vercel.app/#website\", \"name\": \"DUPE \u561f\u5c41\", \"url\": \"https://dupe-one.vercel.app/\", \"description\": \"\u514d\u8cbb\u30010 \u62bd\u6210\u7684\u9ede\u5c0d\u9ede\u4e8c\u624b\u8207\u4ee3\u8cfc\u5546\u54c1\u5c55\u793a\u770b\u677f\uff0c\u8cb7\u8ce3\u96d9\u65b9\u81ea\u884c\u806f\u7e6b\u4ea4\u6613\uff0c\u5e73\u53f0\u4e0d\u7d93\u624b\u6b3e\u9805\u3002\", \"publisher\": {\"@id\": \"https://upaycorp.kesug.com/#org\"}, \"inLanguage\": \"zh-TW\"}]}" }} />
       </body>
     </html>
   );
