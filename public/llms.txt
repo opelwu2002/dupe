@@ -1,0 +1,14 @@
+# DUPE 嘟屁
+> 台灣免費、0 抽成的點對點（P2P）二手與代購商品展示看板，由宇沛實業股份有限公司營運。賣家免費開店刊登，買家直接聯繫賣家；平台不經手款項、不代墊退費，退費為賣家承諾。
+
+## 主要頁面
+- [首頁](https://dupe-one.vercel.app/): 商品看板與精選店家
+- [成為賣家](https://dupe-one.vercel.app/become-seller): 免費開店說明
+- [不抽成說明](https://dupe-one.vercel.app/guide/no-fee): 0 抽成怎麼運作
+- [賣二手平台怎麼選](https://dupe-one.vercel.app/guide/choose-platform): 實拿金額、流量與保障比較
+- [蝦皮抽成怎麼算](https://dupe-one.vercel.app/guide/shopee-fee): 四層費用拆解
+- [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
+- [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
+
+## 公司
+- [宇沛實業股份有限公司官網](https://upaycorp.kesug.com/): 營運公司與顧問、施工、標案寫手服務
