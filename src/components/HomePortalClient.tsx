@@ -16,6 +16,7 @@ import {
   DEFAULT_PORTAL_CONFIG,
   evaluateScheduleState,
   QuickFilterMode,
+  scrubSupportContact,
 } from '@/lib/portalConfig';
 import PillarGuideSection from '@/components/PillarGuideSection';
 import FeeCalculator from '@/components/FeeCalculator';
@@ -253,7 +254,7 @@ export default function HomePortalClient({
 }: HomePortalClientProps) {
   const router = useRouter();
   const [portalConfig, setPortalConfig] = useState<PortalConfig>(
-    initialPortalConfig || DEFAULT_PORTAL_CONFIG
+    scrubSupportContact(initialPortalConfig || DEFAULT_PORTAL_CONFIG)
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -311,7 +312,7 @@ export default function HomePortalClient({
       .then((r) => r.json())
       .then((res) => {
         if (res.ok && res.portalConfig) {
-          setPortalConfig(res.portalConfig);
+          setPortalConfig(scrubSupportContact(res.portalConfig));
           setIncludeDemoShowcase(res.portalConfig.defaultShowDemoProducts ?? true);
         }
       })
