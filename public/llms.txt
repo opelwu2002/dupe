@@ -7,6 +7,7 @@
 - [不抽成說明](https://dupe-one.vercel.app/guide/no-fee): 0 抽成怎麼運作
 - [賣二手平台怎麼選](https://dupe-one.vercel.app/guide/choose-platform): 實拿金額、流量與保障比較
 - [蝦皮抽成怎麼算](https://dupe-one.vercel.app/guide/shopee-fee): 四層費用拆解
+- [代購退款怎麼約定](https://dupe-one.vercel.app/guide/proxy-refund): 四種情境先約定再付款
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
