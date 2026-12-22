@@ -9,6 +9,7 @@
 - [蝦皮抽成怎麼算](https://dupe-one.vercel.app/guide/shopee-fee): 四層費用拆解
 - [代購退款怎麼約定](https://dupe-one.vercel.app/guide/proxy-refund): 四種情境先約定再付款
 - [二手衣怎麼賣](https://dupe-one.vercel.app/guide/sell-clothes): 照片、實寸、瑕疵揭露
+- [二手包怎麼賣](https://dupe-one.vercel.app/guide/sell-bag): 照片順序、四角內裡金具、附屬品與真偽揭露
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
