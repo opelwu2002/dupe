@@ -338,7 +338,7 @@ export const PRODUCT_CONDITIONS = [
 export function getConditionLabel(condition?: string, title?: string): string {
   const c = (condition || '').trim();
   const t = title || '';
-  const titleSaysUsed = /二手|中古|良品/.test(t) && !/全新/.test(t);
+  const titleSaysUsed = /二手|中古|良品/.test(t) && !/全新/.test(t.replace(/幾乎全新|近全新/g, ''));
   if (!c) return '狀態未標示・下單前請向賣家確認';
   if (c.includes('代購') || c.includes('預購')) {
     return titleSaysUsed ? '二手・狀態未標示・下單前請向賣家確認' : '全新代購／預購品';
