@@ -12,6 +12,7 @@ import {
   FULFILLMENT_TYPE_OPTIONS,
   PAYMENT_TERM_OPTIONS,
   INVOICE_CAPABILITY_OPTIONS,
+  getConditionLabel,
 } from '@/lib/productMeta';
 
 interface ProductVariant {
@@ -502,7 +503,7 @@ export default function ProductDetailPage() {
                 {fulfillObj?.badge || '現貨'}
               </span>
               <span className="px-2 py-0.5 text-[11px] bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33] rounded-2xl">
-                {meta.condition}
+                {getConditionLabel(meta.condition, product.title)}
               </span>
               <span className="px-2 py-0.5 text-[11px] bg-[#FFF9F6] border border-[#F3DEE7] text-[#8C7680] rounded-2xl">
                 {meta.negotiable}
