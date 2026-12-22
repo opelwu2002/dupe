@@ -274,7 +274,7 @@ export function decodeDescriptionAndMeta(
     cleanDescription,
     meta: {
       category: parsedMeta.category || DEFAULT_META.category,
-      condition: parsedMeta.condition || DEFAULT_META.condition,
+      condition: parsedMeta.condition || '',
       brand: parsedMeta.brand || '',
       hasMultiSpec,
       stock: inferredStock,
@@ -327,7 +327,37 @@ export const PRODUCT_CONDITIONS = [
   '二手有正常使用痕跡 (Fair)',
   '有缺陷・需明示缺陷 (Defect)',
   '歲月老件／收藏品 (Vintage)',
+  '二手・無明顯瑕疵',
+  '二手・輕微瑕疵',
+  '二手・明顯瑕疵',
+  '二手・功能異常（詳見瑕疵說明）',
 ];
+
+// 商品卡／詳情頁狀態標籤：依狀態欄位顯示，不再寫死全新代購。
+// 標題明示二手但狀態欄位卻是全新／代購時，視為狀態未正確標示，不硬標全新。
+export function getConditionLabel(condition?: string, title?: string): string {
+  const c = (condition || '').trim();
+  const t = title || '';
+  const titleSaysUsed = /二手|中古|良品/.test(t) && !/全新/.test(t);
+  if (!c) return '狀態未標示・下單前請向賣家確認';
+  if (c.includes('代購') || c.includes('預購')) {
+    return titleSaysUsed ? '二手・狀態未標示・下單前請向賣家確認' : '全新代購／預購品';
+  }
+  if (c.includes('全新未拆')) {
+    return titleSaysUsed ? '二手・狀態未標示・下單前請向賣家確認' : '全新未拆';
+  }
+  if (c.includes('近全新')) return '二手・近全新';
+  if (c.includes('無明顯瑕疵')) return '二手・無明顯瑕疵';
+  if (c.includes('輕微瑕疵')) return '二手・輕微瑕疵';
+  if (c.includes('明顯瑕疵')) return '二手・明顯瑕疵';
+  if (c.includes('功能異常') || c.includes('有缺陷')) return '二手・功能異常（詳見瑕疵說明）';
+  if (c.includes('保存良好')) return '二手・保存良好';
+  if (c.includes('使用痕跡') || c.includes('稍有傷痕')) return '二手・有使用痕跡';
+  if (c.includes('歲月老件') || c.includes('收藏品')) return '二手・歲月老件／收藏品';
+  if (c.includes('二手')) return c.split(' (')[0];
+  return c.split(' (')[0];
+}
+
 
 export const INVOICE_CAPABILITY_OPTIONS: Array<{
   value: InvoiceCapability;
