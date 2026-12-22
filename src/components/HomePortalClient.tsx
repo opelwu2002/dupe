@@ -10,6 +10,7 @@ import {
   encodeDescriptionWithMeta,
   FULFILLMENT_TYPE_OPTIONS,
   PRODUCT_CATEGORIES,
+  getConditionLabel,
 } from '@/lib/productMeta';
 import {
   PortalConfig,
@@ -562,7 +563,7 @@ export default function HomePortalClient({
             </span>
           </div>
           <div className="flex items-center justify-between text-[10px] text-[#8C7680]">
-            <span>{meta.condition.split(' ')[0]}</span>
+            <span>{getConditionLabel(meta.condition, item.title)}</span>
             <span>{meta.shippingFeeRule.includes('免運') ? '★ 免運費' : '運費依約定'}</span>
           </div>
         </div>
