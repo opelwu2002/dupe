@@ -258,6 +258,24 @@ export default function BecomeSellerPage() {
         </ul>
       </section>
 
+      {/* 電子報訂閱 */}
+      <section className="bg-white border border-[#F3DEE7] rounded-2xl p-5 text-center space-y-2">
+        <p className="text-sm text-[#3B2B33] leading-relaxed">
+          二手挖寶與省錢技巧，雙週一封：
+          <a
+            href="https://opel.kit.com/fa92f7dfe0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#D94F7C] underline hover:text-[#B93A66]"
+          >
+            訂閱《宇沛生活實驗室》電子報（免費）
+          </a>
+        </p>
+        <p className="text-[11px] text-[#8C7680] leading-relaxed">
+          訂閱即同意收到電子報；email 只用於寄送，不提供第三方，每封可一鍵退訂。
+        </p>
+      </section>
+
       <div className="flex flex-wrap justify-center gap-3">
         <Link href="/" className="px-4 py-2 bg-[#D94F7C] hover:bg-[#B93A66] text-white text-sm font-bold rounded-2xl">
           回首頁逛逛
