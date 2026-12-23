@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           className="h-1.5 bg-gradient-to-r from-[#F6C9DA] via-[#DCD2F7] to-[#BFE9D4]"
         />
         <Navbar />
+        <nav aria-label="回首頁導覽" className="bg-[#FFF1F6] border-b border-[#F3DEE7]"><div className="max-w-6xl mx-auto px-4 py-2"><Link href="/" className="text-sm font-bold text-[#D94F7C] hover:underline">← 回首頁</Link></div></nav>
         <div className="flex-1">{children}</div>
         <div
           aria-hidden
