@@ -12,6 +12,7 @@
 - [二手包怎麼賣](https://dupe-one.vercel.app/guide/sell-bag): 照片順序、四角內裡金具、附屬品與真偽揭露
 - [二手鞋怎麼賣](https://dupe-one.vercel.app/guide/sell-shoes): 鞋底鞋跟鞋墊、尺寸標原樣抄、鞋盒與氣味揭露
 - [二手手機怎麼賣](https://dupe-one.vercel.app/guide/sell-phone): 電池健康度、登出帳號與恢復原廠、維修與綁約揭露
+- [二手筆電怎麼賣](https://dupe-one.vercel.app/guide/sell-laptop): 缺點先寫、電池循環、登出帳號初始化
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
