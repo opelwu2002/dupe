@@ -122,6 +122,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 二手相機怎麼賣
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#D94F7C] underline" href="/guide/sell-headphones">
+                二手耳機怎麼賣
+              </Link>
+              <span>｜</span>
               <a href="mailto:opelwu@muse.ai?subject=%E3%80%90DUPE%20%E5%98%9F%E5%B1%81%E3%80%91%E5%AE%A2%E6%9C%8D%E8%A9%A2%E5%95%8F&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%20DUPE%20%E5%98%9F%E5%B1%81%E5%AE%A2%E6%9C%8D%EF%BC%9A%0A%0A%E5%95%8F%E9%A1%8C%E8%AA%AA%E6%98%8E%EF%BC%9A%0A%0A%E8%A8%82%E5%96%AE%E6%88%96%E5%95%86%E5%93%81%E9%80%A3%E7%B5%90%EF%BC%88%E6%B2%92%E6%9C%89%E5%8F%AF%E7%95%99%E7%A9%BA%EF%BC%89%EF%BC%9A%0A%0A%E5%B8%8C%E6%9C%9B%E5%9B%9E%E8%A6%86%E6%96%B9%E5%BC%8F%EF%BC%88Email%EF%BC%8F%E7%AB%99%E5%85%A7%E7%95%99%E8%A8%80%E6%9D%BF%EF%BC%89%EF%BC%9A%0A%0A%E2%80%BB%20%E8%AB%8B%E5%8B%BF%E5%A1%AB%E5%AF%AB%E5%AF%86%E7%A2%BC%E3%80%81%E8%BA%AB%E5%88%86%E8%AD%89%E5%AD%97%E8%99%9F%E3%80%81%E9%8A%80%E8%A1%8C%E5%B8%B3%E8%99%9F%E6%88%96%E9%A9%97%E8%AD%89%E7%A2%BC%E3%80%82" className="hover:text-[#D94F7C] underline">
                 客服信箱：opelwu@muse.ai
               </a>
