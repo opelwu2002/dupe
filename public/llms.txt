@@ -15,6 +15,7 @@
 - [二手筆電怎麼賣](https://dupe-one.vercel.app/guide/sell-laptop): 缺點先寫、電池循環、登出帳號初始化
 - [二手相機怎麼賣](https://dupe-one.vercel.app/guide/sell-camera): 快門數、鏡頭霉霧、記憶卡先拔
 - [二手耳機怎麼賣](https://dupe-one.vercel.app/guide/sell-headphones): 左右音與續航實測、配對解除、耳塞衛生與配件點名
+- [二手遊戲主機怎麼賣](https://dupe-one.vercel.app/guide/sell-game-console): 資料移轉、帳號解除、連網初始化與配件點名
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
