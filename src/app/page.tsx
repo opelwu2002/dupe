@@ -9,6 +9,7 @@ import HomePortalClient, {
   PortalProductItem,
   PortalStoreItem,
 } from '@/components/HomePortalClient';
+import HomeFaq from '@/components/HomeFaq';
 
 export const revalidate = 0;
 
@@ -85,10 +86,13 @@ export default async function HomePage() {
   );
 
   return (
-    <HomePortalClient
-      initialPortalConfig={portalConfig}
-      initialProducts={products}
-      initialStores={stores}
-    />
+    <>
+      <HomePortalClient
+        initialPortalConfig={portalConfig}
+        initialProducts={products}
+        initialStores={stores}
+      />
+      <HomeFaq />
+    </>
   );
 }
