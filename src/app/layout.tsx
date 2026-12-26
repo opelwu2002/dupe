@@ -126,6 +126,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 二手耳機怎麼賣
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#D94F7C] underline" href="/guide/sell-watch">
+                二手手錶怎麼賣
+              </Link>
+              <span>｜</span>
               <Link className="hover:text-[#D94F7C] underline" href="/guide/sell-game-console">
                 二手遊戲主機怎麼賣
               </Link>
