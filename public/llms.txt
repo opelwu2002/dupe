@@ -18,6 +18,7 @@
 - [二手手錶怎麼賣](https://dupe-one.vercel.app/guide/sell-watch): 型號寫全序號遮蔽、走時功能實測、盒卡配件點名與瑕疵揭露
 - [二手遊戲主機怎麼賣](https://dupe-one.vercel.app/guide/sell-game-console): 資料移轉、帳號解除、連網初始化與配件點名
 - [二手家具怎麼賣](https://dupe-one.vercel.app/guide/sell-furniture): 寬深高實量、拆裝與搬運條件、運費約定與傷痕異味揭露
+- [二手腳踏車怎麼賣](https://dupe-one.vercel.app/guide/sell-bicycle): 型號年式車架尺寸、車況實測分已確認沒確認、面交寄送約定與傷痕鏽蝕揭露
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
