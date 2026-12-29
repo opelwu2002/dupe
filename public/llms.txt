@@ -21,6 +21,7 @@
 - [二手腳踏車怎麼賣](https://dupe-one.vercel.app/guide/sell-bicycle): 型號年式車架尺寸、車況實測分已確認沒確認、面交寄送約定與傷痕鏽蝕揭露
 - [二手公仔怎麼賣](https://dupe-one.vercel.app/guide/sell-figure): 版本來源、盒況本體分開揭露、配件點名與包裝寄送六步
 - [二手嬰兒推車怎麼賣](https://dupe-one.vercel.app/guide/sell-stroller): 型號年份與召回查詢、安全功能逐項實測、配件點名與折疊尺寸交車約定
+- [二手吉他怎麼賣](https://dupe-one.vercel.app/guide/sell-guitar): 型號寫全、琴頸弦高與電路分開揭露、未確認明寫、配件點名與包裝量三邊
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
