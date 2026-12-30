@@ -11,6 +11,8 @@ import {
   FULFILLMENT_TYPE_OPTIONS,
   PRODUCT_CATEGORIES,
   getConditionLabel,
+  getEffectiveFulfillment,
+  getFulfillmentBadge,
 } from '@/lib/productMeta';
 import {
   PortalConfig,
@@ -393,10 +395,10 @@ export default function HomePortalClient({
         }
         if (min !== null && !Number.isNaN(min) && item.price < min) return false;
         if (max !== null && !Number.isNaN(max) && item.price > max) return false;
-        if (quickFilter === 'in_stock' && meta.fulfillmentType !== 'in_stock') {
+        if (quickFilter === 'in_stock' && getEffectiveFulfillment(meta, item.title) !== 'in_stock') {
           return false;
         }
-        if (quickFilter === 'preorder_proxy' && meta.fulfillmentType === 'in_stock') {
+        if (quickFilter === 'preorder_proxy' && !['preorder','proxy','group_buy','custom'].includes(getEffectiveFulfillment(meta, item.title))) {
           return false;
         }
         if (
@@ -453,7 +455,7 @@ export default function HomePortalClient({
       if (meta.invoiceCapability === 'invoice' || meta.invoiceCapability === 'receipt') {
         invoiceCount++;
       }
-      if (meta.fulfillmentType !== 'in_stock') {
+      if (['preorder','proxy','group_buy','custom'].includes(getEffectiveFulfillment(meta, p.title))) {
         preorderCount++;
       }
       });
@@ -478,8 +480,8 @@ export default function HomePortalClient({
   const renderProductCard = (item: PortalProductItem) => {
     const { meta } = decodeDescriptionAndMeta(item.description, item.product_variants);
     const taxInfo = calculateTaxBreakdown(item.price, meta.taxMode);
-    const fulfillObj = FULFILLMENT_TYPE_OPTIONS.find((f) => f.value === meta.fulfillmentType);
-    const isPreorderOrProxy = meta.fulfillmentType !== 'in_stock';
+    const effFulfillment = getEffectiveFulfillment(meta, item.title);
+    const isPreorderOrProxy = ['preorder','proxy','group_buy','custom'].includes(effFulfillment);
     const cardHref = item.isDemo ? '/dashboard/products/new' : `/products/${item.id}`;
 
     return (
@@ -515,7 +517,7 @@ export default function HomePortalClient({
                   isPreorderOrProxy ? 'bg-[#8B7BC7] text-white' : 'bg-[#3B2B33] text-white'
                 }`}
               >
-                {fulfillObj?.badge || '現貨'}
+                {getFulfillmentBadge(meta, item.title)}
               </span>
               {meta.invoiceCapability === 'invoice' && (
                 <span className="px-2.5 py-0.5 text-[10px] bg-white/95 border border-[#D94F7C] text-[#D94F7C] font-bold rounded-full">
