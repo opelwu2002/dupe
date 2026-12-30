@@ -169,6 +169,13 @@ export default async function ProductDetailLayout({
     '@type': 'Product',
     name: cleanText(product.title, 120),
     description: cleanText(cleanDescription, 300),
+    // 全球 ID：無 GTIN 不編造；brand 用賣場名（無賣場名用平台名），sku/mpn 用商品 ID
+    brand: {
+      '@type': 'Brand',
+      name: product.stores?.name ? cleanText(product.stores.name, 60) : 'DUPE 嘟屁',
+    },
+    sku: product.id,
+    mpn: product.id,
     ...(image ? { image: [image] } : {}),
     offers: {
       '@type': 'Offer',
@@ -179,6 +186,21 @@ export default async function ProductDetailLayout({
       ...(product.stores?.name
         ? { seller: { '@type': 'Organization', name: cleanText(product.stores.name, 60) } }
         : {}),
+      // 平台不經手金流、退費責任在賣家；政策細節以條款頁為準，不編造退貨天數
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'TW',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnLink: `${BASE_URL}/terms`,
+      },
+      // 交付由買賣雙方自行約定（優先面交驗貨）；運費無法確定，不編造金額/天數
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'TW',
+        },
+      },
     },
   };
 
