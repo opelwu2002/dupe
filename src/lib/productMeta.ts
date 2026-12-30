@@ -333,6 +333,32 @@ export const PRODUCT_CONDITIONS = [
   '二手・功能異常（詳見瑕疵說明）',
 ];
 
+// 有效交付類型：舊商品 meta 大量誤存 proxy，標題明示現貨／狀態為二手時以標題與狀態為準；
+// 無任何代購證據時標待確認，永不預設代購（2026-12-29 標籤修正清單）。
+export type EffectiveFulfillment = FulfillmentType | 'pending_confirm';
+export function getEffectiveFulfillment(
+  meta: Pick<ProductMeta, 'fulfillmentType' | 'condition'>,
+  title?: string
+): EffectiveFulfillment {
+  const t = title || '';
+  if (meta.fulfillmentType === 'in_stock') return 'in_stock';
+  if (/現貨/.test(t)) return 'in_stock';
+  if ((meta.condition || '').includes('二手')) return 'in_stock';
+  if (/代購|預購|連線|團購|客製|訂製/.test(t)) return meta.fulfillmentType;
+  return 'pending_confirm';
+}
+export function getFulfillmentBadge(
+  meta: Pick<ProductMeta, 'fulfillmentType' | 'condition'>,
+  title?: string
+): string {
+  const eff = getEffectiveFulfillment(meta, title);
+  if (eff === 'pending_confirm') return '交付方式待確認';
+  if (eff === 'in_stock') {
+    return (meta.condition || '').includes('二手') ? '二手現貨' : '現貨';
+  }
+  return FULFILLMENT_TYPE_OPTIONS.find((f) => f.value === eff)?.badge || '交付方式待確認';
+}
+
 // 商品卡／詳情頁狀態標籤：依狀態欄位顯示，不再寫死全新代購。
 // 標題明示二手但狀態欄位卻是全新／代購時，視為狀態未正確標示，不硬標全新。
 export function getConditionLabel(condition?: string, title?: string): string {
@@ -341,7 +367,11 @@ export function getConditionLabel(condition?: string, title?: string): string {
   const titleSaysUsed = /二手|中古|良品/.test(t) && !/全新/.test(t.replace(/幾乎全新|近全新/g, ''));
   if (!c) return '狀態未標示・下單前請向賣家確認';
   if (c.includes('代購') || c.includes('預購')) {
-    return titleSaysUsed ? '二手・狀態未標示・下單前請向賣家確認' : '全新代購／預購品';
+    if (titleSaysUsed) return '二手・狀態未標示・下單前請向賣家確認';
+    if (/僅拆封/.test(t)) return '僅拆封確認';
+    if (/現貨/.test(t)) return '全新未拆';
+    if (!/代購|預購|連線/.test(t)) return '狀態待賣家確認';
+    return '全新代購／預購品';
   }
   if (c.includes('全新未拆')) {
     return titleSaysUsed ? '二手・狀態未標示・下單前請向賣家確認' : '全新未拆';
