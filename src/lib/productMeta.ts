@@ -343,7 +343,7 @@ export function getEffectiveFulfillment(
   const t = title || '';
   if (meta.fulfillmentType === 'in_stock') return 'in_stock';
   if (/現貨/.test(t)) return 'in_stock';
-  if ((meta.condition || '').includes('二手')) return 'in_stock';
+  if ((meta.condition || '').includes('二手') || /二手|中古|拆機件/.test(t)) return 'in_stock';
   if (/代購|預購|連線|團購|客製|訂製/.test(t)) return meta.fulfillmentType;
   return 'pending_confirm';
 }
@@ -354,7 +354,7 @@ export function getFulfillmentBadge(
   const eff = getEffectiveFulfillment(meta, title);
   if (eff === 'pending_confirm') return '交付方式待確認';
   if (eff === 'in_stock') {
-    return (meta.condition || '').includes('二手') ? '二手現貨' : '現貨';
+    return (meta.condition || '').includes('二手') || /二手|中古|拆機件/.test(title || '') ? '二手現貨' : '現貨';
   }
   return FULFILLMENT_TYPE_OPTIONS.find((f) => f.value === eff)?.badge || '交付方式待確認';
 }
