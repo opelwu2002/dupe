@@ -13,6 +13,8 @@ import {
   PAYMENT_TERM_OPTIONS,
   INVOICE_CAPABILITY_OPTIONS,
   getConditionLabel,
+  getEffectiveFulfillment,
+  getFulfillmentBadge,
 } from '@/lib/productMeta';
 
 interface ProductVariant {
@@ -254,13 +256,14 @@ export default function ProductDetailPage() {
   const totalTaxIncluded = priceTax.taxIncludedPrice * buyQty;
   const depositCalc = calculateDepositBreakdown(totalTaxIncluded, meta.depositPercent);
 
-  const fulfillObj = FULFILLMENT_TYPE_OPTIONS.find((f) => f.value === meta.fulfillmentType);
+  const effFulfillment = getEffectiveFulfillment(meta, product.title);
+  const fulfillObj = FULFILLMENT_TYPE_OPTIONS.find((f) => f.value === effFulfillment);
   const paymentTermObj = PAYMENT_TERM_OPTIONS.find((p) => p.value === meta.paymentTerm);
   const invoiceCapObj = INVOICE_CAPABILITY_OPTIONS.find(
     (o) => o.value === meta.invoiceCapability
   );
 
-  const isPreorderOrProxy = meta.fulfillmentType !== 'in_stock';
+  const isPreorderOrProxy = ['preorder','proxy','group_buy','custom'].includes(effFulfillment);
 
   const buildOrderInquiryText = () => {
     const specLine =
@@ -291,7 +294,7 @@ export default function ProductDetailPage() {
     }
 
     const lines = [
-      `您好！我在「嘟屁 DUPE」看到您的【${fulfillObj?.badge || '現貨'}】商品，想與您約定購買／登記：`,
+      `您好！我在「嘟屁 DUPE」看到您的【${getFulfillmentBadge(meta, product.title)}】商品，想與您約定購買／登記：`,
       `・商品名稱：${product.title}`,
       `・${specLine}（數量：${buyQty} 件）`,
       `・單件價位：含稅 NT$ ${priceTax.taxIncludedPrice.toLocaleString()}（未稅 NT$ ${priceTax.taxExcludedPrice.toLocaleString()}）`,
@@ -500,7 +503,7 @@ export default function ProductDetailPage() {
                     : 'bg-[#3B2B33] text-white'
                 }`}
               >
-                {fulfillObj?.badge || '現貨'}
+                {getFulfillmentBadge(meta, product.title)}
               </span>
               <span className="px-2 py-0.5 text-[11px] bg-[#FFF9F6] border border-[#F3DEE7] text-[#3B2B33] rounded-2xl">
                 {getConditionLabel(meta.condition, product.title)}
