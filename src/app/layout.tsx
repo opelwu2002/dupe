@@ -158,6 +158,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 二手鍵盤怎麼賣
               </Link>
               <span>｜</span>
+              <Link className="hover:text-[#D94F7C] underline" href="/guide/sell-monitor">
+                二手螢幕怎麼賣
+              </Link>
+              <span>｜</span>
               <Link className="hover:text-[#D94F7C] underline" href="/guide/sell-tent">
                 二手帳篷怎麼賣
               </Link>
