@@ -23,6 +23,7 @@
 - [二手嬰兒推車怎麼賣](https://dupe-one.vercel.app/guide/sell-stroller): 型號年份與召回查詢、安全功能逐項實測、配件點名與折疊尺寸交車約定
 - [二手吉他怎麼賣](https://dupe-one.vercel.app/guide/sell-guitar): 型號寫全、琴頸弦高與電路分開揭露、未確認明寫、配件點名與包裝量三邊
 - [二手鍵盤怎麼賣](https://dupe-one.vercel.app/guide/sell-keyboard): 型號寫全、逐鍵實測分開揭露、未確認明寫、配件點名與包裝量三邊
+- [二手螢幕怎麼賣](https://dupe-one.vercel.app/guide/sell-monitor): 型號寫全、單色畫面查亮暗點、測過的端子分開揭露、配件點名與包裝量三邊
 - [二手帳篷怎麼賣](https://dupe-one.vercel.app/guide/sell-tent): 型號寫全、先搭一次驗證、配件逐項點名、黴味與防水層分開揭露、包裝後量三邊
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
