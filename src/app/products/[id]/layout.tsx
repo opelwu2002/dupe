@@ -186,16 +186,39 @@ export default async function ProductDetailLayout({
       ...(product.stores?.name
         ? { seller: { '@type': 'Organization', name: cleanText(product.stores.name, 60) } }
         : {}),
-      // 平台不經手金流、退費責任在賣家；政策細節以條款頁為準，不編造退貨天數
+      // 平台不經手金流、退費責任在賣家；退貨7天、郵寄退貨、退貨運費買家自付（使用者2026-12-31核准）
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'TW',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
         merchantReturnLink: `${BASE_URL}/terms`,
       },
-      // 交付由買賣雙方自行約定（優先面交驗貨）；運費無法確定，不編造金額/天數
+      // 交付由買賣雙方自行約定（優先面交驗貨）；運費0、處理1-3天、送達2-5天（使用者2026-12-31核准）
       shippingDetails: {
         '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: 0,
+          currency: 'TWD',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 3,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+        },
         shippingDestination: {
           '@type': 'DefinedRegion',
           addressCountry: 'TW',
