@@ -25,6 +25,11 @@ async function getInitialPortalConfig(): Promise<PortalConfig> {
     return scrubSupportContact({
       ...DEFAULT_PORTAL_CONFIG,
       ...parsed,
+      // 後台設定若存成空陣列，前台熱門搜尋會只剩標籤沒有詞；空值時回退預設入口詞
+      hotKeywords:
+        Array.isArray(parsed.hotKeywords) && parsed.hotKeywords.length > 0
+          ? parsed.hotKeywords
+          : DEFAULT_PORTAL_CONFIG.hotKeywords,
     });
   } catch {
     return DEFAULT_PORTAL_CONFIG;
