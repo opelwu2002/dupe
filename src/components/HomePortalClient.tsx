@@ -616,7 +616,10 @@ export default function HomePortalClient({
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8C7680]">
               <span className="font-bold text-[#3B2B33]">熱門搜尋：</span>
-              {(portalConfig.hotKeywords || []).map((tag) => (
+              {(portalConfig.hotKeywords && portalConfig.hotKeywords.length > 0
+                ? portalConfig.hotKeywords
+                : DEFAULT_PORTAL_CONFIG.hotKeywords
+              ).map((tag) => (
                 <button
                   key={tag.id}
                   type="button"
