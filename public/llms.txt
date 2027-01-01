@@ -26,6 +26,7 @@
 - [二手螢幕怎麼賣](https://dupe-one.vercel.app/guide/sell-monitor): 型號寫全、單色畫面查亮暗點、測過的端子分開揭露、配件點名與包裝量三邊
 - [二手帳篷怎麼賣](https://dupe-one.vercel.app/guide/sell-tent): 型號寫全、先搭一次驗證、配件逐項點名、黴味與防水層分開揭露、包裝後量三邊
 - [二手印表機怎麼賣](https://dupe-one.vercel.app/guide/sell-printer): 型號寫全、噴嘴檢查實印一張、進紙掃描連線分開揭露、墨水殘量不換算張數、包裝量三邊
+- [二手空氣清淨機怎麼賣](https://dupe-one.vercel.app/guide/sell-air-purifier): 型號與適用坪數寫全、濾網型號與更換時間揭露、出風氣味實聞、各段風量分開確認、包裝量三邊
 - [安全交易守則](https://dupe-one.vercel.app/guide/safety): 防詐與交易安全
 - [客服詢問](https://dupe-one.vercel.app/contact): 聯絡方式
 
