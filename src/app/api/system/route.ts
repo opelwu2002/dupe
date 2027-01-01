@@ -160,9 +160,10 @@ async function loadPortalConfigFromStorage(
         ? parsed.heroCampaigns
         : DEFAULT_PORTAL_CONFIG.heroCampaigns,
       floors: Array.isArray(parsed.floors) ? parsed.floors : DEFAULT_PORTAL_CONFIG.floors,
-      hotKeywords: Array.isArray(parsed.hotKeywords)
-        ? parsed.hotKeywords
-        : DEFAULT_PORTAL_CONFIG.hotKeywords,
+      hotKeywords:
+        Array.isArray(parsed.hotKeywords) && parsed.hotKeywords.length > 0
+          ? parsed.hotKeywords
+          : DEFAULT_PORTAL_CONFIG.hotKeywords,
       contactPage: parsed.contactPage
         ? {
             ...DEFAULT_CONTACT_PAGE_CONFIG,
